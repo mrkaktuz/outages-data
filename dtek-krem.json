@@ -6,13 +6,13 @@
     "region": "Київська область",
     "url": "https://www.dtek-krem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2026-11-28T15:01:14+02:00",
+  "updatedAt": "2026-11-28T19:20:41+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:334e1a8f10388ee27b462fa4a1a0cf6cf2ceaf1df684e7e132d857c4ff729d31",
-    "sourceUpdatedAt": "28.11.2026 14:57"
+    "contentHash": "sha256:6231e0cc67e118d3e5ec0f13202197662c8c8efba13a0fe0f992bdfdfd908ca8",
+    "sourceUpdatedAt": "28.11.2026 19:15"
   },
   "groups": [
     "1.1",
@@ -393,7 +393,7 @@
         },
         {
           "start": "2026-11-28T16:00:00+02:00",
-          "end": "2026-11-28T21:00:00+02:00",
+          "end": "2026-11-28T19:30:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -3861,7 +3861,7 @@
           }
         }
       },
-      "updateFact": "28.11.2026 14:57"
+      "updateFact": "28.11.2026 19:15"
     },
     "fact": {
       "data": {
@@ -3964,8 +3964,8 @@
             "17": "no",
             "18": "no",
             "19": "no",
-            "20": "no",
-            "21": "no",
+            "20": "first",
+            "21": "yes",
             "22": "yes",
             "23": "yes",
             "24": "yes"
@@ -4180,7 +4180,7 @@
           }
         }
       },
-      "update": "28.11.2026 14:57",
+      "update": "28.11.2026 19:15",
       "today": 1795816800
     }
   }
