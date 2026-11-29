@@ -6,13 +6,13 @@
     "region": "Київська область",
     "url": "https://www.dtek-krem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2026-11-29T08:28:07+02:00",
+  "updatedAt": "2026-11-29T08:33:36+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:77fc78a2195035b288800d53d7c0a07d152e7c7dc0615e5953ffe287d9e033f8",
-    "sourceUpdatedAt": "29.11.2026 08:27"
+    "contentHash": "sha256:01bd00f1e876ac0b8a7ffaf4728cc7006cfd4ab40a9bede73df05b55be5064a2",
+    "sourceUpdatedAt": "29.11.2026 08:29"
   },
   "groups": [
     "1.1",
@@ -386,7 +386,7 @@
       "intervals": [
         {
           "start": "2026-11-29T08:00:00+02:00",
-          "end": "2026-11-29T08:30:00+02:00",
+          "end": "2026-11-29T09:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -512,7 +512,7 @@
       "intervals": [
         {
           "start": "2026-11-29T06:00:00+02:00",
-          "end": "2026-11-29T08:30:00+02:00",
+          "end": "2026-11-29T09:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -631,7 +631,7 @@
       "intervals": [
         {
           "start": "2026-11-29T08:00:00+02:00",
-          "end": "2026-11-29T08:30:00+02:00",
+          "end": "2026-11-29T09:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -3875,7 +3875,7 @@
           }
         }
       },
-      "updateFact": "29.11.2026 08:27"
+      "updateFact": "29.11.2026 08:29"
     },
     "fact": {
       "data": {
@@ -3967,7 +3967,7 @@
             "6": "yes",
             "7": "yes",
             "8": "yes",
-            "9": "first",
+            "9": "no",
             "10": "yes",
             "11": "yes",
             "12": "yes",
@@ -3993,7 +3993,7 @@
             "6": "yes",
             "7": "no",
             "8": "no",
-            "9": "first",
+            "9": "no",
             "10": "yes",
             "11": "yes",
             "12": "yes",
@@ -4019,7 +4019,7 @@
             "6": "yes",
             "7": "yes",
             "8": "yes",
-            "9": "first",
+            "9": "no",
             "10": "yes",
             "11": "yes",
             "12": "yes",
@@ -4194,7 +4194,7 @@
           }
         }
       },
-      "update": "29.11.2026 08:27",
+      "update": "29.11.2026 08:29",
       "today": 1795903200
     }
   }
