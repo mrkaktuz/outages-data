@@ -6,13 +6,13 @@
     "region": "Житомирська область",
     "url": "https://www.ztoe.com.ua/unhooking-search.php"
   },
-  "updatedAt": "2026-11-29T07:07:47+02:00",
+  "updatedAt": "2026-11-29T08:28:17+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:ab2ed983c1d09efbe02b7c1654a1779e283d166d1ffec6ed9a4c7d68b092a828",
-    "sourceUpdatedAt": "29.11.2026 07:00"
+    "contentHash": "sha256:5887e57a8998e118026ef5fcb822749e5c42b6fa932db4a371a805bad73feded",
+    "sourceUpdatedAt": "29.11.2026 08:00"
   },
   "groups": [
     "1.1",
@@ -189,6 +189,13 @@
           "origin": "fact"
         },
         {
+          "start": "2026-11-29T08:30:00+02:00",
+          "end": "2026-11-29T10:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
           "start": "2026-11-29T13:00:00+02:00",
           "end": "2026-11-29T16:00:00+02:00",
           "kind": "off",
@@ -202,6 +209,13 @@
       "subgroup": "1",
       "name": "Черга 5.1",
       "intervals": [
+        {
+          "start": "2026-11-29T08:30:00+02:00",
+          "end": "2026-11-29T10:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
         {
           "start": "2026-11-29T13:00:00+02:00",
           "end": "2026-11-29T16:00:00+02:00",
@@ -494,8 +508,8 @@
             "6": "yes",
             "7": "yes",
             "8": "yes",
-            "9": "yes",
-            "10": "yes",
+            "9": "second",
+            "10": "no",
             "11": "yes",
             "12": "yes",
             "13": "yes",
@@ -520,8 +534,8 @@
             "6": "yes",
             "7": "yes",
             "8": "yes",
-            "9": "yes",
-            "10": "yes",
+            "9": "second",
+            "10": "no",
             "11": "yes",
             "12": "yes",
             "13": "yes",
@@ -617,7 +631,7 @@
           }
         }
       },
-      "update": "29.11.2026 07:00",
+      "update": "29.11.2026 08:00",
       "today": 1795903200
     }
   }
