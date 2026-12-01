@@ -6,13 +6,13 @@
     "region": "Київська область",
     "url": "https://www.dtek-krem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2026-12-01T08:15:38+02:00",
+  "updatedAt": "2026-12-01T20:34:18+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:1faddff91b3ae61a97e092b151cabede7db038aa36e7a62e631d2b8feded2c0a",
-    "sourceUpdatedAt": "01.12.2026 08:07"
+    "contentHash": "sha256:31743acacadb319c5bbf129fd0c2a353c6bc1c00d7cd03a753f4b7bb0dd4e49f",
+    "sourceUpdatedAt": "01.12.2026 20:29"
   },
   "groups": [
     "1.1",
@@ -49,18 +49,18 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-02T03:00:00+02:00",
-          "end": "2026-12-02T10:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "start": "2026-12-02T13:00:00+02:00",
+          "end": "2026-12-02T19:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
-          "start": "2026-12-02T13:30:00+02:00",
-          "end": "2026-12-02T20:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "start": "2026-12-02T23:30:00+02:00",
+          "end": "2026-12-03T00:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
           "start": "2026-12-03T00:00:00+02:00",
@@ -168,18 +168,25 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-02T03:00:00+02:00",
-          "end": "2026-12-02T10:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "start": "2026-12-02T06:00:00+02:00",
+          "end": "2026-12-02T08:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
-          "start": "2026-12-02T13:30:00+02:00",
-          "end": "2026-12-02T20:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "start": "2026-12-02T13:00:00+02:00",
+          "end": "2026-12-02T19:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-02T23:30:00+02:00",
+          "end": "2026-12-03T00:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
           "start": "2026-12-03T00:00:00+02:00",
@@ -294,18 +301,18 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-02T03:00:00+02:00",
+          "start": "2026-12-02T08:00:00+02:00",
           "end": "2026-12-02T10:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
-          "start": "2026-12-02T13:30:00+02:00",
-          "end": "2026-12-02T20:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "start": "2026-12-02T14:30:00+02:00",
+          "end": "2026-12-02T20:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
           "start": "2026-12-03T00:00:00+02:00",
@@ -420,18 +427,18 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-02T03:00:00+02:00",
-          "end": "2026-12-02T10:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "start": "2026-12-02T14:30:00+02:00",
+          "end": "2026-12-02T21:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
-          "start": "2026-12-02T13:30:00+02:00",
-          "end": "2026-12-02T20:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "start": "2026-12-02T23:30:00+02:00",
+          "end": "2026-12-03T00:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
           "start": "2026-12-03T00:00:00+02:00",
@@ -546,25 +553,18 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-02T00:00:00+02:00",
-          "end": "2026-12-02T03:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "start": "2026-12-02T06:00:00+02:00",
+          "end": "2026-12-02T10:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
-          "start": "2026-12-02T06:30:00+02:00",
-          "end": "2026-12-02T13:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-02T17:00:00+02:00",
-          "end": "2026-12-03T00:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "start": "2026-12-02T16:30:00+02:00",
+          "end": "2026-12-02T21:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
           "start": "2026-12-03T03:30:00+02:00",
@@ -679,25 +679,18 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-02T00:00:00+02:00",
-          "end": "2026-12-02T03:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "start": "2026-12-02T08:00:00+02:00",
+          "end": "2026-12-02T11:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
-          "start": "2026-12-02T06:30:00+02:00",
-          "end": "2026-12-02T13:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-02T17:00:00+02:00",
-          "end": "2026-12-03T00:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "start": "2026-12-02T16:30:00+02:00",
+          "end": "2026-12-02T21:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
           "start": "2026-12-03T03:30:00+02:00",
@@ -812,25 +805,18 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-02T00:00:00+02:00",
-          "end": "2026-12-02T03:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "start": "2026-12-02T06:00:00+02:00",
+          "end": "2026-12-02T11:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
-          "start": "2026-12-02T06:30:00+02:00",
-          "end": "2026-12-02T13:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-02T17:00:00+02:00",
-          "end": "2026-12-03T00:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "start": "2026-12-02T18:30:00+02:00",
+          "end": "2026-12-02T22:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
           "start": "2026-12-03T03:30:00+02:00",
@@ -945,25 +931,18 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-02T00:00:00+02:00",
-          "end": "2026-12-02T03:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-02T06:30:00+02:00",
+          "start": "2026-12-02T08:00:00+02:00",
           "end": "2026-12-02T13:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
-          "start": "2026-12-02T17:00:00+02:00",
-          "end": "2026-12-03T00:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "start": "2026-12-02T18:30:00+02:00",
+          "end": "2026-12-02T22:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
           "start": "2026-12-03T03:30:00+02:00",
@@ -1078,21 +1057,21 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-02T00:00:00+02:00",
-          "end": "2026-12-02T06:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-02T10:00:00+02:00",
-          "end": "2026-12-02T17:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "start": "2026-12-02T09:30:00+02:00",
+          "end": "2026-12-02T15:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
           "start": "2026-12-02T20:30:00+02:00",
+          "end": "2026-12-02T22:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-03T00:00:00+02:00",
           "end": "2026-12-03T03:30:00+02:00",
           "kind": "possible",
           "type": "possible",
@@ -1197,21 +1176,21 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-02T00:00:00+02:00",
-          "end": "2026-12-02T06:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-02T10:00:00+02:00",
-          "end": "2026-12-02T17:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "start": "2026-12-02T09:30:00+02:00",
+          "end": "2026-12-02T15:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
           "start": "2026-12-02T20:30:00+02:00",
+          "end": "2026-12-03T00:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-03T00:00:00+02:00",
           "end": "2026-12-03T03:30:00+02:00",
           "kind": "possible",
           "type": "possible",
@@ -1323,21 +1302,21 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-02T00:00:00+02:00",
-          "end": "2026-12-02T06:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-02T10:00:00+02:00",
+          "start": "2026-12-02T10:30:00+02:00",
           "end": "2026-12-02T17:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
-          "start": "2026-12-02T20:30:00+02:00",
+          "start": "2026-12-02T21:30:00+02:00",
+          "end": "2026-12-03T00:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-03T00:00:00+02:00",
           "end": "2026-12-03T03:30:00+02:00",
           "kind": "possible",
           "type": "possible",
@@ -1449,21 +1428,21 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-02T00:00:00+02:00",
-          "end": "2026-12-02T06:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-02T10:00:00+02:00",
+          "start": "2026-12-02T10:30:00+02:00",
           "end": "2026-12-02T17:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         },
         {
-          "start": "2026-12-02T20:30:00+02:00",
+          "start": "2026-12-02T21:30:00+02:00",
+          "end": "2026-12-03T00:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-03T00:00:00+02:00",
           "end": "2026-12-03T03:30:00+02:00",
           "kind": "possible",
           "type": "possible",
@@ -3924,7 +3903,7 @@
           }
         }
       },
-      "updateFact": "01.12.2026 08:07"
+      "updateFact": "01.12.2026 20:29"
     },
     "fact": {
       "data": {
@@ -4241,9 +4220,323 @@
             "23": "yes",
             "24": "no"
           }
+        },
+        "1796162400": {
+          "GPV1.1": {
+            "1": "yes",
+            "2": "yes",
+            "3": "yes",
+            "4": "yes",
+            "5": "yes",
+            "6": "yes",
+            "7": "yes",
+            "8": "yes",
+            "9": "yes",
+            "10": "yes",
+            "11": "yes",
+            "12": "yes",
+            "13": "yes",
+            "14": "no",
+            "15": "no",
+            "16": "no",
+            "17": "no",
+            "18": "no",
+            "19": "no",
+            "20": "yes",
+            "21": "yes",
+            "22": "yes",
+            "23": "yes",
+            "24": "second"
+          },
+          "GPV1.2": {
+            "1": "yes",
+            "2": "yes",
+            "3": "yes",
+            "4": "yes",
+            "5": "yes",
+            "6": "yes",
+            "7": "no",
+            "8": "no",
+            "9": "first",
+            "10": "yes",
+            "11": "yes",
+            "12": "yes",
+            "13": "yes",
+            "14": "no",
+            "15": "no",
+            "16": "no",
+            "17": "no",
+            "18": "no",
+            "19": "no",
+            "20": "yes",
+            "21": "yes",
+            "22": "yes",
+            "23": "yes",
+            "24": "second"
+          },
+          "GPV2.1": {
+            "1": "yes",
+            "2": "yes",
+            "3": "yes",
+            "4": "yes",
+            "5": "yes",
+            "6": "yes",
+            "7": "yes",
+            "8": "yes",
+            "9": "no",
+            "10": "no",
+            "11": "yes",
+            "12": "yes",
+            "13": "yes",
+            "14": "yes",
+            "15": "second",
+            "16": "no",
+            "17": "no",
+            "18": "no",
+            "19": "no",
+            "20": "no",
+            "21": "yes",
+            "22": "yes",
+            "23": "yes",
+            "24": "yes"
+          },
+          "GPV2.2": {
+            "1": "yes",
+            "2": "yes",
+            "3": "yes",
+            "4": "yes",
+            "5": "yes",
+            "6": "yes",
+            "7": "yes",
+            "8": "yes",
+            "9": "yes",
+            "10": "yes",
+            "11": "yes",
+            "12": "yes",
+            "13": "yes",
+            "14": "yes",
+            "15": "second",
+            "16": "no",
+            "17": "no",
+            "18": "no",
+            "19": "no",
+            "20": "no",
+            "21": "no",
+            "22": "yes",
+            "23": "yes",
+            "24": "second"
+          },
+          "GPV3.1": {
+            "1": "yes",
+            "2": "yes",
+            "3": "yes",
+            "4": "yes",
+            "5": "yes",
+            "6": "yes",
+            "7": "no",
+            "8": "no",
+            "9": "no",
+            "10": "no",
+            "11": "yes",
+            "12": "yes",
+            "13": "yes",
+            "14": "yes",
+            "15": "yes",
+            "16": "yes",
+            "17": "second",
+            "18": "no",
+            "19": "no",
+            "20": "no",
+            "21": "no",
+            "22": "yes",
+            "23": "yes",
+            "24": "yes"
+          },
+          "GPV3.2": {
+            "1": "yes",
+            "2": "yes",
+            "3": "yes",
+            "4": "yes",
+            "5": "yes",
+            "6": "yes",
+            "7": "yes",
+            "8": "yes",
+            "9": "no",
+            "10": "no",
+            "11": "no",
+            "12": "yes",
+            "13": "yes",
+            "14": "yes",
+            "15": "yes",
+            "16": "yes",
+            "17": "second",
+            "18": "no",
+            "19": "no",
+            "20": "no",
+            "21": "no",
+            "22": "first",
+            "23": "yes",
+            "24": "yes"
+          },
+          "GPV4.1": {
+            "1": "yes",
+            "2": "yes",
+            "3": "yes",
+            "4": "yes",
+            "5": "yes",
+            "6": "yes",
+            "7": "no",
+            "8": "no",
+            "9": "no",
+            "10": "no",
+            "11": "no",
+            "12": "yes",
+            "13": "yes",
+            "14": "yes",
+            "15": "yes",
+            "16": "yes",
+            "17": "yes",
+            "18": "yes",
+            "19": "second",
+            "20": "no",
+            "21": "no",
+            "22": "no",
+            "23": "yes",
+            "24": "yes"
+          },
+          "GPV4.2": {
+            "1": "yes",
+            "2": "yes",
+            "3": "yes",
+            "4": "yes",
+            "5": "yes",
+            "6": "yes",
+            "7": "yes",
+            "8": "yes",
+            "9": "no",
+            "10": "no",
+            "11": "no",
+            "12": "no",
+            "13": "no",
+            "14": "first",
+            "15": "yes",
+            "16": "yes",
+            "17": "yes",
+            "18": "yes",
+            "19": "second",
+            "20": "no",
+            "21": "no",
+            "22": "no",
+            "23": "yes",
+            "24": "yes"
+          },
+          "GPV5.1": {
+            "1": "yes",
+            "2": "yes",
+            "3": "yes",
+            "4": "yes",
+            "5": "yes",
+            "6": "yes",
+            "7": "yes",
+            "8": "yes",
+            "9": "yes",
+            "10": "second",
+            "11": "no",
+            "12": "no",
+            "13": "no",
+            "14": "no",
+            "15": "no",
+            "16": "yes",
+            "17": "yes",
+            "18": "yes",
+            "19": "yes",
+            "20": "yes",
+            "21": "second",
+            "22": "no",
+            "23": "yes",
+            "24": "yes"
+          },
+          "GPV5.2": {
+            "1": "yes",
+            "2": "yes",
+            "3": "yes",
+            "4": "yes",
+            "5": "yes",
+            "6": "yes",
+            "7": "yes",
+            "8": "yes",
+            "9": "yes",
+            "10": "second",
+            "11": "no",
+            "12": "no",
+            "13": "no",
+            "14": "no",
+            "15": "no",
+            "16": "yes",
+            "17": "yes",
+            "18": "yes",
+            "19": "yes",
+            "20": "yes",
+            "21": "second",
+            "22": "no",
+            "23": "no",
+            "24": "no"
+          },
+          "GPV6.1": {
+            "1": "yes",
+            "2": "yes",
+            "3": "yes",
+            "4": "yes",
+            "5": "yes",
+            "6": "yes",
+            "7": "yes",
+            "8": "yes",
+            "9": "yes",
+            "10": "yes",
+            "11": "second",
+            "12": "no",
+            "13": "no",
+            "14": "no",
+            "15": "no",
+            "16": "no",
+            "17": "no",
+            "18": "yes",
+            "19": "yes",
+            "20": "yes",
+            "21": "yes",
+            "22": "second",
+            "23": "no",
+            "24": "no"
+          },
+          "GPV6.2": {
+            "1": "yes",
+            "2": "yes",
+            "3": "yes",
+            "4": "yes",
+            "5": "yes",
+            "6": "yes",
+            "7": "yes",
+            "8": "yes",
+            "9": "yes",
+            "10": "yes",
+            "11": "second",
+            "12": "no",
+            "13": "no",
+            "14": "no",
+            "15": "no",
+            "16": "no",
+            "17": "no",
+            "18": "yes",
+            "19": "yes",
+            "20": "yes",
+            "21": "yes",
+            "22": "second",
+            "23": "no",
+            "24": "no"
+          }
         }
       },
-      "update": "01.12.2026 08:07",
+      "update": "01.12.2026 20:29",
       "today": 1796076000
     }
   }
