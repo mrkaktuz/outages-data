@@ -6,13 +6,13 @@
     "region": "Одеська область",
     "url": "https://www.dtek-oem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2026-12-02T22:31:58+02:00",
+  "updatedAt": "2026-12-02T23:02:50+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:752beceef09e86567d594bd2006ea9c9c10c7a9992442ab4996db32eef52cdef",
-    "sourceUpdatedAt": "02.12.2026 22:21"
+    "contentHash": "sha256:e5d0623a99b43b15afeacd88d69a0f2781e728425ec067a8637caf42c35f11c6",
+    "sourceUpdatedAt": "02.12.2026 22:56"
   },
   "groups": [
     "1.1",
@@ -966,7 +966,7 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-03T14:30:00+02:00",
+          "start": "2026-12-03T13:00:00+02:00",
           "end": "2026-12-03T15:00:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -1072,7 +1072,7 @@
       "intervals": [
         {
           "start": "2026-12-02T21:00:00+02:00",
-          "end": "2026-12-03T00:00:00+02:00",
+          "end": "2026-12-02T23:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -1199,13 +1199,6 @@
         {
           "start": "2026-12-03T07:30:00+02:00",
           "end": "2026-12-03T11:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-03T13:00:00+02:00",
-          "end": "2026-12-03T14:30:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -3798,7 +3791,7 @@
           }
         }
       },
-      "updateFact": "02.12.2026 22:21"
+      "updateFact": "02.12.2026 22:56"
     },
     "fact": {
       "data": {
@@ -4061,7 +4054,7 @@
             "21": "yes",
             "22": "no",
             "23": "no",
-            "24": "no"
+            "24": "yes"
           },
           "GPV6.1": {
             "1": "yes",
@@ -4339,8 +4332,8 @@
             "11": "no",
             "12": "first",
             "13": "yes",
-            "14": "yes",
-            "15": "second",
+            "14": "no",
+            "15": "no",
             "16": "yes",
             "17": "yes",
             "18": "yes",
@@ -4391,8 +4384,8 @@
             "11": "no",
             "12": "first",
             "13": "yes",
-            "14": "no",
-            "15": "first",
+            "14": "yes",
+            "15": "yes",
             "16": "yes",
             "17": "yes",
             "18": "yes",
@@ -4431,7 +4424,7 @@
           }
         }
       },
-      "update": "02.12.2026 22:21",
+      "update": "02.12.2026 22:56",
       "today": 1796162400
     }
   }
