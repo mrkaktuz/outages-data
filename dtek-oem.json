@@ -6,13 +6,13 @@
     "region": "Одеська область",
     "url": "https://www.dtek-oem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2026-12-02T13:25:26+02:00",
+  "updatedAt": "2026-12-02T14:20:40+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:98d5b7698c57104246bf3ff8bb059bf41ab82730bef6e5f9d1d4507ac40e3cae",
-    "sourceUpdatedAt": "02.12.2026 13:19"
+    "contentHash": "sha256:eb34274667346ab728abde2f9620687d4591edc0b4b8637fb53412fabb057858",
+    "sourceUpdatedAt": "02.12.2026 14:17"
   },
   "groups": [
     "1.1",
@@ -37,6 +37,13 @@
         {
           "start": "2026-12-02T06:00:00+02:00",
           "end": "2026-12-02T08:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-02T15:00:00+02:00",
+          "end": "2026-12-02T18:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -3833,7 +3840,7 @@
           }
         }
       },
-      "updateFact": "02.12.2026 13:19"
+      "updateFact": "02.12.2026 14:17"
     },
     "fact": {
       "data": {
@@ -3854,9 +3861,9 @@
             "13": "yes",
             "14": "yes",
             "15": "yes",
-            "16": "yes",
-            "17": "yes",
-            "18": "yes",
+            "16": "no",
+            "17": "no",
+            "18": "no",
             "19": "yes",
             "20": "yes",
             "21": "yes",
@@ -4152,7 +4159,7 @@
           }
         }
       },
-      "update": "02.12.2026 13:19",
+      "update": "02.12.2026 14:17",
       "today": 1796162400
     }
   }
