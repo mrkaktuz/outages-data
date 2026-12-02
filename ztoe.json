@@ -6,13 +6,13 @@
     "region": "Житомирська область",
     "url": "https://www.ztoe.com.ua/unhooking-search.php"
   },
-  "updatedAt": "2026-12-02T00:33:02+02:00",
+  "updatedAt": "2026-12-02T19:26:09+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:6b4ae9edd0ba059b026d4e993a81f2c9ace8f8c0212de56fe2aad804ef916852",
-    "sourceUpdatedAt": "02.12.2026 00:30"
+    "contentHash": "sha256:7c26484cd1846d9534bb38fb07d04970ab71f30fc322cd66ca0bf2e63f9eb5aa",
+    "sourceUpdatedAt": "02.12.2026 19:00"
   },
   "groups": [
     "1.1",
@@ -43,7 +43,7 @@
         },
         {
           "start": "2026-12-02T16:00:00+02:00",
-          "end": "2026-12-02T20:00:00+02:00",
+          "end": "2026-12-02T19:30:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -64,7 +64,7 @@
         },
         {
           "start": "2026-12-02T16:00:00+02:00",
-          "end": "2026-12-02T20:00:00+02:00",
+          "end": "2026-12-02T19:30:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -236,13 +236,6 @@
           "kind": "off",
           "type": "planned",
           "origin": "fact"
-        },
-        {
-          "start": "2026-12-02T20:00:00+02:00",
-          "end": "2026-12-03T00:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
         }
       ]
     },
@@ -344,7 +337,7 @@
             "17": "no",
             "18": "no",
             "19": "no",
-            "20": "no",
+            "20": "first",
             "21": "yes",
             "22": "yes",
             "23": "yes",
@@ -370,7 +363,7 @@
             "17": "no",
             "18": "no",
             "19": "no",
-            "20": "no",
+            "20": "first",
             "21": "yes",
             "22": "yes",
             "23": "yes",
@@ -579,10 +572,10 @@
             "18": "yes",
             "19": "yes",
             "20": "yes",
-            "21": "no",
-            "22": "no",
-            "23": "no",
-            "24": "no"
+            "21": "yes",
+            "22": "yes",
+            "23": "yes",
+            "24": "yes"
           },
           "GPV6.1": {
             "1": "first",
@@ -638,7 +631,7 @@
           }
         }
       },
-      "update": "02.12.2026 00:30",
+      "update": "02.12.2026 19:00",
       "today": 1796162400
     }
   }
