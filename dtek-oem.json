@@ -6,13 +6,13 @@
     "region": "Одеська область",
     "url": "https://www.dtek-oem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2026-12-02T14:20:40+02:00",
+  "updatedAt": "2026-12-02T15:29:43+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:eb34274667346ab728abde2f9620687d4591edc0b4b8637fb53412fabb057858",
-    "sourceUpdatedAt": "02.12.2026 14:17"
+    "contentHash": "sha256:e88450e6680828d5d8ae1b961275de127975e1bbd7be4c4e6e22b4cb7337f578",
+    "sourceUpdatedAt": "02.12.2026 15:25"
   },
   "groups": [
     "1.1",
@@ -156,6 +156,13 @@
         {
           "start": "2026-12-02T06:00:00+02:00",
           "end": "2026-12-02T11:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-02T15:30:00+02:00",
+          "end": "2026-12-02T18:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -385,7 +392,7 @@
       "name": "Черга 2.2",
       "intervals": [
         {
-          "start": "2026-12-02T17:30:00+02:00",
+          "start": "2026-12-02T15:30:00+02:00",
           "end": "2026-12-02T21:00:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -3840,7 +3847,7 @@
           }
         }
       },
-      "updateFact": "02.12.2026 14:17"
+      "updateFact": "02.12.2026 15:25"
     },
     "fact": {
       "data": {
@@ -3887,9 +3894,9 @@
             "13": "yes",
             "14": "yes",
             "15": "yes",
-            "16": "yes",
-            "17": "yes",
-            "18": "yes",
+            "16": "second",
+            "17": "no",
+            "18": "no",
             "19": "yes",
             "20": "yes",
             "21": "yes",
@@ -3939,9 +3946,9 @@
             "13": "yes",
             "14": "yes",
             "15": "yes",
-            "16": "yes",
-            "17": "yes",
-            "18": "second",
+            "16": "second",
+            "17": "no",
+            "18": "no",
             "19": "no",
             "20": "no",
             "21": "no",
@@ -4159,7 +4166,7 @@
           }
         }
       },
-      "update": "02.12.2026 14:17",
+      "update": "02.12.2026 15:25",
       "today": 1796162400
     }
   }
