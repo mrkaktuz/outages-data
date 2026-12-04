@@ -6,13 +6,13 @@
     "region": "Одеська область",
     "url": "https://www.dtek-oem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2026-12-04T06:13:06+02:00",
+  "updatedAt": "2026-12-04T06:17:59+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:a3d7609708d0e499eb69b416984209c6f18f99cf7f3c60eb8eb06b0a3b7fc5d4",
-    "sourceUpdatedAt": "04.12.2026 06:10"
+    "contentHash": "sha256:fce0ec94d5897d89cf0c1a4ab2157734fc189d523a8c773ea381e53766cf31f3",
+    "sourceUpdatedAt": "04.12.2026 06:15"
   },
   "groups": [
     "1.1",
@@ -1141,13 +1141,6 @@
       "name": "Черга 5.2",
       "intervals": [
         {
-          "start": "2026-12-04T08:00:00+02:00",
-          "end": "2026-12-04T08:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
           "start": "2026-12-04T15:00:00+02:00",
           "end": "2026-12-04T22:00:00+02:00",
           "kind": "off",
@@ -1378,13 +1371,6 @@
       "subgroup": "2",
       "name": "Черга 6.2",
       "intervals": [
-        {
-          "start": "2026-12-04T08:00:00+02:00",
-          "end": "2026-12-04T08:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
         {
           "start": "2026-12-04T15:00:00+02:00",
           "end": "2026-12-04T19:00:00+02:00",
@@ -3868,7 +3854,7 @@
           }
         }
       },
-      "updateFact": "04.12.2026 06:10"
+      "updateFact": "04.12.2026 06:15"
     },
     "fact": {
       "data": {
@@ -4116,7 +4102,7 @@
             "6": "yes",
             "7": "yes",
             "8": "yes",
-            "9": "first",
+            "9": "yes",
             "10": "yes",
             "11": "yes",
             "12": "yes",
@@ -4168,7 +4154,7 @@
             "6": "yes",
             "7": "yes",
             "8": "yes",
-            "9": "first",
+            "9": "yes",
             "10": "yes",
             "11": "yes",
             "12": "yes",
@@ -4187,7 +4173,7 @@
           }
         }
       },
-      "update": "04.12.2026 06:10",
+      "update": "04.12.2026 06:15",
       "today": 1796335200
     }
   }
