@@ -6,13 +6,13 @@
     "region": "Житомирська область",
     "url": "https://www.ztoe.com.ua/unhooking-search.php"
   },
-  "updatedAt": "2026-12-05T20:40:50+02:00",
+  "updatedAt": "2026-12-05T21:46:55+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:f8af59e174b85defa223ba37926407f527c9b1b0edcccd19e00497acee5a64fe",
-    "sourceUpdatedAt": "05.12.2026 20:30"
+    "contentHash": "sha256:7eeec77ccee06adc060c49191f543afd64d5fd82c116b9ee04afd80590e7d15a",
+    "sourceUpdatedAt": "05.12.2026 21:30"
   },
   "groups": [
     "1.1",
@@ -344,7 +344,7 @@
         },
         {
           "start": "2026-12-05T20:00:00+02:00",
-          "end": "2026-12-06T00:00:00+02:00",
+          "end": "2026-12-05T22:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -379,7 +379,7 @@
       "intervals": [
         {
           "start": "2026-12-05T20:00:00+02:00",
-          "end": "2026-12-06T00:00:00+02:00",
+          "end": "2026-12-05T22:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -744,8 +744,8 @@
             "20": "yes",
             "21": "no",
             "22": "no",
-            "23": "no",
-            "24": "no"
+            "23": "yes",
+            "24": "yes"
           },
           "GPV5.2": {
             "1": "yes",
@@ -770,8 +770,8 @@
             "20": "yes",
             "21": "no",
             "22": "no",
-            "23": "no",
-            "24": "no"
+            "23": "yes",
+            "24": "yes"
           },
           "GPV6.1": {
             "1": "yes",
@@ -1141,7 +1141,7 @@
           }
         }
       },
-      "update": "05.12.2026 20:30",
+      "update": "05.12.2026 21:30",
       "today": 1796421600
     }
   }
