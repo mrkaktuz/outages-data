@@ -6,13 +6,13 @@
     "region": "Одеська область",
     "url": "https://www.dtek-oem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2026-12-05T21:36:45+02:00",
+  "updatedAt": "2026-12-05T22:17:37+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:6235ef9ef07c1620974946d9488d45bbfdc45d5b14d5334b066af2ba128fad21",
-    "sourceUpdatedAt": "05.12.2026 21:29"
+    "contentHash": "sha256:1c3422151c70073e57459c594b1616928726e95f834be5d8d5c5f27c244c4d42",
+    "sourceUpdatedAt": "05.12.2026 22:15"
   },
   "groups": [
     "1.1",
@@ -582,7 +582,7 @@
         },
         {
           "start": "2026-12-05T19:00:00+02:00",
-          "end": "2026-12-05T23:00:00+02:00",
+          "end": "2026-12-05T22:30:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -1031,13 +1031,6 @@
         {
           "start": "2026-12-05T12:00:00+02:00",
           "end": "2026-12-05T16:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-05T22:30:00+02:00",
-          "end": "2026-12-06T00:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -3728,7 +3721,7 @@
           }
         }
       },
-      "updateFact": "05.12.2026 21:29"
+      "updateFact": "05.12.2026 22:15"
     },
     "fact": {
       "data": {
@@ -3886,7 +3879,7 @@
             "20": "no",
             "21": "no",
             "22": "no",
-            "23": "no",
+            "23": "first",
             "24": "yes"
           },
           "GPV4.1": {
@@ -3990,8 +3983,8 @@
             "20": "yes",
             "21": "yes",
             "22": "yes",
-            "23": "second",
-            "24": "no"
+            "23": "yes",
+            "24": "yes"
           },
           "GPV6.1": {
             "1": "yes",
@@ -4361,7 +4354,7 @@
           }
         }
       },
-      "update": "05.12.2026 21:29",
+      "update": "05.12.2026 22:15",
       "today": 1796421600
     }
   }
