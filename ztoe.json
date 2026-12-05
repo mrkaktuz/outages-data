@@ -11,7 +11,7 @@
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:c77f7251dd376855e9eea75382ff10899079aac0aeb2bac0cae5ea37490e3b60",
+    "contentHash": "sha256:19a55ec98e883325a4922af2d7593bcf5352b260f2eb9963ed5a77603a9c857c",
     "sourceUpdatedAt": "05.12.2026 09:00"
   },
   "groups": [
@@ -195,6 +195,13 @@
       "subgroup": "1",
       "name": "Черга 5.1",
       "intervals": [
+        {
+          "start": "2026-12-05T09:30:00+02:00",
+          "end": "2026-12-05T12:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
         {
           "start": "2026-12-05T20:00:00+02:00",
           "end": "2026-12-06T00:00:00+02:00",
@@ -500,9 +507,9 @@
             "7": "yes",
             "8": "yes",
             "9": "yes",
-            "10": "yes",
-            "11": "yes",
-            "12": "yes",
+            "10": "second",
+            "11": "no",
+            "12": "no",
             "13": "yes",
             "14": "yes",
             "15": "yes",
