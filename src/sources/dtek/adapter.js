@@ -6,7 +6,9 @@
 
 import { CollectError, STATUS } from '../../core/errors.js';
 import { log } from '../../core/logger.js';
+import { toKyivIso } from '../../core/time.js';
 import { normalize } from './normalize.js';
+import { extractAttentionBlocks, noticeText } from './notice.js';
 
 const NAV_TIMEOUT_MS = Number(process.env.DTEK_NAV_TIMEOUT_MS || 45000);
 const DATA_TIMEOUT_MS = Number(process.env.DTEK_DATA_TIMEOUT_MS || 180000);
@@ -112,6 +114,26 @@ async function onWaitingRoom(page, mainHtml) {
   return false;
 }
 
+/**
+ * The "Увага" banner of the loaded page: `{ text, fetchedAt }`, with `text: ''`
+ * when the page has no banner. Read from the live DOM, or from `html` (the
+ * inline fallback) when given; null if the page could not be read at all.
+ */
+export async function readNotice(page, html = null) {
+  const fetchedAt = toKyivIso(new Date());
+  let blocks = null;
+  try {
+    blocks =
+      html != null
+        ? extractAttentionBlocks(html)
+        : await page.$$eval('.m-attention__text', (els) => els.map((el) => el.innerHTML));
+  } catch {
+    blocks = null; // a banner we could not read must never fail the schedule
+  }
+  if (!Array.isArray(blocks)) return null;
+  return { text: noticeText(blocks), fetchedAt };
+}
+
 /** Dismiss the promo/info modal that sometimes covers the page. */
 async function dismissModal(page) {
   await page.locator('[data-micromodal-close]').first().click({ timeout: 1500 }).catch(() => {});
@@ -159,7 +181,8 @@ async function fetchSnapshot(page, url) {
   let reachedRealPage = false;
   let reloads = 0;
 
-  const loaded = (snapshot) => {
+  const loaded = async (snapshot, html = null) => {
+    snapshot.notice = await readNotice(page, html);
     if (sawChallenge || overloadSince !== null) {
       log.info('DTEK page loaded', {
         url,
@@ -174,7 +197,7 @@ async function fetchSnapshot(page, url) {
   while (Date.now() < deadline) {
     // 1) Fast path: the app JS populated the live global.
     const raw = await readSnapshot(page).catch(() => null);
-    if (raw) return loaded(raw);
+    if (raw) return await loaded(raw);
 
     // 2) The cleared page embeds preset/fact inline — parse straight from HTML
     //    the moment the real page is served, without waiting for its JS.
@@ -184,7 +207,7 @@ async function fetchSnapshot(page, url) {
     if (!stub && !overloaded) {
       reachedRealPage = true;
       const fallback = extractFromHtml(html);
-      if (fallback) return loaded(fallback);
+      if (fallback) return await loaded(fallback, html);
     }
 
     // 3) Overload page → wait patiently, never reload; give it the full
@@ -223,6 +246,7 @@ async function fetchSnapshot(page, url) {
   const fallback = extractFromHtml(html);
   if (fallback) {
     log.info('used HTML fallback extraction', { url });
+    fallback.notice = await readNotice(page, html);
     return fallback;
   }
   if (overloadSince !== null) {

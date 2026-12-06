@@ -13,6 +13,7 @@ import {
   buildSuccessDocument,
   buildFailureDocument,
   reconcileDocument,
+  applyNotice,
   reconcileIndex,
   buildIndex,
   saveDocument,
@@ -166,11 +167,17 @@ export async function runPipeline({ sources, outDir, attempts = 3, storageStateP
   return { docs, allOk };
 }
 
-/** Save a document, keeping the previous one when nothing but the timestamp changed. */
+/**
+ * Save a document, keeping the previous one when nothing but the timestamp
+ * changed. The DTEK banner (`notice`) may rewrite the file but is never a
+ * `changed` — so it triggers no notification and no log entry.
+ */
 async function persistDocument(outDir, candidate, previous) {
-  const doc = reconcileDocument(candidate, previous);
+  const reconciled = reconcileDocument(candidate, previous);
+  const changed = reconciled !== previous;
+  const doc = applyNotice(reconciled, candidate.notice, previous);
   await saveDocument(outDir, doc);
-  return { doc, changed: doc !== previous };
+  return { doc, changed };
 }
 
 /** Write the index only when the source set/state actually changed. */

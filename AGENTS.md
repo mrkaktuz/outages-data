@@ -31,6 +31,7 @@ src/
     dtek/
       adapter.js     shared DTEK fetch (DisconSchedule) + HTML fallback
       normalize.js   DisconSchedule -> normalized schedule (also reused by ztoe)
+      notice.js      "Увага" banner (.m-attention__text) HTML -> stable plain text
       dtek-krem.js   config: Kyiv region
       dtek-kem.js    config: Kyiv city
     ztoe/
@@ -218,7 +219,7 @@ the research isn't lost if it's revisited:
 ## Output schema (normalized)
 
 `data/<source>.json`: `{ schemaVersion, source{id,name,region,url}, updatedAt,
-status{ok,code,message,contentHash,sourceUpdatedAt}, groups[], schedules{label ->
+status{ok,code,message,contentHash,sourceUpdatedAt}, notice, groups[], schedules{label ->
 {group,subgroup,name,intervals[]}}, raw{preset,fact} }`.
 Interval: `{ start, end, kind: off|possible, type: planned|possible|emergency|
 stabilization, origin: preset|fact }`, times ISO 8601 with Kyiv offset.
@@ -226,6 +227,36 @@ stabilization, origin: preset|fact }`, times ISO 8601 with Kyiv offset.
 Normalization (`normalize.js`): expand `preset` over a rolling `HORIZON_DAYS`
 (7) of concrete dates; `fact` overrides `preset` for the dates it covers; merge
 adjacent same kind+type intervals; `yes`/unknown produce no interval.
+
+### `notice` — DTEK "Увага" banner
+
+`notice: { text, fetchedAt } | null` (top level; same `SCHEMA_VERSION`). Consumer:
+the svitlo-pm bot (`parseOutagesData`/`bannerOf`), as a fallback to its own
+A-Parser read, to tell whether announced emergency outages in Kyiv region are in
+force (Ukrenergo's app, its previous safeguard, died 2026-12-01). The bot trusts
+the banner only if `fetchedAt` is ≤30 min old and rejects stamps >5 min in the
+future, and takes the fresher of its two sources.
+
+- Read by `readNotice` (`sources/dtek/adapter.js`) from the page already loaded —
+  no extra request: live DOM `innerHTML` of `.m-attention__text`, or the same
+  blocks cut from the inline HTML on the fallback path. Both go through
+  `noticeText` (`sources/dtek/notice.js`): `<br>`/`</p>`/`</div>` → `\n`, source
+  whitespace collapsed, tags stripped, entities decoded (bad codes → U+FFFD),
+  empty blocks dropped, duplicates once, `\n\n` between blocks, ≤4000 chars.
+  Same page ⇒ byte-identical text.
+- `text: ""` = page read, no banner. `null` = non-DTEK source (ztoe, mykolaiv),
+  page unreadable, or never read yet. All DTEK regions get it (krem, kem, dnem, oem).
+- **Never a change.** `persistDocument` takes `changed` from `reconcileDocument`
+  (which ignores `notice`), then `applyNotice` puts the picked notice on top. So a
+  banner change rewrites the file but gives no notification, no log entry, no
+  `updatedAt`/`contentHash` bump (`computeHash` doesn't see it).
+- **Commit volume.** Stamping `fetchedAt` every ~5-min run would make every run a
+  commit (~270/day vs ~60 now — log.jsonl does NOT commit every run). `pickNotice`
+  keeps the previous notice while the text is the same and its stamp is younger
+  than `NOTICE_REFRESH_MS` (default 15 min) — still honest, the text was read
+  then — so it costs ~4 extra commits/hour and the stamp stays well under the
+  bot's 30 min. New text is published at once with its own stamp.
+- Failed run (`buildFailureDocument`): previous `notice` with its old `fetchedAt`.
 
 ## Publishing model
 
@@ -361,7 +392,8 @@ too fragile.) Reminder: workflow_dispatch must exist on the default branch.
 `LOG_LEVEL` (debug|info|warn|error), `STORAGE_STATE_PATH` (persist cookies between
 runs), `HEADFUL` (`1`/`true` → launch a real on-screen browser; CI sets it and wraps
 the run in `xvfb-run` to clear Incapsula), `DTEK_DATA_TIMEOUT_MS` (default 180000),
-`DTEK_NAV_TIMEOUT_MS` (45000), `DTEK_OVERLOAD_WAIT_MS` (300000), `CHROMIUM_EXECUTABLE` (override Chromium path — used
+`DTEK_NAV_TIMEOUT_MS` (45000), `DTEK_OVERLOAD_WAIT_MS` (300000), `NOTICE_REFRESH_MS`
+(900000 — how long an unchanged DTEK banner keeps its `fetchedAt`), `CHROMIUM_EXECUTABLE` (override Chromium path — used
 for local sandboxes).
 Secrets (CI): `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, optional `TELEGRAM_THREAD_ID`.
 External scheduler holds its own PAT (not a repo secret).
@@ -372,7 +404,7 @@ External scheduler holds its own PAT (not a repo secret).
 npm ci && npx playwright install --with-deps chromium
 node src/index.js                 # all sources -> ./data
 node src/index.js --source dtek-krem --out ./out
-npm test                          # 20 unit tests, no browser required
+npm test                          # 82 unit tests, no browser required
 ```
 
 Live verification is via Actions: trigger a run (push to main or workflow_dispatch),

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { __test__ } from '../src/sources/dtek/adapter.js';
+import { __test__, readNotice } from '../src/sources/dtek/adapter.js';
+import { blockToText, decodeEntities, extractAttentionBlocks, noticeText, NOTICE_MAX_LENGTH } from '../src/sources/dtek/notice.js';
 
 test('extractFromHtml reads inline DisconSchedule literals', () => {
   const html =
@@ -60,6 +61,7 @@ function fakePage(script, { tick = async () => {} } = {}) {
     waitForTimeout: tick,
     locator: () => ({ first: () => ({ click: async () => {} }) }),
     content: async () => state().html,
+    $$eval: async () => state().attention ?? [],
     mainFrame: () => mainFrame,
     frames: () => (state().frameHtml ? [mainFrame, childFrame] : [mainFrame]),
     evaluate: async () => {
@@ -172,4 +174,62 @@ test('fetchSnapshot does not reload a page that moved on during the pause', asyn
   };
   await __test__.fetchSnapshot(page, 'https://example/ua/shutdowns');
   assert.equal(calls.reload, 0);
+});
+
+/** Banner markup as it sits on dtek-krem /ua/shutdowns (text from 06.12.2026). */
+const ATTENTION_HTML =
+  '<div class="m-attention">\r\n  <div class="m-attention__icon"><svg><path d="M0"/></svg></div>\r\n' +
+  '  <div class="m-attention__text">\r\n    <p>За наказом НЕК Укренерго 06.12 діють&nbsp;стабілізаційні ' +
+  'відключення електроенергії.<br>\r\n    Через аварію в мережі знеструмлені частково ' +
+  '<strong>Броварський</strong> та Бориспільський райони.</p>\r\n    <p>Тут графіки не діють.</p>\r\n  </div>\r\n</div>';
+const ATTENTION_TEXT =
+  'За наказом НЕК Укренерго 06.12 діють стабілізаційні відключення електроенергії.\n' +
+  'Через аварію в мережі знеструмлені частково Броварський та Бориспільський райони.\n' +
+  'Тут графіки не діють.';
+
+test('notice: banner HTML becomes clean, stable text', () => {
+  const blocks = extractAttentionBlocks(ATTENTION_HTML);
+  assert.equal(blocks.length, 1);
+  assert.equal(noticeText(blocks), ATTENTION_TEXT);
+});
+
+test('notice: duplicate and empty blocks, nested divs, cap', () => {
+  const html =
+    `<div class="x m-attention__text"><div>Один</div></div>` +
+    `<div class='m-attention__text'> &nbsp; </div>` +
+    `<div class="m-attention__text"><div>Один</div></div>` +
+    `<div class="m-attention__text-other">не те</div>` +
+    `<div class="m-attention__text">Два</div>`;
+  const blocks = extractAttentionBlocks(html);
+  assert.equal(blocks.length, 4);
+  assert.equal(noticeText(blocks), 'Один\n\nДва');
+  assert.equal(noticeText(['я'.repeat(NOTICE_MAX_LENGTH + 50)]).length, NOTICE_MAX_LENGTH);
+  assert.equal(noticeText([]), '');
+});
+
+test('notice: entities decode, malformed codes become U+FFFD', () => {
+  assert.equal(decodeEntities('&laquo;А&raquo; &#1041; &#x42; &amp;nbsp; &#0; &#xD800; &bogus;'), '«А» Б B &nbsp; � � &bogus;');
+  assert.equal(blockToText('a<script>x()</script>\n\n  b<br/><br><br><br>c'), 'a b\n\nc');
+});
+
+test('readNotice: live DOM, no banner, unreadable page, HTML fallback', async () => {
+  const live = await readNotice({ $$eval: async () => [extractAttentionBlocks(ATTENTION_HTML)[0]] });
+  assert.equal(live.text, ATTENTION_TEXT);
+  assert.match(live.fetchedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/);
+  assert.ok(Math.abs(Date.parse(live.fetchedAt) - Date.now()) < 5000);
+
+  assert.equal((await readNotice({ $$eval: async () => [] })).text, '');
+  assert.equal(await readNotice({ $$eval: async () => { throw new Error('detached'); } }), null);
+  assert.equal(await readNotice({}), null);
+  assert.equal((await readNotice({}, `<html>${ATTENTION_HTML}</html>`)).text, ATTENTION_TEXT);
+  assert.equal((await readNotice({}, '<html>без банера</html>')).text, '');
+});
+
+test('fetchSnapshot attaches the banner read from the loaded page', async () => {
+  const page = fakePage([{ ...READY, attention: extractAttentionBlocks(ATTENTION_HTML) }]);
+  const raw = await __test__.fetchSnapshot(page, 'https://example/ua/shutdowns');
+  assert.equal(raw.notice.text, ATTENTION_TEXT);
+  const bare = await __test__.fetchSnapshot(fakePage([READY]), 'https://example/ua/shutdowns');
+  assert.deepEqual(Object.keys(bare.notice), ['text', 'fetchedAt']);
+  assert.equal(bare.notice.text, '');
 });

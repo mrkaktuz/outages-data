@@ -161,6 +161,34 @@ export function reconcileDocument(candidate, previous) {
   return candidate;
 }
 
+/** How long an unchanged banner keeps its `fetchedAt` before it is re-stamped. */
+export const NOTICE_REFRESH_MS = Number(process.env.NOTICE_REFRESH_MS || 15 * 60 * 1000);
+
+const sameNotice = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+
+/**
+ * Which `notice` to publish. The banner is not schedule data: it never counts as
+ * a change (no notification, no `updatedAt`/`contentHash` bump). Its `fetchedAt`
+ * is what a consumer judges freshness by, yet re-stamping it on every ~5-min poll
+ * would cost a data-branch commit per run. So while the text stays the same the
+ * previous stamp is kept until it is `refreshMs` old — still honest, the text
+ * WAS read then — and a new text is published at once.
+ */
+export function pickNotice(candidate, previous, { refreshMs = NOTICE_REFRESH_MS } = {}) {
+  if (!candidate || !previous || candidate.text !== previous.text) return candidate ?? null;
+  const age = Date.parse(candidate.fetchedAt) - Date.parse(previous.fetchedAt);
+  return age >= 0 && age < refreshMs ? previous : candidate;
+}
+
+/**
+ * Put the picked notice onto the reconciled document. Returns `doc` itself when
+ * the notice is already the same, so an unchanged file stays byte-identical.
+ */
+export function applyNotice(doc, candidateNotice, previous, options) {
+  const notice = pickNotice(candidateNotice, previous?.notice, options);
+  return 'notice' in doc && sameNotice(doc.notice, notice) ? doc : { ...doc, notice };
+}
+
 /** Same idea for the index, ignoring its generation timestamp. */
 export function reconcileIndex(candidate, previous) {
   return equalIgnoring(candidate, previous, ['generatedAt']) ? previous : candidate;
@@ -182,6 +210,7 @@ export function buildSuccessDocument(adapter, parsed, raw, now = new Date()) {
       contentHash: computeHash({ groups, schedules, raw: rawSnapshot }),
       sourceUpdatedAt: raw.sourceUpdatedAt ?? null,
     },
+    notice: raw.notice ?? null,
     groups,
     schedules,
     raw: rawSnapshot,
@@ -204,6 +233,8 @@ export function buildFailureDocument(adapter, previous, code, message, now = new
       contentHash: previous?.status?.contentHash ?? null,
       sourceUpdatedAt: previous?.status?.sourceUpdatedAt ?? null,
     },
+    // The last banner with its original fetchedAt: honest, and goes stale by itself.
+    notice: previous?.notice ?? null,
     groups,
     schedules,
     raw,
