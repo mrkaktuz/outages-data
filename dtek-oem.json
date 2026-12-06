@@ -6,13 +6,13 @@
     "region": "Одеська область",
     "url": "https://www.dtek-oem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2026-12-06T15:09:18+02:00",
+  "updatedAt": "2026-12-06T17:57:34+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:f9e6f96aaa68c2097d6d290a0f18c99defb8cf73cb50eba28696b3b0b3d06bab",
-    "sourceUpdatedAt": "06.12.2026 15:03"
+    "contentHash": "sha256:6ec9e1e8867d97fd81ee5e2ea750768de49f34ae0ebc37fc97a38cc00557ad0a",
+    "sourceUpdatedAt": "06.12.2026 17:51"
   },
   "groups": [
     "1.1",
@@ -386,7 +386,7 @@
       "intervals": [
         {
           "start": "2026-12-06T15:30:00+02:00",
-          "end": "2026-12-06T20:00:00+02:00",
+          "end": "2026-12-06T18:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -498,7 +498,7 @@
       "intervals": [
         {
           "start": "2026-12-06T16:00:00+02:00",
-          "end": "2026-12-06T20:30:00+02:00",
+          "end": "2026-12-06T20:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -722,7 +722,7 @@
       "intervals": [
         {
           "start": "2026-12-06T16:00:00+02:00",
-          "end": "2026-12-06T20:30:00+02:00",
+          "end": "2026-12-06T20:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -1318,6 +1318,13 @@
         {
           "start": "2026-12-06T10:00:00+02:00",
           "end": "2026-12-06T13:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-06T19:30:00+02:00",
+          "end": "2026-12-06T21:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -3805,7 +3812,7 @@
           }
         }
       },
-      "updateFact": "06.12.2026 15:03"
+      "updateFact": "06.12.2026 17:51"
     },
     "fact": {
       "data": {
@@ -3907,8 +3914,8 @@
             "16": "second",
             "17": "no",
             "18": "no",
-            "19": "no",
-            "20": "no",
+            "19": "yes",
+            "20": "yes",
             "21": "yes",
             "22": "yes",
             "23": "yes",
@@ -3935,7 +3942,7 @@
             "18": "no",
             "19": "no",
             "20": "no",
-            "21": "first",
+            "21": "yes",
             "22": "yes",
             "23": "yes",
             "24": "yes"
@@ -3987,7 +3994,7 @@
             "18": "no",
             "19": "no",
             "20": "no",
-            "21": "first",
+            "21": "yes",
             "22": "yes",
             "23": "yes",
             "24": "yes"
@@ -4116,15 +4123,15 @@
             "17": "yes",
             "18": "yes",
             "19": "yes",
-            "20": "yes",
-            "21": "yes",
+            "20": "second",
+            "21": "no",
             "22": "yes",
             "23": "yes",
             "24": "yes"
           }
         }
       },
-      "update": "06.12.2026 15:03",
+      "update": "06.12.2026 17:51",
       "today": 1796508000
     }
   }
