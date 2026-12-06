@@ -83,6 +83,15 @@
     background: var(--pos-bg); border: 1px solid var(--pos); color: var(--ink);
   }
   .banner.show { display: block; }
+  .notice {
+    display: none; margin: 0 0 14px; padding: 10px 14px; border-radius: 8px; font-size: 14px;
+    background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--bolt);
+    color: var(--ink);
+  }
+  .notice.show { display: block; }
+  .notice b { display: block; margin: 0 0 4px; }
+  .notice .text { white-space: pre-line; }
+  .notice .when { display: block; margin-top: 6px; font-size: 12px; color: var(--ink-2); }
   .tablewrap {
     background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
     overflow-x: auto; max-width: 100%;
@@ -174,6 +183,7 @@
   <label class="check"><input type="checkbox" id="hideEmpty"> Приховати черги без відключень</label>
 </div>
 
+<div class="notice" id="notice" role="note"><b>⚡ Увага — повідомлення оператора</b><span class="text"></span><span class="when"></span></div>
 <div class="banner" id="banner"></div>
 <div class="tablewrap" id="tablewrap"></div>
 
@@ -215,6 +225,7 @@
 
   const $ = (id) => document.getElementById(id);
   const els = { region: $('region'), date: $('date'), meta: $('meta'), banner: $('banner'),
+                notice: $('notice'),
                 wrap: $('tablewrap'), title: $('title'), hideEmpty: $('hideEmpty'),
                 themeBtn: $('themeBtn') };
   const DOW = ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
@@ -332,7 +343,22 @@
              parse_error: 'помилка розбору даних джерела', no_data: 'джерело не віддало даних' }[st] || st;
   }
 
+  // банер «Увага» з сайту оператора (поле notice; є лише в ДТЕК)
+  function renderNotice() {
+    const n = state.doc?.notice;
+    const show = Boolean(n && n.text);
+    els.notice.classList.toggle('show', show);
+    if (!show) return;
+    els.notice.querySelector('.text').textContent = n.text;
+    const t = n.fetchedAt ? new Date(n.fetchedAt) : null;
+    els.notice.querySelector('.when').textContent = t && !isNaN(t)
+      ? 'Станом на ' + t.toLocaleString('uk-UA', { timeZone: 'Europe/Kyiv', day: '2-digit', month: '2-digit',
+          hour: '2-digit', minute: '2-digit' }).replace(',', '')
+      : '';
+  }
+
   function render() {
+    renderNotice();
     const doc = state.doc, ymd = state.date;
     const src = state.index.sources.find((s) => s.id === state.region);
     els.title.textContent = `Графік відключень — ${src ? src.region : ''}`;
@@ -441,7 +467,14 @@
       try {
         const file = state.index.sources.find((s) => s.id === state.region)?.file || `${state.region}.json`;
         const doc = await fetchJson(file);
-        if (doc.updatedAt === state.doc?.updatedAt && doc.status?.code === state.doc?.status?.code) return;
+        if (doc.updatedAt === state.doc?.updatedAt && doc.status?.code === state.doc?.status?.code) {
+          // банер не рухає updatedAt — оновлюємо лише його, без ререндеру таблиці
+          if (JSON.stringify(doc.notice ?? null) !== JSON.stringify(state.doc?.notice ?? null)) {
+            state.doc = doc;
+            renderNotice();
+          }
+          return;
+        }
         state.doc = doc;
         const dates = availableDates(doc);
         const want = dates.includes(state.date) ? state.date : kyivToday();
