@@ -6,13 +6,13 @@
     "region": "Київська область",
     "url": "https://www.dtek-krem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2026-12-06T06:15:10+02:00",
+  "updatedAt": "2026-12-06T06:30:47+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:15473b68bbb43750f7dc168133c0ab9c43f9231e88625cdb47abdbe5a1d6e36b",
-    "sourceUpdatedAt": "06.12.2026 06:07"
+    "contentHash": "sha256:c340f52d63dbf88b9a2c70c700b124902cf97d9d00a7765ce506c9af9d6b7dcb",
+    "sourceUpdatedAt": "06.12.2026 06:25"
   },
   "groups": [
     "1.1",
@@ -504,13 +504,6 @@
       "name": "Черга 3.1",
       "intervals": [
         {
-          "start": "2026-12-06T08:00:00+02:00",
-          "end": "2026-12-06T08:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
           "start": "2026-12-06T15:30:00+02:00",
           "end": "2026-12-06T20:00:00+02:00",
           "kind": "off",
@@ -623,7 +616,7 @@
       "name": "Черга 3.2",
       "intervals": [
         {
-          "start": "2026-12-06T08:00:00+02:00",
+          "start": "2026-12-06T07:00:00+02:00",
           "end": "2026-12-06T09:30:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -3875,7 +3868,7 @@
           }
         }
       },
-      "updateFact": "06.12.2026 06:07"
+      "updateFact": "06.12.2026 06:25"
     },
     "fact": {
       "data": {
@@ -3993,7 +3986,7 @@
             "6": "yes",
             "7": "yes",
             "8": "yes",
-            "9": "first",
+            "9": "yes",
             "10": "yes",
             "11": "yes",
             "12": "yes",
@@ -4018,7 +4011,7 @@
             "5": "yes",
             "6": "yes",
             "7": "yes",
-            "8": "yes",
+            "8": "no",
             "9": "no",
             "10": "first",
             "11": "yes",
@@ -4194,7 +4187,7 @@
           }
         }
       },
-      "update": "06.12.2026 06:07",
+      "update": "06.12.2026 06:25",
       "today": 1796508000
     }
   }
