@@ -11,7 +11,7 @@
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:6810131cd4a792a72c849d56f0c26473edb74c76c51aecb8de857f549080f95b",
+    "contentHash": "sha256:0013970f1fb014dcdb8632c1cab2a7239310a4efb05f8cac1f585bcd898c369e",
     "sourceUpdatedAt": "08.12.2026 06:00"
   },
   "notice": null,
@@ -379,6 +379,13 @@
       "name": "Черга 6.2",
       "intervals": [
         {
+          "start": "2026-12-08T06:30:00+02:00",
+          "end": "2026-12-08T09:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
           "start": "2026-12-08T12:00:00+02:00",
           "end": "2026-12-08T16:00:00+02:00",
           "kind": "off",
@@ -716,9 +723,9 @@
             "4": "yes",
             "5": "yes",
             "6": "yes",
-            "7": "yes",
-            "8": "yes",
-            "9": "yes",
+            "7": "second",
+            "8": "no",
+            "9": "no",
             "10": "yes",
             "11": "yes",
             "12": "yes",
