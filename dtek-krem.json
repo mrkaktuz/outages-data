@@ -6,11 +6,11 @@
     "region": "Київська область",
     "url": "https://www.dtek-krem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2026-12-10T01:21:57+02:00",
+  "updatedAt": "2026-12-10T01:29:29+02:00",
   "status": {
-    "ok": true,
-    "code": "ok",
-    "message": null,
+    "ok": false,
+    "code": "timeout",
+    "message": "page.goto: Timeout 45000ms exceeded. Call log: - navigating to \"https://www.dtek-krem.com.ua/ua/shutdowns\", waiting until \"domcontentloaded\"",
     "contentHash": "sha256:0610c213afe93eaf15314206bb858212d823e233e6f72938e1dfe62526705ca7",
     "sourceUpdatedAt": "09.12.2026 22:31"
   },
