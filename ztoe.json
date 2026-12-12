@@ -6,13 +6,13 @@
     "region": "Житомирська область",
     "url": "https://www.ztoe.com.ua/unhooking-search.php"
   },
-  "updatedAt": "2026-12-12T01:11:34+02:00",
+  "updatedAt": "2026-12-12T03:03:31+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:aceb36992828c8ad2fb896e9e4e80484598af99962ae1122107727eaa77cfefc",
-    "sourceUpdatedAt": "12.12.2026 01:00"
+    "contentHash": "sha256:ea537dc00b4949f8fe13aebf5de8ed5c8b79df3136bbc4508b43480623f009dc",
+    "sourceUpdatedAt": "12.12.2026 03:00"
   },
   "notice": null,
   "groups": [
@@ -134,13 +134,6 @@
       "name": "Черга 3.1",
       "intervals": [
         {
-          "start": "2026-12-12T03:30:00+02:00",
-          "end": "2026-12-12T06:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
           "start": "2026-12-12T10:00:00+02:00",
           "end": "2026-12-12T14:00:00+02:00",
           "kind": "off",
@@ -161,13 +154,6 @@
       "subgroup": "2",
       "name": "Черга 3.2",
       "intervals": [
-        {
-          "start": "2026-12-12T03:30:00+02:00",
-          "end": "2026-12-12T06:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
         {
           "start": "2026-12-12T10:00:00+02:00",
           "end": "2026-12-12T14:00:00+02:00",
@@ -489,9 +475,9 @@
             "1": "yes",
             "2": "yes",
             "3": "yes",
-            "4": "second",
-            "5": "no",
-            "6": "no",
+            "4": "yes",
+            "5": "yes",
+            "6": "yes",
             "7": "yes",
             "8": "yes",
             "9": "yes",
@@ -515,9 +501,9 @@
             "1": "yes",
             "2": "yes",
             "3": "yes",
-            "4": "second",
-            "5": "no",
-            "6": "no",
+            "4": "yes",
+            "5": "yes",
+            "6": "yes",
             "7": "yes",
             "8": "yes",
             "9": "yes",
@@ -695,7 +681,7 @@
           }
         }
       },
-      "update": "12.12.2026 01:00",
+      "update": "12.12.2026 03:00",
       "today": 1797026400
     }
   }
