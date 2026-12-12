@@ -6,13 +6,13 @@
     "region": "Житомирська область",
     "url": "https://www.ztoe.com.ua/unhooking-search.php"
   },
-  "updatedAt": "2026-12-12T11:26:56+02:00",
+  "updatedAt": "2026-12-12T14:09:32+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:61635d309cd6a2f49b29235d9c0e25b40bc0d76f72da2085da2a32a5df9a5d6c",
-    "sourceUpdatedAt": "12.12.2026 11:00"
+    "contentHash": "sha256:f080756e4e7212b264958e5cae263a3f0842a21bc79850ce50759b42d55f4692",
+    "sourceUpdatedAt": "12.12.2026 14:00"
   },
   "notice": null,
   "groups": [
@@ -45,6 +45,13 @@
         {
           "start": "2026-12-12T10:00:00+02:00",
           "end": "2026-12-12T11:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-12T14:00:00+02:00",
+          "end": "2026-12-12T15:30:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -141,6 +148,13 @@
           "origin": "fact"
         },
         {
+          "start": "2026-12-12T15:30:00+02:00",
+          "end": "2026-12-12T17:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
           "start": "2026-12-12T18:00:00+02:00",
           "end": "2026-12-12T22:00:00+02:00",
           "kind": "off",
@@ -162,7 +176,7 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-12T18:00:00+02:00",
+          "start": "2026-12-12T17:00:00+02:00",
           "end": "2026-12-12T22:00:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -389,8 +403,8 @@
             "12": "first",
             "13": "yes",
             "14": "yes",
-            "15": "yes",
-            "16": "yes",
+            "15": "no",
+            "16": "first",
             "17": "yes",
             "18": "yes",
             "19": "no",
@@ -494,8 +508,8 @@
             "13": "no",
             "14": "no",
             "15": "yes",
-            "16": "yes",
-            "17": "yes",
+            "16": "second",
+            "17": "no",
             "18": "yes",
             "19": "no",
             "20": "no",
@@ -522,7 +536,7 @@
             "15": "yes",
             "16": "yes",
             "17": "yes",
-            "18": "yes",
+            "18": "no",
             "19": "no",
             "20": "no",
             "21": "no",
@@ -688,7 +702,7 @@
           }
         }
       },
-      "update": "12.12.2026 11:00",
+      "update": "12.12.2026 14:00",
       "today": 1797026400
     }
   }
