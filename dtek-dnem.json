@@ -11,7 +11,7 @@
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:5c16d08a8de6b8d526e0354bcbb221bcc742536fac17afb410350615075ea83b",
+    "contentHash": "sha256:d00a154005a3be4f28822719cc1321a9f6d3c841bd6f20da46d9a0c7b0d82150",
     "sourceUpdatedAt": "12.12.2026 22:35"
   },
   "notice": {
@@ -62,27 +62,6 @@
       "subgroup": "1",
       "name": "Черга 1.1",
       "intervals": [
-        {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T01:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T07:00:00+02:00",
-          "end": "2026-12-12T10:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T16:00:00+02:00",
-          "end": "2026-12-12T22:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
         {
           "start": "2026-12-13T07:00:00+02:00",
           "end": "2026-12-13T11:30:00+02:00",
@@ -147,20 +126,6 @@
       "name": "Черга 1.2",
       "intervals": [
         {
-          "start": "2026-12-12T03:00:00+02:00",
-          "end": "2026-12-12T10:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T13:30:00+02:00",
-          "end": "2026-12-12T20:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
           "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T07:00:00+02:00",
           "kind": "possible",
@@ -257,6 +222,20 @@
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T03:00:00+02:00",
+          "end": "2026-12-19T10:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T13:30:00+02:00",
+          "end": "2026-12-19T20:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
         }
       ]
     },
@@ -265,27 +244,6 @@
       "subgroup": "1",
       "name": "Черга 2.1",
       "intervals": [
-        {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T01:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T08:00:00+02:00",
-          "end": "2026-12-12T13:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T16:00:00+02:00",
-          "end": "2026-12-12T19:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
         {
           "start": "2026-12-13T07:00:00+02:00",
           "end": "2026-12-13T09:30:00+02:00",
@@ -350,20 +308,6 @@
       "name": "Черга 2.2",
       "intervals": [
         {
-          "start": "2026-12-12T03:00:00+02:00",
-          "end": "2026-12-12T10:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T13:30:00+02:00",
-          "end": "2026-12-12T20:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
           "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T07:00:00+02:00",
           "kind": "possible",
@@ -460,6 +404,20 @@
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T03:00:00+02:00",
+          "end": "2026-12-19T10:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T13:30:00+02:00",
+          "end": "2026-12-19T20:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
         }
       ]
     },
@@ -468,20 +426,6 @@
       "subgroup": "1",
       "name": "Черга 3.1",
       "intervals": [
-        {
-          "start": "2026-12-12T07:00:00+02:00",
-          "end": "2026-12-12T10:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T16:00:00+02:00",
-          "end": "2026-12-12T20:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
         {
           "start": "2026-12-13T01:00:00+02:00",
           "end": "2026-12-13T03:30:00+02:00",
@@ -560,27 +504,6 @@
       "name": "Черга 3.2",
       "intervals": [
         {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T03:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T06:30:00+02:00",
-          "end": "2026-12-12T13:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T17:00:00+02:00",
-          "end": "2026-12-13T00:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
           "start": "2026-12-13T03:30:00+02:00",
           "end": "2026-12-13T10:30:00+02:00",
           "kind": "possible",
@@ -673,7 +596,21 @@
         },
         {
           "start": "2026-12-18T20:00:00+02:00",
-          "end": "2026-12-19T00:00:00+02:00",
+          "end": "2026-12-19T03:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T06:30:00+02:00",
+          "end": "2026-12-19T13:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T17:00:00+02:00",
+          "end": "2026-12-20T00:00:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
@@ -685,20 +622,6 @@
       "subgroup": "1",
       "name": "Черга 4.1",
       "intervals": [
-        {
-          "start": "2026-12-12T08:00:00+02:00",
-          "end": "2026-12-12T13:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T16:00:00+02:00",
-          "end": "2026-12-12T19:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
         {
           "start": "2026-12-13T01:00:00+02:00",
           "end": "2026-12-13T03:30:00+02:00",
@@ -777,27 +700,6 @@
       "name": "Черга 4.2",
       "intervals": [
         {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T03:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T06:30:00+02:00",
-          "end": "2026-12-12T13:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T17:00:00+02:00",
-          "end": "2026-12-13T00:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
           "start": "2026-12-13T03:30:00+02:00",
           "end": "2026-12-13T10:30:00+02:00",
           "kind": "possible",
@@ -890,7 +792,21 @@
         },
         {
           "start": "2026-12-18T20:00:00+02:00",
-          "end": "2026-12-19T00:00:00+02:00",
+          "end": "2026-12-19T03:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T06:30:00+02:00",
+          "end": "2026-12-19T13:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T17:00:00+02:00",
+          "end": "2026-12-20T00:00:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
@@ -902,27 +818,6 @@
       "subgroup": "1",
       "name": "Черга 5.1",
       "intervals": [
-        {
-          "start": "2026-12-12T01:00:00+02:00",
-          "end": "2026-12-12T04:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T10:00:00+02:00",
-          "end": "2026-12-12T13:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T19:00:00+02:00",
-          "end": "2026-12-12T22:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
         {
           "start": "2026-12-13T03:00:00+02:00",
           "end": "2026-12-13T05:30:00+02:00",
@@ -994,21 +889,7 @@
       "name": "Черга 5.2",
       "intervals": [
         {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T06:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T10:00:00+02:00",
-          "end": "2026-12-12T17:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T20:30:00+02:00",
+          "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T03:30:00+02:00",
           "kind": "possible",
           "type": "possible",
@@ -1107,7 +988,21 @@
         },
         {
           "start": "2026-12-18T23:30:00+02:00",
-          "end": "2026-12-19T00:00:00+02:00",
+          "end": "2026-12-19T06:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T10:00:00+02:00",
+          "end": "2026-12-19T17:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T20:30:00+02:00",
+          "end": "2026-12-20T00:00:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
@@ -1119,27 +1014,6 @@
       "subgroup": "1",
       "name": "Черга 6.1",
       "intervals": [
-        {
-          "start": "2026-12-12T01:00:00+02:00",
-          "end": "2026-12-12T04:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T10:00:00+02:00",
-          "end": "2026-12-12T13:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T19:00:00+02:00",
-          "end": "2026-12-13T00:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
         {
           "start": "2026-12-13T09:00:00+02:00",
           "end": "2026-12-13T13:30:00+02:00",
@@ -1204,21 +1078,7 @@
       "name": "Черга 6.2",
       "intervals": [
         {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T06:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T10:00:00+02:00",
-          "end": "2026-12-12T17:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T20:30:00+02:00",
+          "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T03:30:00+02:00",
           "kind": "possible",
           "type": "possible",
@@ -1317,7 +1177,21 @@
         },
         {
           "start": "2026-12-18T23:30:00+02:00",
-          "end": "2026-12-19T00:00:00+02:00",
+          "end": "2026-12-19T06:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T10:00:00+02:00",
+          "end": "2026-12-19T17:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T20:30:00+02:00",
+          "end": "2026-12-20T00:00:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
@@ -1329,20 +1203,6 @@
       "subgroup": "1",
       "name": "Черга 7.1",
       "intervals": [
-        {
-          "start": "2026-12-12T10:00:00+02:00",
-          "end": "2026-12-12T16:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T19:00:00+02:00",
-          "end": "2026-12-12T22:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
         {
           "start": "2026-12-13T03:00:00+02:00",
           "end": "2026-12-13T05:30:00+02:00",
@@ -1414,20 +1274,6 @@
       "name": "Черга 8.1",
       "intervals": [
         {
-          "start": "2026-12-12T10:00:00+02:00",
-          "end": "2026-12-12T16:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T19:00:00+02:00",
-          "end": "2026-12-12T22:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
           "start": "2026-12-13T09:00:00+02:00",
           "end": "2026-12-13T11:30:00+02:00",
           "kind": "off",
@@ -1491,21 +1337,7 @@
       "name": "Черга 9.1",
       "intervals": [
         {
-          "start": "2026-12-12T06:00:00+02:00",
-          "end": "2026-12-12T10:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T13:00:00+02:00",
-          "end": "2026-12-12T16:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T22:00:00+02:00",
+          "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T01:30:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -1589,21 +1421,7 @@
       "name": "Черга 10.1",
       "intervals": [
         {
-          "start": "2026-12-12T06:00:00+02:00",
-          "end": "2026-12-12T10:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T13:00:00+02:00",
-          "end": "2026-12-12T16:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T22:00:00+02:00",
+          "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T01:30:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -1687,27 +1505,6 @@
       "name": "Черга 11.1",
       "intervals": [
         {
-          "start": "2026-12-12T04:00:00+02:00",
-          "end": "2026-12-12T07:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T13:00:00+02:00",
-          "end": "2026-12-12T19:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T22:00:00+02:00",
-          "end": "2026-12-13T00:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
           "start": "2026-12-13T05:00:00+02:00",
           "end": "2026-12-13T07:30:00+02:00",
           "kind": "off",
@@ -1778,27 +1575,6 @@
       "name": "Черга 12.1",
       "intervals": [
         {
-          "start": "2026-12-12T04:00:00+02:00",
-          "end": "2026-12-12T07:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T13:00:00+02:00",
-          "end": "2026-12-12T19:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T22:00:00+02:00",
-          "end": "2026-12-13T00:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
           "start": "2026-12-13T05:00:00+02:00",
           "end": "2026-12-13T07:30:00+02:00",
           "kind": "off",
@@ -1868,27 +1644,6 @@
       "subgroup": "1",
       "name": "Черга 13.1",
       "intervals": [
-        {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T04:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T07:00:00+02:00",
-          "end": "2026-12-12T13:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T16:00:00+02:00",
-          "end": "2026-12-12T22:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
         {
           "start": "2026-12-13T01:00:00+02:00",
           "end": "2026-12-13T05:30:00+02:00",
@@ -1967,27 +1722,6 @@
       "name": "Черга 14.1",
       "intervals": [
         {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T04:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T07:00:00+02:00",
-          "end": "2026-12-12T13:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T16:00:00+02:00",
-          "end": "2026-12-12T22:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
           "start": "2026-12-13T01:00:00+02:00",
           "end": "2026-12-13T05:30:00+02:00",
           "kind": "off",
@@ -2065,21 +1799,7 @@
       "name": "Черга 15.1",
       "intervals": [
         {
-          "start": "2026-12-12T01:00:00+02:00",
-          "end": "2026-12-12T07:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T10:00:00+02:00",
-          "end": "2026-12-12T16:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T19:00:00+02:00",
+          "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T01:30:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -2163,21 +1883,7 @@
       "name": "Черга 16.1",
       "intervals": [
         {
-          "start": "2026-12-12T01:00:00+02:00",
-          "end": "2026-12-12T07:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T10:00:00+02:00",
-          "end": "2026-12-12T16:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T19:00:00+02:00",
+          "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T01:30:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -2261,28 +1967,7 @@
       "name": "Черга 17.1",
       "intervals": [
         {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T01:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T04:00:00+02:00",
-          "end": "2026-12-12T10:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T13:00:00+02:00",
-          "end": "2026-12-12T19:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T22:00:00+02:00",
+          "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T03:30:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -2366,28 +2051,7 @@
       "name": "Черга 18.1",
       "intervals": [
         {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T01:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T04:00:00+02:00",
-          "end": "2026-12-12T10:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T13:00:00+02:00",
-          "end": "2026-12-12T19:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-12T22:00:00+02:00",
+          "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T03:30:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -2471,20 +2135,6 @@
       "name": "ЦЕК 1.1",
       "intervals": [
         {
-          "start": "2026-12-12T03:00:00+02:00",
-          "end": "2026-12-12T10:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T13:30:00+02:00",
-          "end": "2026-12-12T20:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
           "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T07:00:00+02:00",
           "kind": "possible",
@@ -2578,6 +2228,20 @@
         {
           "start": "2026-12-18T16:30:00+02:00",
           "end": "2026-12-18T23:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T03:00:00+02:00",
+          "end": "2026-12-19T10:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T13:30:00+02:00",
+          "end": "2026-12-19T20:30:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
@@ -2590,20 +2254,6 @@
       "name": "ЦЕК 1.2",
       "intervals": [
         {
-          "start": "2026-12-12T03:00:00+02:00",
-          "end": "2026-12-12T10:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T13:30:00+02:00",
-          "end": "2026-12-12T20:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
           "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T07:00:00+02:00",
           "kind": "possible",
@@ -2697,6 +2347,20 @@
         {
           "start": "2026-12-18T16:30:00+02:00",
           "end": "2026-12-18T23:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T03:00:00+02:00",
+          "end": "2026-12-19T10:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T13:30:00+02:00",
+          "end": "2026-12-19T20:30:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
@@ -2709,20 +2373,6 @@
       "name": "ЦЕК 2.1",
       "intervals": [
         {
-          "start": "2026-12-12T03:00:00+02:00",
-          "end": "2026-12-12T10:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T13:30:00+02:00",
-          "end": "2026-12-12T20:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
           "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T07:00:00+02:00",
           "kind": "possible",
@@ -2816,6 +2466,20 @@
         {
           "start": "2026-12-18T16:30:00+02:00",
           "end": "2026-12-18T23:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T03:00:00+02:00",
+          "end": "2026-12-19T10:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T13:30:00+02:00",
+          "end": "2026-12-19T20:30:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
@@ -2828,20 +2492,6 @@
       "name": "ЦЕК 2.2",
       "intervals": [
         {
-          "start": "2026-12-12T03:00:00+02:00",
-          "end": "2026-12-12T10:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T13:30:00+02:00",
-          "end": "2026-12-12T20:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
           "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T07:00:00+02:00",
           "kind": "possible",
@@ -2938,6 +2588,20 @@
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T03:00:00+02:00",
+          "end": "2026-12-19T10:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T13:30:00+02:00",
+          "end": "2026-12-19T20:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
         }
       ]
     },
@@ -2946,27 +2610,6 @@
       "subgroup": "1",
       "name": "ЦЕК 3.1",
       "intervals": [
-        {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T03:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T06:30:00+02:00",
-          "end": "2026-12-12T13:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T17:00:00+02:00",
-          "end": "2026-12-13T00:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
         {
           "start": "2026-12-13T03:30:00+02:00",
           "end": "2026-12-13T10:30:00+02:00",
@@ -3060,7 +2703,21 @@
         },
         {
           "start": "2026-12-18T20:00:00+02:00",
-          "end": "2026-12-19T00:00:00+02:00",
+          "end": "2026-12-19T03:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T06:30:00+02:00",
+          "end": "2026-12-19T13:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T17:00:00+02:00",
+          "end": "2026-12-20T00:00:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
@@ -3073,27 +2730,6 @@
       "name": "ЦЕК 3.2",
       "intervals": [
         {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T03:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T06:30:00+02:00",
-          "end": "2026-12-12T13:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T17:00:00+02:00",
-          "end": "2026-12-13T00:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
           "start": "2026-12-13T03:30:00+02:00",
           "end": "2026-12-13T10:30:00+02:00",
           "kind": "possible",
@@ -3186,7 +2822,21 @@
         },
         {
           "start": "2026-12-18T20:00:00+02:00",
-          "end": "2026-12-19T00:00:00+02:00",
+          "end": "2026-12-19T03:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T06:30:00+02:00",
+          "end": "2026-12-19T13:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T17:00:00+02:00",
+          "end": "2026-12-20T00:00:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
@@ -3199,27 +2849,6 @@
       "name": "ЦЕК 4.1",
       "intervals": [
         {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T03:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T06:30:00+02:00",
-          "end": "2026-12-12T13:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T17:00:00+02:00",
-          "end": "2026-12-13T00:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
           "start": "2026-12-13T03:30:00+02:00",
           "end": "2026-12-13T10:30:00+02:00",
           "kind": "possible",
@@ -3312,7 +2941,21 @@
         },
         {
           "start": "2026-12-18T20:00:00+02:00",
-          "end": "2026-12-19T00:00:00+02:00",
+          "end": "2026-12-19T03:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T06:30:00+02:00",
+          "end": "2026-12-19T13:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T17:00:00+02:00",
+          "end": "2026-12-20T00:00:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
@@ -3325,27 +2968,6 @@
       "name": "ЦЕК 4.2",
       "intervals": [
         {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T03:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T06:30:00+02:00",
-          "end": "2026-12-12T13:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T17:00:00+02:00",
-          "end": "2026-12-13T00:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
           "start": "2026-12-13T03:30:00+02:00",
           "end": "2026-12-13T10:30:00+02:00",
           "kind": "possible",
@@ -3438,7 +3060,21 @@
         },
         {
           "start": "2026-12-18T20:00:00+02:00",
-          "end": "2026-12-19T00:00:00+02:00",
+          "end": "2026-12-19T03:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T06:30:00+02:00",
+          "end": "2026-12-19T13:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T17:00:00+02:00",
+          "end": "2026-12-20T00:00:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
@@ -3451,21 +3087,7 @@
       "name": "ЦЕК 5.1",
       "intervals": [
         {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T06:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T10:00:00+02:00",
-          "end": "2026-12-12T17:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T20:30:00+02:00",
+          "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T03:30:00+02:00",
           "kind": "possible",
           "type": "possible",
@@ -3564,7 +3186,21 @@
         },
         {
           "start": "2026-12-18T23:30:00+02:00",
-          "end": "2026-12-19T00:00:00+02:00",
+          "end": "2026-12-19T06:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T10:00:00+02:00",
+          "end": "2026-12-19T17:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T20:30:00+02:00",
+          "end": "2026-12-20T00:00:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
@@ -3577,21 +3213,7 @@
       "name": "ЦЕК 5.2",
       "intervals": [
         {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T06:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T10:00:00+02:00",
-          "end": "2026-12-12T17:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T20:30:00+02:00",
+          "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T03:30:00+02:00",
           "kind": "possible",
           "type": "possible",
@@ -3690,7 +3312,21 @@
         },
         {
           "start": "2026-12-18T23:30:00+02:00",
-          "end": "2026-12-19T00:00:00+02:00",
+          "end": "2026-12-19T06:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T10:00:00+02:00",
+          "end": "2026-12-19T17:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T20:30:00+02:00",
+          "end": "2026-12-20T00:00:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
@@ -3703,21 +3339,7 @@
       "name": "ЦЕК 6.1",
       "intervals": [
         {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T06:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T10:00:00+02:00",
-          "end": "2026-12-12T17:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T20:30:00+02:00",
+          "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T03:30:00+02:00",
           "kind": "possible",
           "type": "possible",
@@ -3816,7 +3438,21 @@
         },
         {
           "start": "2026-12-18T23:30:00+02:00",
-          "end": "2026-12-19T00:00:00+02:00",
+          "end": "2026-12-19T06:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T10:00:00+02:00",
+          "end": "2026-12-19T17:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T20:30:00+02:00",
+          "end": "2026-12-20T00:00:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
@@ -3829,21 +3465,7 @@
       "name": "ЦЕК 6.2",
       "intervals": [
         {
-          "start": "2026-12-12T00:00:00+02:00",
-          "end": "2026-12-12T06:30:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T10:00:00+02:00",
-          "end": "2026-12-12T17:00:00+02:00",
-          "kind": "possible",
-          "type": "possible",
-          "origin": "preset"
-        },
-        {
-          "start": "2026-12-12T20:30:00+02:00",
+          "start": "2026-12-13T00:00:00+02:00",
           "end": "2026-12-13T03:30:00+02:00",
           "kind": "possible",
           "type": "possible",
@@ -3942,7 +3564,21 @@
         },
         {
           "start": "2026-12-18T23:30:00+02:00",
-          "end": "2026-12-19T00:00:00+02:00",
+          "end": "2026-12-19T06:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T10:00:00+02:00",
+          "end": "2026-12-19T17:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "preset"
+        },
+        {
+          "start": "2026-12-19T20:30:00+02:00",
+          "end": "2026-12-20T00:00:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "preset"
@@ -10781,476 +10417,6 @@
     },
     "fact": {
       "data": {
-        "1797026400": {
-          "GPV1.1": {
-            "1": "no",
-            "2": "first",
-            "3": "yes",
-            "4": "yes",
-            "5": "yes",
-            "6": "yes",
-            "7": "yes",
-            "8": "no",
-            "9": "no",
-            "10": "no",
-            "11": "first",
-            "12": "yes",
-            "13": "yes",
-            "14": "yes",
-            "15": "yes",
-            "16": "yes",
-            "17": "no",
-            "18": "no",
-            "19": "no",
-            "20": "no",
-            "21": "no",
-            "22": "no",
-            "23": "first",
-            "24": "yes"
-          },
-          "GPV10.1": {
-            "1": "yes",
-            "2": "yes",
-            "3": "yes",
-            "4": "yes",
-            "5": "yes",
-            "6": "yes",
-            "7": "no",
-            "8": "no",
-            "9": "no",
-            "10": "no",
-            "11": "first",
-            "12": "yes",
-            "13": "yes",
-            "14": "no",
-            "15": "no",
-            "16": "no",
-            "17": "first",
-            "18": "yes",
-            "19": "yes",
-            "20": "yes",
-            "21": "yes",
-            "22": "yes",
-            "23": "no",
-            "24": "no"
-          },
-          "GPV11.1": {
-            "1": "yes",
-            "2": "yes",
-            "3": "yes",
-            "4": "yes",
-            "5": "no",
-            "6": "no",
-            "7": "no",
-            "8": "first",
-            "9": "yes",
-            "10": "yes",
-            "11": "yes",
-            "12": "yes",
-            "13": "yes",
-            "14": "no",
-            "15": "no",
-            "16": "no",
-            "17": "no",
-            "18": "no",
-            "19": "no",
-            "20": "first",
-            "21": "yes",
-            "22": "yes",
-            "23": "no",
-            "24": "no"
-          },
-          "GPV12.1": {
-            "1": "yes",
-            "2": "yes",
-            "3": "yes",
-            "4": "yes",
-            "5": "no",
-            "6": "no",
-            "7": "no",
-            "8": "first",
-            "9": "yes",
-            "10": "yes",
-            "11": "yes",
-            "12": "yes",
-            "13": "yes",
-            "14": "no",
-            "15": "no",
-            "16": "no",
-            "17": "no",
-            "18": "no",
-            "19": "no",
-            "20": "first",
-            "21": "yes",
-            "22": "yes",
-            "23": "no",
-            "24": "no"
-          },
-          "GPV13.1": {
-            "1": "no",
-            "2": "no",
-            "3": "no",
-            "4": "no",
-            "5": "first",
-            "6": "yes",
-            "7": "yes",
-            "8": "no",
-            "9": "no",
-            "10": "no",
-            "11": "no",
-            "12": "no",
-            "13": "no",
-            "14": "first",
-            "15": "yes",
-            "16": "yes",
-            "17": "no",
-            "18": "no",
-            "19": "no",
-            "20": "no",
-            "21": "no",
-            "22": "no",
-            "23": "first",
-            "24": "yes"
-          },
-          "GPV14.1": {
-            "1": "no",
-            "2": "no",
-            "3": "no",
-            "4": "no",
-            "5": "first",
-            "6": "yes",
-            "7": "yes",
-            "8": "no",
-            "9": "no",
-            "10": "no",
-            "11": "no",
-            "12": "no",
-            "13": "no",
-            "14": "first",
-            "15": "yes",
-            "16": "yes",
-            "17": "no",
-            "18": "no",
-            "19": "no",
-            "20": "no",
-            "21": "no",
-            "22": "no",
-            "23": "first",
-            "24": "yes"
-          },
-          "GPV15.1": {
-            "1": "yes",
-            "2": "no",
-            "3": "no",
-            "4": "no",
-            "5": "no",
-            "6": "no",
-            "7": "no",
-            "8": "first",
-            "9": "yes",
-            "10": "yes",
-            "11": "no",
-            "12": "no",
-            "13": "no",
-            "14": "no",
-            "15": "no",
-            "16": "no",
-            "17": "first",
-            "18": "yes",
-            "19": "yes",
-            "20": "no",
-            "21": "no",
-            "22": "no",
-            "23": "no",
-            "24": "no"
-          },
-          "GPV16.1": {
-            "1": "yes",
-            "2": "no",
-            "3": "no",
-            "4": "no",
-            "5": "no",
-            "6": "no",
-            "7": "no",
-            "8": "first",
-            "9": "yes",
-            "10": "yes",
-            "11": "no",
-            "12": "no",
-            "13": "no",
-            "14": "no",
-            "15": "no",
-            "16": "no",
-            "17": "first",
-            "18": "yes",
-            "19": "yes",
-            "20": "no",
-            "21": "no",
-            "22": "no",
-            "23": "no",
-            "24": "no"
-          },
-          "GPV17.1": {
-            "1": "no",
-            "2": "first",
-            "3": "yes",
-            "4": "yes",
-            "5": "no",
-            "6": "no",
-            "7": "no",
-            "8": "no",
-            "9": "no",
-            "10": "no",
-            "11": "first",
-            "12": "yes",
-            "13": "yes",
-            "14": "no",
-            "15": "no",
-            "16": "no",
-            "17": "no",
-            "18": "no",
-            "19": "no",
-            "20": "first",
-            "21": "yes",
-            "22": "yes",
-            "23": "no",
-            "24": "no"
-          },
-          "GPV18.1": {
-            "1": "no",
-            "2": "first",
-            "3": "yes",
-            "4": "yes",
-            "5": "no",
-            "6": "no",
-            "7": "no",
-            "8": "no",
-            "9": "no",
-            "10": "no",
-            "11": "first",
-            "12": "yes",
-            "13": "yes",
-            "14": "no",
-            "15": "no",
-            "16": "no",
-            "17": "no",
-            "18": "no",
-            "19": "no",
-            "20": "first",
-            "21": "yes",
-            "22": "yes",
-            "23": "no",
-            "24": "no"
-          },
-          "GPV2.1": {
-            "1": "no",
-            "2": "first",
-            "3": "yes",
-            "4": "yes",
-            "5": "yes",
-            "6": "yes",
-            "7": "yes",
-            "8": "yes",
-            "9": "no",
-            "10": "no",
-            "11": "no",
-            "12": "no",
-            "13": "no",
-            "14": "first",
-            "15": "yes",
-            "16": "yes",
-            "17": "no",
-            "18": "no",
-            "19": "no",
-            "20": "first",
-            "21": "yes",
-            "22": "yes",
-            "23": "yes",
-            "24": "yes"
-          },
-          "GPV3.1": {
-            "1": "yes",
-            "2": "yes",
-            "3": "yes",
-            "4": "yes",
-            "5": "yes",
-            "6": "yes",
-            "7": "yes",
-            "8": "no",
-            "9": "no",
-            "10": "no",
-            "11": "first",
-            "12": "yes",
-            "13": "yes",
-            "14": "yes",
-            "15": "yes",
-            "16": "yes",
-            "17": "no",
-            "18": "no",
-            "19": "no",
-            "20": "no",
-            "21": "first",
-            "22": "yes",
-            "23": "yes",
-            "24": "yes"
-          },
-          "GPV4.1": {
-            "1": "yes",
-            "2": "yes",
-            "3": "yes",
-            "4": "yes",
-            "5": "yes",
-            "6": "yes",
-            "7": "yes",
-            "8": "yes",
-            "9": "no",
-            "10": "no",
-            "11": "no",
-            "12": "no",
-            "13": "no",
-            "14": "first",
-            "15": "yes",
-            "16": "yes",
-            "17": "no",
-            "18": "no",
-            "19": "no",
-            "20": "first",
-            "21": "yes",
-            "22": "yes",
-            "23": "yes",
-            "24": "yes"
-          },
-          "GPV5.1": {
-            "1": "yes",
-            "2": "no",
-            "3": "no",
-            "4": "no",
-            "5": "first",
-            "6": "yes",
-            "7": "yes",
-            "8": "yes",
-            "9": "yes",
-            "10": "yes",
-            "11": "no",
-            "12": "no",
-            "13": "no",
-            "14": "first",
-            "15": "yes",
-            "16": "yes",
-            "17": "yes",
-            "18": "yes",
-            "19": "yes",
-            "20": "no",
-            "21": "no",
-            "22": "no",
-            "23": "first",
-            "24": "yes"
-          },
-          "GPV6.1": {
-            "1": "yes",
-            "2": "no",
-            "3": "no",
-            "4": "no",
-            "5": "first",
-            "6": "yes",
-            "7": "yes",
-            "8": "yes",
-            "9": "yes",
-            "10": "yes",
-            "11": "no",
-            "12": "no",
-            "13": "no",
-            "14": "first",
-            "15": "yes",
-            "16": "yes",
-            "17": "yes",
-            "18": "yes",
-            "19": "yes",
-            "20": "no",
-            "21": "no",
-            "22": "no",
-            "23": "no",
-            "24": "no"
-          },
-          "GPV7.1": {
-            "1": "yes",
-            "2": "yes",
-            "3": "yes",
-            "4": "yes",
-            "5": "yes",
-            "6": "yes",
-            "7": "yes",
-            "8": "yes",
-            "9": "yes",
-            "10": "yes",
-            "11": "no",
-            "12": "no",
-            "13": "no",
-            "14": "no",
-            "15": "no",
-            "16": "no",
-            "17": "first",
-            "18": "yes",
-            "19": "yes",
-            "20": "no",
-            "21": "no",
-            "22": "no",
-            "23": "first",
-            "24": "yes"
-          },
-          "GPV8.1": {
-            "1": "yes",
-            "2": "yes",
-            "3": "yes",
-            "4": "yes",
-            "5": "yes",
-            "6": "yes",
-            "7": "yes",
-            "8": "yes",
-            "9": "yes",
-            "10": "yes",
-            "11": "no",
-            "12": "no",
-            "13": "no",
-            "14": "no",
-            "15": "no",
-            "16": "no",
-            "17": "first",
-            "18": "yes",
-            "19": "yes",
-            "20": "no",
-            "21": "no",
-            "22": "no",
-            "23": "first",
-            "24": "yes"
-          },
-          "GPV9.1": {
-            "1": "yes",
-            "2": "yes",
-            "3": "yes",
-            "4": "yes",
-            "5": "yes",
-            "6": "yes",
-            "7": "no",
-            "8": "no",
-            "9": "no",
-            "10": "no",
-            "11": "first",
-            "12": "yes",
-            "13": "yes",
-            "14": "no",
-            "15": "no",
-            "16": "no",
-            "17": "first",
-            "18": "yes",
-            "19": "yes",
-            "20": "yes",
-            "21": "yes",
-            "22": "yes",
-            "23": "no",
-            "24": "no"
-          }
-        },
         "1797112800": {
           "GPV1.1": {
             "1": "yes",
@@ -11723,7 +10889,7 @@
         }
       },
       "update": "12.12.2026 22:35",
-      "today": 1797026400
+      "today": 1797112800
     }
   }
 }
