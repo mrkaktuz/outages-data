@@ -6,13 +6,13 @@
     "region": "Житомирська область",
     "url": "https://www.ztoe.com.ua/unhooking-search.php"
   },
-  "updatedAt": "2026-12-15T05:10:06+02:00",
+  "updatedAt": "2026-12-15T05:56:09+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:4d1774b185a2cf2770fe23fab6b749fe8e0f86fe28bfa9627c3f73d7182ad5af",
-    "sourceUpdatedAt": "15.12.2026 05:00"
+    "contentHash": "sha256:5ee6613c56182389ca5e65241922a096d34bf25271e162b8cbb8c3230d3d1444",
+    "sourceUpdatedAt": "15.12.2026 05:30"
   },
   "notice": null,
   "groups": [
@@ -393,6 +393,13 @@
           "origin": "fact"
         },
         {
+          "start": "2026-12-15T06:00:00+02:00",
+          "end": "2026-12-15T08:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
           "start": "2026-12-15T10:00:00+02:00",
           "end": "2026-12-15T14:00:00+02:00",
           "kind": "off",
@@ -423,6 +430,13 @@
         {
           "start": "2026-12-15T00:00:00+02:00",
           "end": "2026-12-15T01:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-15T06:00:00+02:00",
+          "end": "2026-12-15T08:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -739,8 +753,8 @@
             "4": "yes",
             "5": "yes",
             "6": "yes",
-            "7": "yes",
-            "8": "yes",
+            "7": "no",
+            "8": "no",
             "9": "yes",
             "10": "yes",
             "11": "no",
@@ -765,8 +779,8 @@
             "4": "yes",
             "5": "yes",
             "6": "yes",
-            "7": "yes",
-            "8": "yes",
+            "7": "no",
+            "8": "no",
             "9": "yes",
             "10": "yes",
             "11": "no",
@@ -786,7 +800,7 @@
           }
         }
       },
-      "update": "15.12.2026 05:00",
+      "update": "15.12.2026 05:30",
       "today": 1797285600
     }
   }
