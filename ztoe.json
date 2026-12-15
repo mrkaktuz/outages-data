@@ -11,7 +11,7 @@
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:4e2387afd5c76aa81fdf7e9a1e37470f2a3a77d5af1c706eb9848e3218888b70",
+    "contentHash": "sha256:968da354eb2baffc1ce67491f2507a0e5a6c9c88ddfbdeb5c5191c2b514fb322",
     "sourceUpdatedAt": "15.12.2026 23:30"
   },
   "notice": null,
@@ -295,6 +295,13 @@
           "origin": "fact"
         },
         {
+          "start": "2026-12-16T00:00:00+02:00",
+          "end": "2026-12-16T01:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
           "start": "2026-12-16T08:00:00+02:00",
           "end": "2026-12-16T10:00:00+02:00",
           "kind": "off",
@@ -360,6 +367,13 @@
         {
           "start": "2026-12-15T20:00:00+02:00",
           "end": "2026-12-15T22:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-16T00:00:00+02:00",
+          "end": "2026-12-16T01:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -1213,7 +1227,7 @@
             "24": "yes"
           },
           "GPV3.1": {
-            "1": "yes",
+            "1": "no",
             "2": "yes",
             "3": "yes",
             "4": "yes",
@@ -1239,7 +1253,7 @@
             "24": "no"
           },
           "GPV3.2": {
-            "1": "yes",
+            "1": "no",
             "2": "yes",
             "3": "yes",
             "4": "yes",
