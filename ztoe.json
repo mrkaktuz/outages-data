@@ -11,7 +11,7 @@
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:4ad616aa3283c89f6d7dd1b3c5f2ab0e5be14352daf7c491c9975affc3daf33e",
+    "contentHash": "sha256:0685bc2670a955dc40ebd6417bcb20cdfdeba18520e3c4f036a64cba3119eee6",
     "sourceUpdatedAt": "17.12.2026 01:00"
   },
   "notice": null,
@@ -106,7 +106,7 @@
       "name": "Черга 2.1",
       "intervals": [
         {
-          "start": "2026-12-17T03:30:00+02:00",
+          "start": "2026-12-17T02:00:00+02:00",
           "end": "2026-12-17T06:00:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -142,7 +142,7 @@
       "intervals": [
         {
           "start": "2026-12-17T00:00:00+02:00",
-          "end": "2026-12-17T02:00:00+02:00",
+          "end": "2026-12-17T03:30:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -379,6 +379,13 @@
       "name": "Черга 6.1",
       "intervals": [
         {
+          "start": "2026-12-17T02:00:00+02:00",
+          "end": "2026-12-17T06:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
           "start": "2026-12-17T08:00:00+02:00",
           "end": "2026-12-17T12:00:00+02:00",
           "kind": "off",
@@ -499,8 +506,8 @@
           "GPV2.1": {
             "1": "yes",
             "2": "yes",
-            "3": "yes",
-            "4": "second",
+            "3": "no",
+            "4": "no",
             "5": "no",
             "6": "no",
             "7": "yes",
@@ -525,8 +532,8 @@
           "GPV2.2": {
             "1": "no",
             "2": "no",
-            "3": "yes",
-            "4": "yes",
+            "3": "no",
+            "4": "first",
             "5": "yes",
             "6": "yes",
             "7": "yes",
@@ -707,10 +714,10 @@
           "GPV6.1": {
             "1": "yes",
             "2": "yes",
-            "3": "yes",
-            "4": "yes",
-            "5": "yes",
-            "6": "yes",
+            "3": "no",
+            "4": "no",
+            "5": "no",
+            "6": "no",
             "7": "yes",
             "8": "yes",
             "9": "no",
