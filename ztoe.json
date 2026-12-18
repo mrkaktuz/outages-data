@@ -11,7 +11,7 @@
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:c68ab0dbd302620e7c0ea636999eb6869be7ade5869cba954261cf797d3a0818",
+    "contentHash": "sha256:f2c37d16675474d185d1211d14d8a386465716007ae623d591f3844542427988",
     "sourceUpdatedAt": "18.12.2026 08:00"
   },
   "notice": null,
@@ -297,6 +297,13 @@
         {
           "start": "2026-12-18T06:00:00+02:00",
           "end": "2026-12-18T08:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-18T08:30:00+02:00",
+          "end": "2026-12-18T10:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -654,8 +661,8 @@
             "6": "yes",
             "7": "no",
             "8": "no",
-            "9": "yes",
-            "10": "yes",
+            "9": "second",
+            "10": "no",
             "11": "yes",
             "12": "yes",
             "13": "no",
