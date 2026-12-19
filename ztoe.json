@@ -11,7 +11,7 @@
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:fbd79ea040dbd3e4673dc1e539615c13653222d6e78d459a0dfa1ed0620d27b2",
+    "contentHash": "sha256:3e863cbf1855266fa8a64b104231e55da29e7809967bdaedb2819e773eec28c0",
     "sourceUpdatedAt": "19.12.2026 16:00"
   },
   "notice": null,
@@ -132,20 +132,6 @@
           "kind": "off",
           "type": "planned",
           "origin": "fact"
-        },
-        {
-          "start": "2026-12-19T18:00:00+02:00",
-          "end": "2026-12-19T20:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-19T22:00:00+02:00",
-          "end": "2026-12-20T00:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
         }
       ]
     },
@@ -157,13 +143,6 @@
         {
           "start": "2026-12-19T12:00:00+02:00",
           "end": "2026-12-19T14:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-19T18:00:00+02:00",
-          "end": "2026-12-19T20:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -265,13 +244,6 @@
           "kind": "off",
           "type": "planned",
           "origin": "fact"
-        },
-        {
-          "start": "2026-12-19T20:00:00+02:00",
-          "end": "2026-12-19T22:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
         }
       ]
     },
@@ -283,13 +255,6 @@
         {
           "start": "2026-12-19T09:30:00+02:00",
           "end": "2026-12-19T12:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-19T20:00:00+02:00",
-          "end": "2026-12-19T22:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -441,12 +406,12 @@
             "16": "yes",
             "17": "yes",
             "18": "yes",
-            "19": "no",
-            "20": "no",
+            "19": "yes",
+            "20": "yes",
             "21": "yes",
             "22": "yes",
-            "23": "no",
-            "24": "no"
+            "23": "yes",
+            "24": "yes"
           },
           "GPV3.2": {
             "1": "yes",
@@ -467,8 +432,8 @@
             "16": "yes",
             "17": "yes",
             "18": "yes",
-            "19": "no",
-            "20": "no",
+            "19": "yes",
+            "20": "yes",
             "21": "yes",
             "22": "yes",
             "23": "yes",
@@ -599,8 +564,8 @@
             "18": "yes",
             "19": "yes",
             "20": "yes",
-            "21": "no",
-            "22": "no",
+            "21": "yes",
+            "22": "yes",
             "23": "yes",
             "24": "yes"
           },
@@ -625,8 +590,8 @@
             "18": "yes",
             "19": "yes",
             "20": "yes",
-            "21": "no",
-            "22": "no",
+            "21": "yes",
+            "22": "yes",
             "23": "yes",
             "24": "yes"
           }
