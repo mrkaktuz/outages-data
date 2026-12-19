@@ -6,21 +6,27 @@
     "region": "Миколаївська область",
     "url": "https://off.energy.mk.ua/"
   },
-  "updatedAt": "2026-12-19T19:37:34+02:00",
+  "updatedAt": "2026-12-19T19:52:51+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:a0efb1e01647a9c4e55d2a945e5a0ad4405506d075b3b81d7187929bf26f8483",
-    "sourceUpdatedAt": "19.12.2026 19:35"
+    "contentHash": "sha256:5f1553292cabdbff925a9f331e02044aca42bbd27c17f8c71d930789ca53f768",
+    "sourceUpdatedAt": "19.12.2026 19:51"
   },
   "notice": null,
   "groups": [
     "1.1",
+    "1.2",
+    "2.1",
+    "2.2",
     "3.1",
     "3.2",
     "4.1",
     "4.2",
+    "5.1",
+    "5.2",
+    "6.1",
     "6.2"
   ],
   "schedules": {
@@ -46,6 +52,216 @@
         {
           "start": "2026-12-19T09:00:00+02:00",
           "end": "2026-12-19T09:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T10:00:00+02:00",
+          "end": "2026-12-21T10:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T10:30:00+02:00",
+          "end": "2026-12-21T11:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T11:30:00+02:00",
+          "end": "2026-12-21T12:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T16:00:00+02:00",
+          "end": "2026-12-21T16:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T16:30:00+02:00",
+          "end": "2026-12-21T17:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T17:30:00+02:00",
+          "end": "2026-12-21T18:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        }
+      ]
+    },
+    "1.2": {
+      "group": "1",
+      "subgroup": "2",
+      "name": "Черга 1.2",
+      "intervals": [
+        {
+          "start": "2026-12-21T06:00:00+02:00",
+          "end": "2026-12-21T06:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T06:30:00+02:00",
+          "end": "2026-12-21T07:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T07:30:00+02:00",
+          "end": "2026-12-21T08:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T16:00:00+02:00",
+          "end": "2026-12-21T16:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T16:30:00+02:00",
+          "end": "2026-12-21T17:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T17:30:00+02:00",
+          "end": "2026-12-21T18:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T22:00:00+02:00",
+          "end": "2026-12-21T22:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T22:30:00+02:00",
+          "end": "2026-12-21T23:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T23:30:00+02:00",
+          "end": "2026-12-22T00:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        }
+      ]
+    },
+    "2.1": {
+      "group": "2",
+      "subgroup": "1",
+      "name": "Черга 2.1",
+      "intervals": [
+        {
+          "start": "2026-12-21T10:00:00+02:00",
+          "end": "2026-12-21T10:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T10:30:00+02:00",
+          "end": "2026-12-21T11:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T11:30:00+02:00",
+          "end": "2026-12-21T12:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T16:00:00+02:00",
+          "end": "2026-12-21T16:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T16:30:00+02:00",
+          "end": "2026-12-21T17:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T17:30:00+02:00",
+          "end": "2026-12-21T18:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        }
+      ]
+    },
+    "2.2": {
+      "group": "2",
+      "subgroup": "2",
+      "name": "Черга 2.2",
+      "intervals": [
+        {
+          "start": "2026-12-21T10:00:00+02:00",
+          "end": "2026-12-21T10:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T10:30:00+02:00",
+          "end": "2026-12-21T11:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T11:30:00+02:00",
+          "end": "2026-12-21T12:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T18:00:00+02:00",
+          "end": "2026-12-21T18:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T18:30:00+02:00",
+          "end": "2026-12-21T19:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T19:30:00+02:00",
+          "end": "2026-12-21T20:00:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "fact"
@@ -77,6 +293,48 @@
           "kind": "possible",
           "type": "possible",
           "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T12:00:00+02:00",
+          "end": "2026-12-21T12:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T12:30:00+02:00",
+          "end": "2026-12-21T13:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T13:30:00+02:00",
+          "end": "2026-12-21T14:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T18:00:00+02:00",
+          "end": "2026-12-21T18:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T18:30:00+02:00",
+          "end": "2026-12-21T19:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T19:30:00+02:00",
+          "end": "2026-12-21T20:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
         }
       ]
     },
@@ -102,6 +360,48 @@
         {
           "start": "2026-12-19T23:30:00+02:00",
           "end": "2026-12-20T00:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T12:00:00+02:00",
+          "end": "2026-12-21T12:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T12:30:00+02:00",
+          "end": "2026-12-21T13:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T13:30:00+02:00",
+          "end": "2026-12-21T14:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T18:00:00+02:00",
+          "end": "2026-12-21T18:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T18:30:00+02:00",
+          "end": "2026-12-21T19:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T19:30:00+02:00",
+          "end": "2026-12-21T20:00:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "fact"
@@ -133,6 +433,48 @@
           "kind": "possible",
           "type": "possible",
           "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T12:00:00+02:00",
+          "end": "2026-12-21T12:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T12:30:00+02:00",
+          "end": "2026-12-21T13:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T13:30:00+02:00",
+          "end": "2026-12-21T14:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T18:00:00+02:00",
+          "end": "2026-12-21T18:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T18:30:00+02:00",
+          "end": "2026-12-21T19:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T19:30:00+02:00",
+          "end": "2026-12-21T20:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
         }
       ]
     },
@@ -161,6 +503,258 @@
           "kind": "possible",
           "type": "possible",
           "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T14:00:00+02:00",
+          "end": "2026-12-21T14:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T14:30:00+02:00",
+          "end": "2026-12-21T15:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T15:30:00+02:00",
+          "end": "2026-12-21T16:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T20:00:00+02:00",
+          "end": "2026-12-21T20:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T20:30:00+02:00",
+          "end": "2026-12-21T21:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T21:30:00+02:00",
+          "end": "2026-12-21T22:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        }
+      ]
+    },
+    "5.1": {
+      "group": "5",
+      "subgroup": "1",
+      "name": "Черга 5.1",
+      "intervals": [
+        {
+          "start": "2026-12-21T08:00:00+02:00",
+          "end": "2026-12-21T08:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T08:30:00+02:00",
+          "end": "2026-12-21T09:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T09:30:00+02:00",
+          "end": "2026-12-21T10:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T14:00:00+02:00",
+          "end": "2026-12-21T14:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T14:30:00+02:00",
+          "end": "2026-12-21T15:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T15:30:00+02:00",
+          "end": "2026-12-21T16:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T20:00:00+02:00",
+          "end": "2026-12-21T20:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T20:30:00+02:00",
+          "end": "2026-12-21T21:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T21:30:00+02:00",
+          "end": "2026-12-21T22:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        }
+      ]
+    },
+    "5.2": {
+      "group": "5",
+      "subgroup": "2",
+      "name": "Черга 5.2",
+      "intervals": [
+        {
+          "start": "2026-12-21T08:00:00+02:00",
+          "end": "2026-12-21T08:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T08:30:00+02:00",
+          "end": "2026-12-21T09:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T09:30:00+02:00",
+          "end": "2026-12-21T10:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T16:00:00+02:00",
+          "end": "2026-12-21T16:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T16:30:00+02:00",
+          "end": "2026-12-21T17:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T17:30:00+02:00",
+          "end": "2026-12-21T18:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T22:00:00+02:00",
+          "end": "2026-12-21T22:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T22:30:00+02:00",
+          "end": "2026-12-21T23:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T23:30:00+02:00",
+          "end": "2026-12-22T00:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        }
+      ]
+    },
+    "6.1": {
+      "group": "6",
+      "subgroup": "1",
+      "name": "Черга 6.1",
+      "intervals": [
+        {
+          "start": "2026-12-21T08:00:00+02:00",
+          "end": "2026-12-21T08:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T08:30:00+02:00",
+          "end": "2026-12-21T09:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T09:30:00+02:00",
+          "end": "2026-12-21T10:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T14:00:00+02:00",
+          "end": "2026-12-21T14:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T14:30:00+02:00",
+          "end": "2026-12-21T15:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T15:30:00+02:00",
+          "end": "2026-12-21T16:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T20:00:00+02:00",
+          "end": "2026-12-21T20:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T20:30:00+02:00",
+          "end": "2026-12-21T21:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T21:30:00+02:00",
+          "end": "2026-12-21T22:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
         }
       ]
     },
@@ -186,6 +780,48 @@
         {
           "start": "2026-12-19T09:00:00+02:00",
           "end": "2026-12-19T09:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T14:00:00+02:00",
+          "end": "2026-12-21T14:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T14:30:00+02:00",
+          "end": "2026-12-21T15:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T15:30:00+02:00",
+          "end": "2026-12-21T16:00:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T20:00:00+02:00",
+          "end": "2026-12-21T20:30:00+02:00",
+          "kind": "possible",
+          "type": "possible",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T20:30:00+02:00",
+          "end": "2026-12-21T21:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2026-12-21T21:30:00+02:00",
+          "end": "2026-12-21T22:00:00+02:00",
           "kind": "possible",
           "type": "possible",
           "origin": "fact"
@@ -4105,6 +4741,3469 @@
               "outage_queue_id": 17,
               "created_at": "2026-12-19T17:35:05.000000Z",
               "updated_at": "2026-12-19T17:35:05.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            }
+          ]
+        },
+        {
+          "id": 233,
+          "from": "2026-12-20T22:00:00.000000Z",
+          "to": "2026-12-21T21:59:00.000000Z",
+          "series": [
+            {
+              "id": 426593,
+              "outage_schedule_id": 233,
+              "time_series_id": 14,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426594,
+              "outage_schedule_id": 233,
+              "time_series_id": 15,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426595,
+              "outage_schedule_id": 233,
+              "time_series_id": 18,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426596,
+              "outage_schedule_id": 233,
+              "time_series_id": 18,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426597,
+              "outage_schedule_id": 233,
+              "time_series_id": 18,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426598,
+              "outage_schedule_id": 233,
+              "time_series_id": 19,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426599,
+              "outage_schedule_id": 233,
+              "time_series_id": 19,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426600,
+              "outage_schedule_id": 233,
+              "time_series_id": 19,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426601,
+              "outage_schedule_id": 233,
+              "time_series_id": 22,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426602,
+              "outage_schedule_id": 233,
+              "time_series_id": 22,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426603,
+              "outage_schedule_id": 233,
+              "time_series_id": 22,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426604,
+              "outage_schedule_id": 233,
+              "time_series_id": 23,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426605,
+              "outage_schedule_id": 233,
+              "time_series_id": 23,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426606,
+              "outage_schedule_id": 233,
+              "time_series_id": 23,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426607,
+              "outage_schedule_id": 233,
+              "time_series_id": 26,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426608,
+              "outage_schedule_id": 233,
+              "time_series_id": 26,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426609,
+              "outage_schedule_id": 233,
+              "time_series_id": 26,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426610,
+              "outage_schedule_id": 233,
+              "time_series_id": 27,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426611,
+              "outage_schedule_id": 233,
+              "time_series_id": 27,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426612,
+              "outage_schedule_id": 233,
+              "time_series_id": 27,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426613,
+              "outage_schedule_id": 233,
+              "time_series_id": 30,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426614,
+              "outage_schedule_id": 233,
+              "time_series_id": 30,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426615,
+              "outage_schedule_id": 233,
+              "time_series_id": 30,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426616,
+              "outage_schedule_id": 233,
+              "time_series_id": 30,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426617,
+              "outage_schedule_id": 233,
+              "time_series_id": 31,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426618,
+              "outage_schedule_id": 233,
+              "time_series_id": 31,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426619,
+              "outage_schedule_id": 233,
+              "time_series_id": 31,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426620,
+              "outage_schedule_id": 233,
+              "time_series_id": 31,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426621,
+              "outage_schedule_id": 233,
+              "time_series_id": 34,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426622,
+              "outage_schedule_id": 233,
+              "time_series_id": 34,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426623,
+              "outage_schedule_id": 233,
+              "time_series_id": 34,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426624,
+              "outage_schedule_id": 233,
+              "time_series_id": 34,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426625,
+              "outage_schedule_id": 233,
+              "time_series_id": 35,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426626,
+              "outage_schedule_id": 233,
+              "time_series_id": 35,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426627,
+              "outage_schedule_id": 233,
+              "time_series_id": 35,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426628,
+              "outage_schedule_id": 233,
+              "time_series_id": 35,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426629,
+              "outage_schedule_id": 233,
+              "time_series_id": 38,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426630,
+              "outage_schedule_id": 233,
+              "time_series_id": 38,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426631,
+              "outage_schedule_id": 233,
+              "time_series_id": 38,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426632,
+              "outage_schedule_id": 233,
+              "time_series_id": 38,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426633,
+              "outage_schedule_id": 233,
+              "time_series_id": 39,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426634,
+              "outage_schedule_id": 233,
+              "time_series_id": 39,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426635,
+              "outage_schedule_id": 233,
+              "time_series_id": 39,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426636,
+              "outage_schedule_id": 233,
+              "time_series_id": 39,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426637,
+              "outage_schedule_id": 233,
+              "time_series_id": 42,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426638,
+              "outage_schedule_id": 233,
+              "time_series_id": 42,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426639,
+              "outage_schedule_id": 233,
+              "time_series_id": 42,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426640,
+              "outage_schedule_id": 233,
+              "time_series_id": 42,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426641,
+              "outage_schedule_id": 233,
+              "time_series_id": 43,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426642,
+              "outage_schedule_id": 233,
+              "time_series_id": 43,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426643,
+              "outage_schedule_id": 233,
+              "time_series_id": 43,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426644,
+              "outage_schedule_id": 233,
+              "time_series_id": 43,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426645,
+              "outage_schedule_id": 233,
+              "time_series_id": 46,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426646,
+              "outage_schedule_id": 233,
+              "time_series_id": 46,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426647,
+              "outage_schedule_id": 233,
+              "time_series_id": 47,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426648,
+              "outage_schedule_id": 233,
+              "time_series_id": 47,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "OFF"
+            },
+            {
+              "id": 426649,
+              "outage_schedule_id": 233,
+              "time_series_id": 13,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426650,
+              "outage_schedule_id": 233,
+              "time_series_id": 16,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426651,
+              "outage_schedule_id": 233,
+              "time_series_id": 17,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426652,
+              "outage_schedule_id": 233,
+              "time_series_id": 17,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426653,
+              "outage_schedule_id": 233,
+              "time_series_id": 17,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426654,
+              "outage_schedule_id": 233,
+              "time_series_id": 20,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426655,
+              "outage_schedule_id": 233,
+              "time_series_id": 20,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426656,
+              "outage_schedule_id": 233,
+              "time_series_id": 20,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426657,
+              "outage_schedule_id": 233,
+              "time_series_id": 21,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426658,
+              "outage_schedule_id": 233,
+              "time_series_id": 21,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426659,
+              "outage_schedule_id": 233,
+              "time_series_id": 21,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426660,
+              "outage_schedule_id": 233,
+              "time_series_id": 24,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426661,
+              "outage_schedule_id": 233,
+              "time_series_id": 24,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426662,
+              "outage_schedule_id": 233,
+              "time_series_id": 24,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426663,
+              "outage_schedule_id": 233,
+              "time_series_id": 25,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426664,
+              "outage_schedule_id": 233,
+              "time_series_id": 25,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426665,
+              "outage_schedule_id": 233,
+              "time_series_id": 25,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426666,
+              "outage_schedule_id": 233,
+              "time_series_id": 28,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426667,
+              "outage_schedule_id": 233,
+              "time_series_id": 28,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426668,
+              "outage_schedule_id": 233,
+              "time_series_id": 28,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426669,
+              "outage_schedule_id": 233,
+              "time_series_id": 29,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426670,
+              "outage_schedule_id": 233,
+              "time_series_id": 29,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426671,
+              "outage_schedule_id": 233,
+              "time_series_id": 29,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426672,
+              "outage_schedule_id": 233,
+              "time_series_id": 29,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426673,
+              "outage_schedule_id": 233,
+              "time_series_id": 32,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:03.000000Z",
+              "updated_at": "2026-12-19T17:51:03.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426674,
+              "outage_schedule_id": 233,
+              "time_series_id": 32,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426675,
+              "outage_schedule_id": 233,
+              "time_series_id": 32,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426676,
+              "outage_schedule_id": 233,
+              "time_series_id": 32,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426677,
+              "outage_schedule_id": 233,
+              "time_series_id": 33,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426678,
+              "outage_schedule_id": 233,
+              "time_series_id": 33,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426679,
+              "outage_schedule_id": 233,
+              "time_series_id": 33,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426680,
+              "outage_schedule_id": 233,
+              "time_series_id": 33,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426681,
+              "outage_schedule_id": 233,
+              "time_series_id": 36,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426682,
+              "outage_schedule_id": 233,
+              "time_series_id": 36,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426683,
+              "outage_schedule_id": 233,
+              "time_series_id": 36,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426684,
+              "outage_schedule_id": 233,
+              "time_series_id": 36,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426685,
+              "outage_schedule_id": 233,
+              "time_series_id": 37,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426686,
+              "outage_schedule_id": 233,
+              "time_series_id": 37,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426687,
+              "outage_schedule_id": 233,
+              "time_series_id": 37,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426688,
+              "outage_schedule_id": 233,
+              "time_series_id": 37,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426689,
+              "outage_schedule_id": 233,
+              "time_series_id": 40,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426690,
+              "outage_schedule_id": 233,
+              "time_series_id": 40,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426691,
+              "outage_schedule_id": 233,
+              "time_series_id": 40,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426692,
+              "outage_schedule_id": 233,
+              "time_series_id": 40,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426693,
+              "outage_schedule_id": 233,
+              "time_series_id": 41,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426694,
+              "outage_schedule_id": 233,
+              "time_series_id": 41,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426695,
+              "outage_schedule_id": 233,
+              "time_series_id": 41,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426696,
+              "outage_schedule_id": 233,
+              "time_series_id": 41,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426697,
+              "outage_schedule_id": 233,
+              "time_series_id": 44,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426698,
+              "outage_schedule_id": 233,
+              "time_series_id": 44,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426699,
+              "outage_schedule_id": 233,
+              "time_series_id": 44,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426700,
+              "outage_schedule_id": 233,
+              "time_series_id": 44,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426701,
+              "outage_schedule_id": 233,
+              "time_series_id": 45,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426702,
+              "outage_schedule_id": 233,
+              "time_series_id": 45,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426703,
+              "outage_schedule_id": 233,
+              "time_series_id": 48,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426704,
+              "outage_schedule_id": 233,
+              "time_series_id": 48,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "PROBABLY_OFF"
+            },
+            {
+              "id": 426705,
+              "outage_schedule_id": 233,
+              "time_series_id": 1,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426706,
+              "outage_schedule_id": 233,
+              "time_series_id": 1,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426707,
+              "outage_schedule_id": 233,
+              "time_series_id": 1,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426708,
+              "outage_schedule_id": 233,
+              "time_series_id": 1,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426709,
+              "outage_schedule_id": 233,
+              "time_series_id": 1,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426710,
+              "outage_schedule_id": 233,
+              "time_series_id": 1,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426711,
+              "outage_schedule_id": 233,
+              "time_series_id": 1,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426712,
+              "outage_schedule_id": 233,
+              "time_series_id": 1,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426713,
+              "outage_schedule_id": 233,
+              "time_series_id": 2,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426714,
+              "outage_schedule_id": 233,
+              "time_series_id": 2,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426715,
+              "outage_schedule_id": 233,
+              "time_series_id": 2,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426716,
+              "outage_schedule_id": 233,
+              "time_series_id": 2,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426717,
+              "outage_schedule_id": 233,
+              "time_series_id": 2,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426718,
+              "outage_schedule_id": 233,
+              "time_series_id": 2,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426719,
+              "outage_schedule_id": 233,
+              "time_series_id": 2,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426720,
+              "outage_schedule_id": 233,
+              "time_series_id": 2,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426721,
+              "outage_schedule_id": 233,
+              "time_series_id": 3,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426722,
+              "outage_schedule_id": 233,
+              "time_series_id": 3,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426723,
+              "outage_schedule_id": 233,
+              "time_series_id": 3,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426724,
+              "outage_schedule_id": 233,
+              "time_series_id": 3,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426725,
+              "outage_schedule_id": 233,
+              "time_series_id": 3,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426726,
+              "outage_schedule_id": 233,
+              "time_series_id": 3,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426727,
+              "outage_schedule_id": 233,
+              "time_series_id": 3,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426728,
+              "outage_schedule_id": 233,
+              "time_series_id": 3,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426729,
+              "outage_schedule_id": 233,
+              "time_series_id": 4,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426730,
+              "outage_schedule_id": 233,
+              "time_series_id": 4,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426731,
+              "outage_schedule_id": 233,
+              "time_series_id": 4,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426732,
+              "outage_schedule_id": 233,
+              "time_series_id": 4,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426733,
+              "outage_schedule_id": 233,
+              "time_series_id": 4,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426734,
+              "outage_schedule_id": 233,
+              "time_series_id": 4,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426735,
+              "outage_schedule_id": 233,
+              "time_series_id": 4,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426736,
+              "outage_schedule_id": 233,
+              "time_series_id": 4,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426737,
+              "outage_schedule_id": 233,
+              "time_series_id": 5,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426738,
+              "outage_schedule_id": 233,
+              "time_series_id": 5,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426739,
+              "outage_schedule_id": 233,
+              "time_series_id": 5,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426740,
+              "outage_schedule_id": 233,
+              "time_series_id": 5,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426741,
+              "outage_schedule_id": 233,
+              "time_series_id": 5,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426742,
+              "outage_schedule_id": 233,
+              "time_series_id": 5,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426743,
+              "outage_schedule_id": 233,
+              "time_series_id": 5,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426744,
+              "outage_schedule_id": 233,
+              "time_series_id": 5,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426745,
+              "outage_schedule_id": 233,
+              "time_series_id": 6,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426746,
+              "outage_schedule_id": 233,
+              "time_series_id": 6,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426747,
+              "outage_schedule_id": 233,
+              "time_series_id": 6,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426748,
+              "outage_schedule_id": 233,
+              "time_series_id": 6,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426749,
+              "outage_schedule_id": 233,
+              "time_series_id": 6,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426750,
+              "outage_schedule_id": 233,
+              "time_series_id": 6,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426751,
+              "outage_schedule_id": 233,
+              "time_series_id": 6,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426752,
+              "outage_schedule_id": 233,
+              "time_series_id": 6,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426753,
+              "outage_schedule_id": 233,
+              "time_series_id": 7,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426754,
+              "outage_schedule_id": 233,
+              "time_series_id": 7,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426755,
+              "outage_schedule_id": 233,
+              "time_series_id": 7,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426756,
+              "outage_schedule_id": 233,
+              "time_series_id": 7,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426757,
+              "outage_schedule_id": 233,
+              "time_series_id": 7,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426758,
+              "outage_schedule_id": 233,
+              "time_series_id": 7,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426759,
+              "outage_schedule_id": 233,
+              "time_series_id": 7,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426760,
+              "outage_schedule_id": 233,
+              "time_series_id": 7,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426761,
+              "outage_schedule_id": 233,
+              "time_series_id": 8,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426762,
+              "outage_schedule_id": 233,
+              "time_series_id": 8,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426763,
+              "outage_schedule_id": 233,
+              "time_series_id": 8,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426764,
+              "outage_schedule_id": 233,
+              "time_series_id": 8,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426765,
+              "outage_schedule_id": 233,
+              "time_series_id": 8,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426766,
+              "outage_schedule_id": 233,
+              "time_series_id": 8,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426767,
+              "outage_schedule_id": 233,
+              "time_series_id": 8,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426768,
+              "outage_schedule_id": 233,
+              "time_series_id": 8,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426769,
+              "outage_schedule_id": 233,
+              "time_series_id": 9,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426770,
+              "outage_schedule_id": 233,
+              "time_series_id": 9,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426771,
+              "outage_schedule_id": 233,
+              "time_series_id": 9,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426772,
+              "outage_schedule_id": 233,
+              "time_series_id": 9,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426773,
+              "outage_schedule_id": 233,
+              "time_series_id": 9,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426774,
+              "outage_schedule_id": 233,
+              "time_series_id": 9,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426775,
+              "outage_schedule_id": 233,
+              "time_series_id": 9,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426776,
+              "outage_schedule_id": 233,
+              "time_series_id": 9,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426777,
+              "outage_schedule_id": 233,
+              "time_series_id": 10,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426778,
+              "outage_schedule_id": 233,
+              "time_series_id": 10,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426779,
+              "outage_schedule_id": 233,
+              "time_series_id": 10,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426780,
+              "outage_schedule_id": 233,
+              "time_series_id": 10,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426781,
+              "outage_schedule_id": 233,
+              "time_series_id": 10,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426782,
+              "outage_schedule_id": 233,
+              "time_series_id": 10,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426783,
+              "outage_schedule_id": 233,
+              "time_series_id": 10,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426784,
+              "outage_schedule_id": 233,
+              "time_series_id": 10,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426785,
+              "outage_schedule_id": 233,
+              "time_series_id": 11,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426786,
+              "outage_schedule_id": 233,
+              "time_series_id": 11,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426787,
+              "outage_schedule_id": 233,
+              "time_series_id": 11,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426788,
+              "outage_schedule_id": 233,
+              "time_series_id": 11,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426789,
+              "outage_schedule_id": 233,
+              "time_series_id": 11,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426790,
+              "outage_schedule_id": 233,
+              "time_series_id": 11,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426791,
+              "outage_schedule_id": 233,
+              "time_series_id": 11,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426792,
+              "outage_schedule_id": 233,
+              "time_series_id": 11,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426793,
+              "outage_schedule_id": 233,
+              "time_series_id": 12,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426794,
+              "outage_schedule_id": 233,
+              "time_series_id": 12,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426795,
+              "outage_schedule_id": 233,
+              "time_series_id": 12,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426796,
+              "outage_schedule_id": 233,
+              "time_series_id": 12,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426797,
+              "outage_schedule_id": 233,
+              "time_series_id": 12,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426798,
+              "outage_schedule_id": 233,
+              "time_series_id": 12,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426799,
+              "outage_schedule_id": 233,
+              "time_series_id": 12,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426800,
+              "outage_schedule_id": 233,
+              "time_series_id": 12,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426801,
+              "outage_schedule_id": 233,
+              "time_series_id": 13,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426802,
+              "outage_schedule_id": 233,
+              "time_series_id": 13,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426803,
+              "outage_schedule_id": 233,
+              "time_series_id": 13,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426804,
+              "outage_schedule_id": 233,
+              "time_series_id": 13,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426805,
+              "outage_schedule_id": 233,
+              "time_series_id": 13,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426806,
+              "outage_schedule_id": 233,
+              "time_series_id": 13,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426807,
+              "outage_schedule_id": 233,
+              "time_series_id": 13,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426808,
+              "outage_schedule_id": 233,
+              "time_series_id": 14,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426809,
+              "outage_schedule_id": 233,
+              "time_series_id": 14,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426810,
+              "outage_schedule_id": 233,
+              "time_series_id": 14,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426811,
+              "outage_schedule_id": 233,
+              "time_series_id": 14,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426812,
+              "outage_schedule_id": 233,
+              "time_series_id": 14,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426813,
+              "outage_schedule_id": 233,
+              "time_series_id": 14,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426814,
+              "outage_schedule_id": 233,
+              "time_series_id": 14,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426815,
+              "outage_schedule_id": 233,
+              "time_series_id": 15,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426816,
+              "outage_schedule_id": 233,
+              "time_series_id": 15,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426817,
+              "outage_schedule_id": 233,
+              "time_series_id": 15,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426818,
+              "outage_schedule_id": 233,
+              "time_series_id": 15,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426819,
+              "outage_schedule_id": 233,
+              "time_series_id": 15,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426820,
+              "outage_schedule_id": 233,
+              "time_series_id": 15,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426821,
+              "outage_schedule_id": 233,
+              "time_series_id": 15,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426822,
+              "outage_schedule_id": 233,
+              "time_series_id": 16,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426823,
+              "outage_schedule_id": 233,
+              "time_series_id": 16,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426824,
+              "outage_schedule_id": 233,
+              "time_series_id": 16,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426825,
+              "outage_schedule_id": 233,
+              "time_series_id": 16,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426826,
+              "outage_schedule_id": 233,
+              "time_series_id": 16,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426827,
+              "outage_schedule_id": 233,
+              "time_series_id": 16,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426828,
+              "outage_schedule_id": 233,
+              "time_series_id": 16,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426829,
+              "outage_schedule_id": 233,
+              "time_series_id": 17,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426830,
+              "outage_schedule_id": 233,
+              "time_series_id": 17,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426831,
+              "outage_schedule_id": 233,
+              "time_series_id": 17,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426832,
+              "outage_schedule_id": 233,
+              "time_series_id": 17,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426833,
+              "outage_schedule_id": 233,
+              "time_series_id": 17,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426834,
+              "outage_schedule_id": 233,
+              "time_series_id": 18,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426835,
+              "outage_schedule_id": 233,
+              "time_series_id": 18,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426836,
+              "outage_schedule_id": 233,
+              "time_series_id": 18,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426837,
+              "outage_schedule_id": 233,
+              "time_series_id": 18,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426838,
+              "outage_schedule_id": 233,
+              "time_series_id": 18,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426839,
+              "outage_schedule_id": 233,
+              "time_series_id": 19,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426840,
+              "outage_schedule_id": 233,
+              "time_series_id": 19,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426841,
+              "outage_schedule_id": 233,
+              "time_series_id": 19,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426842,
+              "outage_schedule_id": 233,
+              "time_series_id": 19,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426843,
+              "outage_schedule_id": 233,
+              "time_series_id": 19,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426844,
+              "outage_schedule_id": 233,
+              "time_series_id": 20,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426845,
+              "outage_schedule_id": 233,
+              "time_series_id": 20,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426846,
+              "outage_schedule_id": 233,
+              "time_series_id": 20,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426847,
+              "outage_schedule_id": 233,
+              "time_series_id": 20,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426848,
+              "outage_schedule_id": 233,
+              "time_series_id": 20,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426849,
+              "outage_schedule_id": 233,
+              "time_series_id": 21,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426850,
+              "outage_schedule_id": 233,
+              "time_series_id": 21,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426851,
+              "outage_schedule_id": 233,
+              "time_series_id": 21,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426852,
+              "outage_schedule_id": 233,
+              "time_series_id": 21,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426853,
+              "outage_schedule_id": 233,
+              "time_series_id": 21,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426854,
+              "outage_schedule_id": 233,
+              "time_series_id": 22,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426855,
+              "outage_schedule_id": 233,
+              "time_series_id": 22,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426856,
+              "outage_schedule_id": 233,
+              "time_series_id": 22,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426857,
+              "outage_schedule_id": 233,
+              "time_series_id": 22,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426858,
+              "outage_schedule_id": 233,
+              "time_series_id": 22,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426859,
+              "outage_schedule_id": 233,
+              "time_series_id": 23,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426860,
+              "outage_schedule_id": 233,
+              "time_series_id": 23,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426861,
+              "outage_schedule_id": 233,
+              "time_series_id": 23,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426862,
+              "outage_schedule_id": 233,
+              "time_series_id": 23,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426863,
+              "outage_schedule_id": 233,
+              "time_series_id": 23,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426864,
+              "outage_schedule_id": 233,
+              "time_series_id": 24,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426865,
+              "outage_schedule_id": 233,
+              "time_series_id": 24,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426866,
+              "outage_schedule_id": 233,
+              "time_series_id": 24,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426867,
+              "outage_schedule_id": 233,
+              "time_series_id": 24,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426868,
+              "outage_schedule_id": 233,
+              "time_series_id": 24,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426869,
+              "outage_schedule_id": 233,
+              "time_series_id": 25,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426870,
+              "outage_schedule_id": 233,
+              "time_series_id": 25,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426871,
+              "outage_schedule_id": 233,
+              "time_series_id": 25,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426872,
+              "outage_schedule_id": 233,
+              "time_series_id": 25,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426873,
+              "outage_schedule_id": 233,
+              "time_series_id": 25,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426874,
+              "outage_schedule_id": 233,
+              "time_series_id": 26,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426875,
+              "outage_schedule_id": 233,
+              "time_series_id": 26,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426876,
+              "outage_schedule_id": 233,
+              "time_series_id": 26,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426877,
+              "outage_schedule_id": 233,
+              "time_series_id": 26,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426878,
+              "outage_schedule_id": 233,
+              "time_series_id": 26,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426879,
+              "outage_schedule_id": 233,
+              "time_series_id": 27,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426880,
+              "outage_schedule_id": 233,
+              "time_series_id": 27,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426881,
+              "outage_schedule_id": 233,
+              "time_series_id": 27,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426882,
+              "outage_schedule_id": 233,
+              "time_series_id": 27,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426883,
+              "outage_schedule_id": 233,
+              "time_series_id": 27,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426884,
+              "outage_schedule_id": 233,
+              "time_series_id": 28,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426885,
+              "outage_schedule_id": 233,
+              "time_series_id": 28,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426886,
+              "outage_schedule_id": 233,
+              "time_series_id": 28,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426887,
+              "outage_schedule_id": 233,
+              "time_series_id": 28,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426888,
+              "outage_schedule_id": 233,
+              "time_series_id": 28,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426889,
+              "outage_schedule_id": 233,
+              "time_series_id": 29,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426890,
+              "outage_schedule_id": 233,
+              "time_series_id": 29,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426891,
+              "outage_schedule_id": 233,
+              "time_series_id": 29,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426892,
+              "outage_schedule_id": 233,
+              "time_series_id": 29,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426893,
+              "outage_schedule_id": 233,
+              "time_series_id": 30,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426894,
+              "outage_schedule_id": 233,
+              "time_series_id": 30,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426895,
+              "outage_schedule_id": 233,
+              "time_series_id": 30,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426896,
+              "outage_schedule_id": 233,
+              "time_series_id": 30,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426897,
+              "outage_schedule_id": 233,
+              "time_series_id": 31,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426898,
+              "outage_schedule_id": 233,
+              "time_series_id": 31,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426899,
+              "outage_schedule_id": 233,
+              "time_series_id": 31,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426900,
+              "outage_schedule_id": 233,
+              "time_series_id": 31,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426901,
+              "outage_schedule_id": 233,
+              "time_series_id": 32,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426902,
+              "outage_schedule_id": 233,
+              "time_series_id": 32,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426903,
+              "outage_schedule_id": 233,
+              "time_series_id": 32,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426904,
+              "outage_schedule_id": 233,
+              "time_series_id": 32,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426905,
+              "outage_schedule_id": 233,
+              "time_series_id": 33,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426906,
+              "outage_schedule_id": 233,
+              "time_series_id": 33,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426907,
+              "outage_schedule_id": 233,
+              "time_series_id": 33,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426908,
+              "outage_schedule_id": 233,
+              "time_series_id": 33,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426909,
+              "outage_schedule_id": 233,
+              "time_series_id": 34,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426910,
+              "outage_schedule_id": 233,
+              "time_series_id": 34,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426911,
+              "outage_schedule_id": 233,
+              "time_series_id": 34,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426912,
+              "outage_schedule_id": 233,
+              "time_series_id": 34,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426913,
+              "outage_schedule_id": 233,
+              "time_series_id": 35,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426914,
+              "outage_schedule_id": 233,
+              "time_series_id": 35,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426915,
+              "outage_schedule_id": 233,
+              "time_series_id": 35,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426916,
+              "outage_schedule_id": 233,
+              "time_series_id": 35,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426917,
+              "outage_schedule_id": 233,
+              "time_series_id": 36,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426918,
+              "outage_schedule_id": 233,
+              "time_series_id": 36,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426919,
+              "outage_schedule_id": 233,
+              "time_series_id": 36,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426920,
+              "outage_schedule_id": 233,
+              "time_series_id": 36,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426921,
+              "outage_schedule_id": 233,
+              "time_series_id": 37,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426922,
+              "outage_schedule_id": 233,
+              "time_series_id": 37,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426923,
+              "outage_schedule_id": 233,
+              "time_series_id": 37,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426924,
+              "outage_schedule_id": 233,
+              "time_series_id": 37,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426925,
+              "outage_schedule_id": 233,
+              "time_series_id": 38,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426926,
+              "outage_schedule_id": 233,
+              "time_series_id": 38,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426927,
+              "outage_schedule_id": 233,
+              "time_series_id": 38,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426928,
+              "outage_schedule_id": 233,
+              "time_series_id": 38,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426929,
+              "outage_schedule_id": 233,
+              "time_series_id": 39,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426930,
+              "outage_schedule_id": 233,
+              "time_series_id": 39,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426931,
+              "outage_schedule_id": 233,
+              "time_series_id": 39,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426932,
+              "outage_schedule_id": 233,
+              "time_series_id": 39,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426933,
+              "outage_schedule_id": 233,
+              "time_series_id": 40,
+              "outage_queue_id": 22,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426934,
+              "outage_schedule_id": 233,
+              "time_series_id": 40,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426935,
+              "outage_schedule_id": 233,
+              "time_series_id": 40,
+              "outage_queue_id": 15,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426936,
+              "outage_schedule_id": 233,
+              "time_series_id": 40,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426937,
+              "outage_schedule_id": 233,
+              "time_series_id": 41,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426938,
+              "outage_schedule_id": 233,
+              "time_series_id": 41,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426939,
+              "outage_schedule_id": 233,
+              "time_series_id": 41,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426940,
+              "outage_schedule_id": 233,
+              "time_series_id": 41,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426941,
+              "outage_schedule_id": 233,
+              "time_series_id": 42,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426942,
+              "outage_schedule_id": 233,
+              "time_series_id": 42,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426943,
+              "outage_schedule_id": 233,
+              "time_series_id": 42,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426944,
+              "outage_schedule_id": 233,
+              "time_series_id": 42,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426945,
+              "outage_schedule_id": 233,
+              "time_series_id": 43,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426946,
+              "outage_schedule_id": 233,
+              "time_series_id": 43,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426947,
+              "outage_schedule_id": 233,
+              "time_series_id": 43,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426948,
+              "outage_schedule_id": 233,
+              "time_series_id": 43,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426949,
+              "outage_schedule_id": 233,
+              "time_series_id": 44,
+              "outage_queue_id": 19,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426950,
+              "outage_schedule_id": 233,
+              "time_series_id": 44,
+              "outage_queue_id": 20,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426951,
+              "outage_schedule_id": 233,
+              "time_series_id": 44,
+              "outage_queue_id": 21,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426952,
+              "outage_schedule_id": 233,
+              "time_series_id": 44,
+              "outage_queue_id": 25,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426953,
+              "outage_schedule_id": 233,
+              "time_series_id": 45,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426954,
+              "outage_schedule_id": 233,
+              "time_series_id": 45,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426955,
+              "outage_schedule_id": 233,
+              "time_series_id": 45,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426956,
+              "outage_schedule_id": 233,
+              "time_series_id": 45,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426957,
+              "outage_schedule_id": 233,
+              "time_series_id": 45,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426958,
+              "outage_schedule_id": 233,
+              "time_series_id": 45,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426959,
+              "outage_schedule_id": 233,
+              "time_series_id": 46,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426960,
+              "outage_schedule_id": 233,
+              "time_series_id": 46,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426961,
+              "outage_schedule_id": 233,
+              "time_series_id": 46,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426962,
+              "outage_schedule_id": 233,
+              "time_series_id": 46,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426963,
+              "outage_schedule_id": 233,
+              "time_series_id": 46,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426964,
+              "outage_schedule_id": 233,
+              "time_series_id": 46,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426965,
+              "outage_schedule_id": 233,
+              "time_series_id": 47,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426966,
+              "outage_schedule_id": 233,
+              "time_series_id": 47,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426967,
+              "outage_schedule_id": 233,
+              "time_series_id": 47,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426968,
+              "outage_schedule_id": 233,
+              "time_series_id": 47,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426969,
+              "outage_schedule_id": 233,
+              "time_series_id": 47,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426970,
+              "outage_schedule_id": 233,
+              "time_series_id": 47,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426971,
+              "outage_schedule_id": 233,
+              "time_series_id": 48,
+              "outage_queue_id": 14,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426972,
+              "outage_schedule_id": 233,
+              "time_series_id": 48,
+              "outage_queue_id": 16,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426973,
+              "outage_schedule_id": 233,
+              "time_series_id": 48,
+              "outage_queue_id": 17,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426974,
+              "outage_schedule_id": 233,
+              "time_series_id": 48,
+              "outage_queue_id": 24,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426975,
+              "outage_schedule_id": 233,
+              "time_series_id": 48,
+              "outage_queue_id": 26,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
+              "type": "POSSIBLE_OUTAGE"
+            },
+            {
+              "id": 426976,
+              "outage_schedule_id": 233,
+              "time_series_id": 48,
+              "outage_queue_id": 27,
+              "created_at": "2026-12-19T17:51:04.000000Z",
+              "updated_at": "2026-12-19T17:51:04.000000Z",
               "type": "POSSIBLE_OUTAGE"
             }
           ]
