@@ -320,6 +320,15 @@ future, and takes the fresher of its two sources.
   sometimes *applies* the push and still answers 500 — retrying blindly there
   would duplicate the commit. Both paths are covered by a local simulation
   (fake `git` wrapper), not just by reading the code.
+- **Gotcha (network, data branch):** the runner sometimes can't reach
+  github.com at all for a few minutes ("Failed to connect to github.com port
+  443", seen 2026-12-18 19:59–20:05 and 2026-12-19 05:14–05:32). The prepare
+  step used to treat *any* `git ls-remote` failure as "no `data` branch yet",
+  so one run built a fresh orphan branch, sent a bogus "all sources updated"
+  Telegram message (nothing to compare against) and then failed every push
+  (add/add rebase conflicts, non-fast-forward). Now only exit code 2 (GitHub
+  answered, branch absent) starts an orphan; other codes are retried 5× with
+  backoff and then fail the run. Never fall back to the orphan path on errors.
 - **Gotcha (apt):** `playwright install --with-deps` shells out to `apt-get
   update`, so ANY broken apt source on the runner kills the whole run before
   collection starts (job fails in ~20 s, "Failed to install browsers … exited
