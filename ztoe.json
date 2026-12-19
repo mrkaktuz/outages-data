@@ -11,7 +11,7 @@
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:30d27138118858b4a0531d9d83eb79e4516d7e2afc27e7cc346bb732f41980cf",
+    "contentHash": "sha256:85df0cc9036c3375599a24fa2dc61cb4c3235ae837ff90168b14d13c3b3aa0c9",
     "sourceUpdatedAt": "19.12.2026 02:00"
   },
   "notice": null,
@@ -337,13 +337,6 @@
       "name": "Черга 6.1",
       "intervals": [
         {
-          "start": "2026-12-19T03:00:00+02:00",
-          "end": "2026-12-19T06:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
           "start": "2026-12-19T08:00:00+02:00",
           "end": "2026-12-19T12:00:00+02:00",
           "kind": "off",
@@ -364,13 +357,6 @@
       "subgroup": "2",
       "name": "Черга 6.2",
       "intervals": [
-        {
-          "start": "2026-12-19T03:00:00+02:00",
-          "end": "2026-12-19T06:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
         {
           "start": "2026-12-19T08:00:00+02:00",
           "end": "2026-12-19T12:00:00+02:00",
@@ -680,9 +666,9 @@
             "1": "yes",
             "2": "yes",
             "3": "yes",
-            "4": "no",
-            "5": "no",
-            "6": "no",
+            "4": "yes",
+            "5": "yes",
+            "6": "yes",
             "7": "yes",
             "8": "yes",
             "9": "no",
@@ -706,9 +692,9 @@
             "1": "yes",
             "2": "yes",
             "3": "yes",
-            "4": "no",
-            "5": "no",
-            "6": "no",
+            "4": "yes",
+            "5": "yes",
+            "6": "yes",
             "7": "yes",
             "8": "yes",
             "9": "no",
