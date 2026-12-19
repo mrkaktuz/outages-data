@@ -74,16 +74,45 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+      # The runner sometimes can't reach github.com for a few minutes (seen
+      # 2026-12-18 19:59–20:05 and 2026-12-19 05:14–05:32, "Failed to connect to
+      # github.com port 443"). `ls-remote --exit-code` exits 2 only when GitHub
+      # answered and there is no `data` branch; any other code is a network/auth
+      # error. Before this was told apart, a failed ls-remote fell into the
+      # "first run" path: the run built a fresh orphan `data` branch, compared
+      # against nothing (one bogus "all sources updated" Telegram message) and
+      # then could never push it. Now: retry, and fail instead of starting over.
       - name: Prepare data branch
+        timeout-minutes: 10
         run: |
-          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
-            git fetch origin data
+          rc=1
+          for attempt in 1 2 3 4 5; do
+            rc=0
+            git ls-remote --exit-code --heads origin data >/dev/null || rc=$?
+            if [ "$rc" -eq 0 ] || [ "$rc" -eq 2 ] || [ "$attempt" -eq 5 ]; then break; fi
+            echo "ls-remote failed (exit $rc, attempt $attempt), retrying…" >&2
+            sleep $((attempt * 10))
+          done
+          if [ "$rc" -eq 0 ]; then
+            for attempt in 1 2 3 4 5; do
+              git fetch origin data && break
+              if [ "$attempt" -eq 5 ]; then
+                echo "::error::Could not fetch the data branch from GitHub after 5 attempts"
+                exit 1
+              fi
+              echo "fetch failed (attempt $attempt), retrying…" >&2
+              sleep $((attempt * 10))
+            done
             git worktree add -B data data-branch origin/data
-          else
+          elif [ "$rc" -eq 2 ]; then
+            echo "No data branch on GitHub yet — starting an orphan one."
             git worktree add --detach data-branch
             cd data-branch
             git checkout --orphan data
             git rm -rf . >/dev/null 2>&1 || true
+          else
+            echo "::error::GitHub unreachable from the runner (git ls-remote exit $rc after 5 attempts); skipped collection so nothing is published from an empty state"
+            exit 1
           fi
 
       - name: Collect schedules
