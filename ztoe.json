@@ -11,7 +11,7 @@
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:edfaa9d85ca05c24fea1327e1cbc918851b383fbd2288e3c2422ec4c61f573b7",
+    "contentHash": "sha256:389399f5a32dced83ab4cae6274dafe9c92efcaaed6ac2f35ff1c30e8b13b79d",
     "sourceUpdatedAt": "20.12.2026 07:00"
   },
   "notice": null,
@@ -71,13 +71,6 @@
       "name": "Черга 2.1",
       "intervals": [
         {
-          "start": "2026-12-20T08:00:00+02:00",
-          "end": "2026-12-20T11:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
           "start": "2026-12-20T17:00:00+02:00",
           "end": "2026-12-20T20:00:00+02:00",
           "kind": "off",
@@ -91,13 +84,6 @@
       "subgroup": "2",
       "name": "Черга 2.2",
       "intervals": [
-        {
-          "start": "2026-12-20T08:00:00+02:00",
-          "end": "2026-12-20T11:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
         {
           "start": "2026-12-20T17:00:00+02:00",
           "end": "2026-12-20T20:00:00+02:00",
@@ -223,15 +209,7 @@
       "group": "6",
       "subgroup": "1",
       "name": "Черга 6.1",
-      "intervals": [
-        {
-          "start": "2026-12-20T08:00:00+02:00",
-          "end": "2026-12-20T11:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        }
-      ]
+      "intervals": []
     },
     "6.2": {
       "group": "6",
@@ -330,9 +308,9 @@
             "6": "yes",
             "7": "yes",
             "8": "yes",
-            "9": "no",
-            "10": "no",
-            "11": "no",
+            "9": "yes",
+            "10": "yes",
+            "11": "yes",
             "12": "yes",
             "13": "yes",
             "14": "yes",
@@ -356,9 +334,9 @@
             "6": "yes",
             "7": "yes",
             "8": "yes",
-            "9": "no",
-            "10": "no",
-            "11": "no",
+            "9": "yes",
+            "10": "yes",
+            "11": "yes",
             "12": "yes",
             "13": "yes",
             "14": "yes",
@@ -538,9 +516,9 @@
             "6": "yes",
             "7": "yes",
             "8": "yes",
-            "9": "no",
-            "10": "no",
-            "11": "no",
+            "9": "yes",
+            "10": "yes",
+            "11": "yes",
             "12": "yes",
             "13": "yes",
             "14": "yes",
