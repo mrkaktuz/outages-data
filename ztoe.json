@@ -6,12 +6,12 @@
     "region": "Житомирська область",
     "url": "https://www.ztoe.com.ua/unhooking-search.php"
   },
-  "updatedAt": "2026-12-20T11:18:59+02:00",
+  "updatedAt": "2026-12-20T11:21:33+02:00",
   "status": {
-    "ok": false,
-    "code": "timeout",
-    "message": "page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.ztoe.com.ua/unhooking-search.php Call log: - navigating to \"https://www.ztoe.com.ua/unhooking-search.php\", waiting until \"domcontentloaded\"",
-    "contentHash": "sha256:ba5f916fbb95cf1743a70369d49c9817e8bff574adf3cff17859c4cef5b9dc31",
+    "ok": true,
+    "code": "ok",
+    "message": null,
+    "contentHash": "sha256:503dec71fc31e949dc8ed11f41707b94ad1879fd31801ae63e4bd28683f00ea1",
     "sourceUpdatedAt": "20.12.2026 11:00"
   },
   "notice": null,
@@ -50,7 +50,7 @@
       "name": "Черга 1.2",
       "intervals": [
         {
-          "start": "2026-12-20T12:00:00+02:00",
+          "start": "2026-12-20T11:30:00+02:00",
           "end": "2026-12-20T14:00:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -285,7 +285,7 @@
             "9": "yes",
             "10": "yes",
             "11": "yes",
-            "12": "yes",
+            "12": "second",
             "13": "no",
             "14": "no",
             "15": "yes",
