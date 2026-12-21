@@ -6,11 +6,11 @@
     "region": "Одеська область",
     "url": "https://www.dtek-oem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2026-12-21T13:36:01+02:00",
+  "updatedAt": "2026-12-21T14:40:14+02:00",
   "status": {
     "ok": false,
-    "code": "timeout",
-    "message": "page.goto: Timeout 45000ms exceeded. Call log: - navigating to \"https://www.dtek-oem.com.ua/ua/shutdowns\", waiting until \"domcontentloaded\"",
+    "code": "waf_blocked",
+    "message": "Incapsula challenge did not clear",
     "contentHash": "sha256:1a936d2736fc5f4cf51659c06f64af51f1e50c46769d85db65c619ca8659e1ef",
     "sourceUpdatedAt": "21.12.2026 11:41"
   },
