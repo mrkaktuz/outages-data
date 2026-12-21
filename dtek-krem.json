@@ -6,17 +6,17 @@
     "region": "Київська область",
     "url": "https://www.dtek-krem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2026-12-22T00:05:51+02:00",
+  "updatedAt": "2026-12-22T00:40:51+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:b3c7bc80e9dac8d6263c42f2319342920b77a40d46ba22fe2a5984296f008ac8",
-    "sourceUpdatedAt": "21.12.2026 23:57"
+    "contentHash": "sha256:cf1394adb195ade5ff34fd6c03dfae3ae4be70b82eb27d0424c3f2e5b66f0b6a",
+    "sourceUpdatedAt": "22.12.2026 00:37"
   },
   "notice": {
     "text": "Ми проводимо технічні роботи, деякі сервіси тимчасово недоступні. Повідомляйте про відсутність світла в чат-боті Viber або Telegram",
-    "fetchedAt": "2026-12-22T00:20:59+02:00"
+    "fetchedAt": "2026-12-22T00:40:51+02:00"
   },
   "groups": [
     "1.1",
@@ -796,7 +796,7 @@
       "intervals": [
         {
           "start": "2026-12-22T00:00:00+02:00",
-          "end": "2026-12-22T02:30:00+02:00",
+          "end": "2026-12-22T00:30:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -929,7 +929,7 @@
       "intervals": [
         {
           "start": "2026-12-22T00:00:00+02:00",
-          "end": "2026-12-22T02:30:00+02:00",
+          "end": "2026-12-22T00:30:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -3893,7 +3893,7 @@
           }
         }
       },
-      "updateFact": "21.12.2026 23:57"
+      "updateFact": "22.12.2026 00:37"
     },
     "fact": {
       "data": {
@@ -4055,9 +4055,9 @@
             "24": "no"
           },
           "GPV4.1": {
-            "1": "no",
-            "2": "no",
-            "3": "first",
+            "1": "first",
+            "2": "yes",
+            "3": "yes",
             "4": "yes",
             "5": "yes",
             "6": "yes",
@@ -4081,9 +4081,9 @@
             "24": "yes"
           },
           "GPV4.2": {
-            "1": "no",
-            "2": "no",
-            "3": "first",
+            "1": "first",
+            "2": "yes",
+            "3": "yes",
             "4": "yes",
             "5": "yes",
             "6": "yes",
@@ -4212,7 +4212,7 @@
           }
         }
       },
-      "update": "21.12.2026 23:57",
+      "update": "22.12.2026 00:37",
       "today": 1797890400
     }
   }
