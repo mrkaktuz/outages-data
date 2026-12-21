@@ -6,13 +6,13 @@
     "region": "Житомирська область",
     "url": "https://www.ztoe.com.ua/unhooking-search.php"
   },
-  "updatedAt": "2026-12-21T12:38:09+02:00",
+  "updatedAt": "2026-12-21T16:14:57+02:00",
   "status": {
-    "ok": false,
-    "code": "timeout",
-    "message": "page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.ztoe.com.ua/unhooking-search.php Call log: - navigating to \"https://www.ztoe.com.ua/unhooking-search.php\", waiting until \"domcontentloaded\"",
-    "contentHash": "sha256:efbfe340cd3e0fe8da9883244a152969573fed8ddf41d5a8bcb21594086a926a",
-    "sourceUpdatedAt": "21.12.2026 12:00"
+    "ok": true,
+    "code": "ok",
+    "message": null,
+    "contentHash": "sha256:94809d2ee7af1bcc2c89969c23920b863d7b088eff58f83376625eeea13189b5",
+    "sourceUpdatedAt": "21.12.2026 16:00"
   },
   "notice": null,
   "groups": [
@@ -36,13 +36,6 @@
       "name": "Черга 1.1",
       "intervals": [
         {
-          "start": "2026-12-21T14:00:00+02:00",
-          "end": "2026-12-21T16:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
           "start": "2026-12-21T20:00:00+02:00",
           "end": "2026-12-22T00:00:00+02:00",
           "kind": "off",
@@ -57,7 +50,7 @@
       "name": "Черга 1.2",
       "intervals": [
         {
-          "start": "2026-12-21T14:00:00+02:00",
+          "start": "2026-12-21T16:00:00+02:00",
           "end": "2026-12-21T18:00:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -176,7 +169,7 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-21T16:00:00+02:00",
+          "start": "2026-12-21T18:00:00+02:00",
           "end": "2026-12-21T20:00:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -204,7 +197,7 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-21T16:00:00+02:00",
+          "start": "2026-12-21T18:00:00+02:00",
           "end": "2026-12-21T20:00:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -347,8 +340,8 @@
             "12": "yes",
             "13": "yes",
             "14": "yes",
-            "15": "no",
-            "16": "no",
+            "15": "yes",
+            "16": "yes",
             "17": "yes",
             "18": "yes",
             "19": "yes",
@@ -373,8 +366,8 @@
             "12": "yes",
             "13": "yes",
             "14": "yes",
-            "15": "no",
-            "16": "no",
+            "15": "yes",
+            "16": "yes",
             "17": "no",
             "18": "no",
             "19": "yes",
@@ -505,8 +498,8 @@
             "14": "no",
             "15": "yes",
             "16": "yes",
-            "17": "no",
-            "18": "no",
+            "17": "yes",
+            "18": "yes",
             "19": "no",
             "20": "no",
             "21": "yes",
@@ -531,8 +524,8 @@
             "14": "no",
             "15": "yes",
             "16": "yes",
-            "17": "no",
-            "18": "no",
+            "17": "yes",
+            "18": "yes",
             "19": "no",
             "20": "no",
             "21": "yes",
@@ -646,7 +639,7 @@
           }
         }
       },
-      "update": "21.12.2026 12:00",
+      "update": "21.12.2026 16:00",
       "today": 1797804000
     }
   }
