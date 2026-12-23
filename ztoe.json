@@ -6,13 +6,13 @@
     "region": "Житомирська область",
     "url": "https://www.ztoe.com.ua/unhooking-search.php"
   },
-  "updatedAt": "2026-12-23T05:54:21+02:00",
+  "updatedAt": "2026-12-23T06:01:58+02:00",
   "status": {
-    "ok": false,
-    "code": "timeout",
-    "message": "page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.ztoe.com.ua/unhooking-search.php Call log: - navigating to \"https://www.ztoe.com.ua/unhooking-search.php\", waiting until \"domcontentloaded\"",
-    "contentHash": "sha256:cf925e7f825751ada50e5380645981ceab330ef2da35b134236f08f0555e0b37",
-    "sourceUpdatedAt": "23.12.2026 05:30"
+    "ok": true,
+    "code": "ok",
+    "message": null,
+    "contentHash": "sha256:c93db991b4fe316ae88e61756248fc251af101150facaa47992db3d7810a0856",
+    "sourceUpdatedAt": "23.12.2026 06:00"
   },
   "notice": null,
   "groups": [
@@ -78,7 +78,7 @@
       "name": "Черга 2.1",
       "intervals": [
         {
-          "start": "2026-12-23T06:00:00+02:00",
+          "start": "2026-12-23T07:00:00+02:00",
           "end": "2026-12-23T09:00:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -106,7 +106,7 @@
       "name": "Черга 2.2",
       "intervals": [
         {
-          "start": "2026-12-23T06:00:00+02:00",
+          "start": "2026-12-23T07:00:00+02:00",
           "end": "2026-12-23T09:00:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -175,7 +175,7 @@
       "name": "Черга 4.2",
       "intervals": [
         {
-          "start": "2026-12-23T06:00:00+02:00",
+          "start": "2026-12-23T07:00:00+02:00",
           "end": "2026-12-23T09:00:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -355,7 +355,7 @@
             "4": "yes",
             "5": "yes",
             "6": "yes",
-            "7": "no",
+            "7": "yes",
             "8": "no",
             "9": "no",
             "10": "yes",
@@ -381,7 +381,7 @@
             "4": "yes",
             "5": "yes",
             "6": "yes",
-            "7": "no",
+            "7": "yes",
             "8": "no",
             "9": "no",
             "10": "yes",
@@ -485,7 +485,7 @@
             "4": "yes",
             "5": "yes",
             "6": "yes",
-            "7": "no",
+            "7": "yes",
             "8": "no",
             "9": "no",
             "10": "yes",
@@ -610,7 +610,7 @@
           }
         }
       },
-      "update": "23.12.2026 05:30",
+      "update": "23.12.2026 06:00",
       "today": 1797976800
     }
   }
