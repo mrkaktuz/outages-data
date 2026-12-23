@@ -6,12 +6,12 @@
     "region": "Житомирська область",
     "url": "https://www.ztoe.com.ua/unhooking-search.php"
   },
-  "updatedAt": "2026-12-23T20:11:09+02:00",
+  "updatedAt": "2026-12-23T20:23:49+02:00",
   "status": {
-    "ok": false,
-    "code": "timeout",
-    "message": "page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.ztoe.com.ua/unhooking-search.php Call log: - navigating to \"https://www.ztoe.com.ua/unhooking-search.php\", waiting until \"domcontentloaded\"",
-    "contentHash": "sha256:49f9cb069acf5fac3db8f4bb738ff2aeecca01d782581c2ffe54f6b874b00d72",
+    "ok": true,
+    "code": "ok",
+    "message": null,
+    "contentHash": "sha256:c14a664c6fb10c69689f651913c1dcf04289acd397a279d66362955bef51d05d",
     "sourceUpdatedAt": "23.12.2026 20:00"
   },
   "notice": null,
@@ -82,29 +82,13 @@
       "group": "5",
       "subgroup": "1",
       "name": "Черга 5.1",
-      "intervals": [
-        {
-          "start": "2026-12-23T22:00:00+02:00",
-          "end": "2026-12-24T00:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        }
-      ]
+      "intervals": []
     },
     "5.2": {
       "group": "5",
       "subgroup": "2",
       "name": "Черга 5.2",
-      "intervals": [
-        {
-          "start": "2026-12-23T22:00:00+02:00",
-          "end": "2026-12-24T00:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        }
-      ]
+      "intervals": []
     },
     "6.1": {
       "group": "6",
@@ -387,8 +371,8 @@
             "20": "yes",
             "21": "yes",
             "22": "yes",
-            "23": "no",
-            "24": "no"
+            "23": "yes",
+            "24": "yes"
           },
           "GPV5.2": {
             "1": "yes",
@@ -413,8 +397,8 @@
             "20": "yes",
             "21": "yes",
             "22": "yes",
-            "23": "no",
-            "24": "no"
+            "23": "yes",
+            "24": "yes"
           },
           "GPV6.1": {
             "1": "yes",
