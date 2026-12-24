@@ -11,7 +11,7 @@
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:581bee9a075234350cf3dda198d1edcaf5b91f4d3ae32db46d26c2a2bad19424",
+    "contentHash": "sha256:6792e65da032b9e424f458fb66d03d7e5c49092f135d4af2267c04e69c3a81f8",
     "sourceUpdatedAt": "24.12.2026 06:30"
   },
   "notice": null,
@@ -56,6 +56,13 @@
       "subgroup": "2",
       "name": "Черга 1.2",
       "intervals": [
+        {
+          "start": "2026-12-24T06:00:00+02:00",
+          "end": "2026-12-24T06:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
         {
           "start": "2026-12-24T17:00:00+02:00",
           "end": "2026-12-24T20:00:00+02:00",
@@ -169,6 +176,13 @@
       "name": "Черга 4.2",
       "intervals": [
         {
+          "start": "2026-12-24T06:00:00+02:00",
+          "end": "2026-12-24T06:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
           "start": "2026-12-24T22:00:00+02:00",
           "end": "2026-12-25T00:00:00+02:00",
           "kind": "off",
@@ -196,6 +210,13 @@
       "subgroup": "2",
       "name": "Черга 5.2",
       "intervals": [
+        {
+          "start": "2026-12-24T06:00:00+02:00",
+          "end": "2026-12-24T06:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
         {
           "start": "2026-12-24T14:00:00+02:00",
           "end": "2026-12-24T17:00:00+02:00",
@@ -302,7 +323,7 @@
             "4": "yes",
             "5": "yes",
             "6": "yes",
-            "7": "yes",
+            "7": "first",
             "8": "yes",
             "9": "yes",
             "10": "yes",
@@ -458,7 +479,7 @@
             "4": "yes",
             "5": "yes",
             "6": "yes",
-            "7": "yes",
+            "7": "first",
             "8": "yes",
             "9": "yes",
             "10": "yes",
@@ -510,7 +531,7 @@
             "4": "yes",
             "5": "yes",
             "6": "yes",
-            "7": "yes",
+            "7": "first",
             "8": "yes",
             "9": "yes",
             "10": "yes",
