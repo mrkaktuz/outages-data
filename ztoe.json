@@ -6,12 +6,12 @@
     "region": "Житомирська область",
     "url": "https://www.ztoe.com.ua/unhooking-search.php"
   },
-  "updatedAt": "2026-12-24T19:09:26+02:00",
+  "updatedAt": "2026-12-24T19:11:39+02:00",
   "status": {
-    "ok": false,
-    "code": "timeout",
-    "message": "page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.ztoe.com.ua/unhooking-search.php Call log: - navigating to \"https://www.ztoe.com.ua/unhooking-search.php\", waiting until \"domcontentloaded\"",
-    "contentHash": "sha256:fbe249c0c3a13e6ded9d9b8f15908e7d1706b9b014b6d57f65763e5b3fbf318e",
+    "ok": true,
+    "code": "ok",
+    "message": null,
+    "contentHash": "sha256:d9a22c66acc216cd6b0541a9543063b7a92101a9506dd274405ce7e20eab47f1",
     "sourceUpdatedAt": "24.12.2026 19:00"
   },
   "notice": null,
@@ -76,13 +76,6 @@
           "kind": "off",
           "type": "planned",
           "origin": "fact"
-        },
-        {
-          "start": "2026-12-24T20:00:00+02:00",
-          "end": "2026-12-24T22:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
         }
       ]
     },
@@ -94,13 +87,6 @@
         {
           "start": "2026-12-24T14:30:00+02:00",
           "end": "2026-12-24T17:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-24T20:00:00+02:00",
-          "end": "2026-12-24T22:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -117,29 +103,13 @@
       "group": "3",
       "subgroup": "2",
       "name": "Черга 3.2",
-      "intervals": [
-        {
-          "start": "2026-12-24T20:00:00+02:00",
-          "end": "2026-12-24T22:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        }
-      ]
+      "intervals": []
     },
     "4.1": {
       "group": "4",
       "subgroup": "1",
       "name": "Черга 4.1",
-      "intervals": [
-        {
-          "start": "2026-12-24T22:00:00+02:00",
-          "end": "2026-12-25T00:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        }
-      ]
+      "intervals": []
     },
     "4.2": {
       "group": "4",
@@ -149,13 +119,6 @@
         {
           "start": "2026-12-24T06:00:00+02:00",
           "end": "2026-12-24T06:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
-          "start": "2026-12-24T22:00:00+02:00",
-          "end": "2026-12-25T00:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -289,8 +252,8 @@
             "18": "yes",
             "19": "yes",
             "20": "yes",
-            "21": "no",
-            "22": "no",
+            "21": "yes",
+            "22": "yes",
             "23": "yes",
             "24": "yes"
           },
@@ -315,8 +278,8 @@
             "18": "yes",
             "19": "yes",
             "20": "yes",
-            "21": "no",
-            "22": "no",
+            "21": "yes",
+            "22": "yes",
             "23": "yes",
             "24": "yes"
           },
@@ -367,8 +330,8 @@
             "18": "yes",
             "19": "yes",
             "20": "yes",
-            "21": "no",
-            "22": "no",
+            "21": "yes",
+            "22": "yes",
             "23": "yes",
             "24": "yes"
           },
@@ -395,8 +358,8 @@
             "20": "yes",
             "21": "yes",
             "22": "yes",
-            "23": "no",
-            "24": "no"
+            "23": "yes",
+            "24": "yes"
           },
           "GPV4.2": {
             "1": "yes",
@@ -421,8 +384,8 @@
             "20": "yes",
             "21": "yes",
             "22": "yes",
-            "23": "no",
-            "24": "no"
+            "23": "yes",
+            "24": "yes"
           },
           "GPV5.1": {
             "1": "yes",
