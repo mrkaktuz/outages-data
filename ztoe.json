@@ -6,13 +6,13 @@
     "region": "Житомирська область",
     "url": "https://www.ztoe.com.ua/unhooking-search.php"
   },
-  "updatedAt": "2026-12-24T08:40:32+02:00",
+  "updatedAt": "2026-12-24T10:18:44+02:00",
   "status": {
-    "ok": false,
-    "code": "timeout",
-    "message": "page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.ztoe.com.ua/unhooking-search.php Call log: - navigating to \"https://www.ztoe.com.ua/unhooking-search.php\", waiting until \"domcontentloaded\"",
-    "contentHash": "sha256:18ee5844cb07e2eaec1703ce807878a8159131ad71da25d453ec30a26cbe5ab9",
-    "sourceUpdatedAt": "24.12.2026 08:30"
+    "ok": true,
+    "code": "ok",
+    "message": null,
+    "contentHash": "sha256:c113be53e7518d57432ba9e1cbf9c0209d60e7e6c124b4c66709c8dd33eea3d0",
+    "sourceUpdatedAt": "24.12.2026 10:00"
   },
   "notice": null,
   "groups": [
@@ -118,15 +118,7 @@
       "group": "3",
       "subgroup": "1",
       "name": "Черга 3.1",
-      "intervals": [
-        {
-          "start": "2026-12-24T09:00:00+02:00",
-          "end": "2026-12-24T11:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        }
-      ]
+      "intervals": []
     },
     "3.2": {
       "group": "3",
@@ -232,13 +224,6 @@
       "name": "Черга 6.1",
       "intervals": [
         {
-          "start": "2026-12-24T09:00:00+02:00",
-          "end": "2026-12-24T11:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
           "start": "2026-12-24T17:00:00+02:00",
           "end": "2026-12-24T20:00:00+02:00",
           "kind": "off",
@@ -252,13 +237,6 @@
       "subgroup": "2",
       "name": "Черга 6.2",
       "intervals": [
-        {
-          "start": "2026-12-24T09:00:00+02:00",
-          "end": "2026-12-24T11:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
         {
           "start": "2026-12-24T17:00:00+02:00",
           "end": "2026-12-24T20:00:00+02:00",
@@ -404,9 +382,9 @@
             "7": "yes",
             "8": "yes",
             "9": "yes",
-            "10": "no",
-            "11": "no",
-            "12": "first",
+            "10": "yes",
+            "11": "yes",
+            "12": "yes",
             "13": "yes",
             "14": "yes",
             "15": "yes",
@@ -560,9 +538,9 @@
             "7": "yes",
             "8": "yes",
             "9": "yes",
-            "10": "no",
-            "11": "no",
-            "12": "first",
+            "10": "yes",
+            "11": "yes",
+            "12": "yes",
             "13": "yes",
             "14": "yes",
             "15": "yes",
@@ -586,9 +564,9 @@
             "7": "yes",
             "8": "yes",
             "9": "yes",
-            "10": "no",
-            "11": "no",
-            "12": "first",
+            "10": "yes",
+            "11": "yes",
+            "12": "yes",
             "13": "yes",
             "14": "yes",
             "15": "yes",
@@ -604,7 +582,7 @@
           }
         }
       },
-      "update": "24.12.2026 08:30",
+      "update": "24.12.2026 10:00",
       "today": 1798063200
     }
   }
