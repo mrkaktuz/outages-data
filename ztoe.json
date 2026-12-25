@@ -6,13 +6,13 @@
     "region": "Житомирська область",
     "url": "https://www.ztoe.com.ua/unhooking-search.php"
   },
-  "updatedAt": "2026-12-25T15:05:27+02:00",
+  "updatedAt": "2026-12-25T15:33:30+02:00",
   "status": {
-    "ok": false,
-    "code": "timeout",
-    "message": "page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.ztoe.com.ua/unhooking-search.php Call log: - navigating to \"https://www.ztoe.com.ua/unhooking-search.php\", waiting until \"domcontentloaded\"",
-    "contentHash": "sha256:182b35133cfa681ceb172a8a3d65a3d666347812e5a55c6fae94195299de632a",
-    "sourceUpdatedAt": "25.12.2026 14:30"
+    "ok": true,
+    "code": "ok",
+    "message": null,
+    "contentHash": "sha256:81b172d2977862c65d1ebb30c51177003156ae899a362424792f30806dceb16a",
+    "sourceUpdatedAt": "25.12.2026 15:30"
   },
   "notice": null,
   "groups": [
@@ -36,13 +36,6 @@
       "name": "Черга 1.1",
       "intervals": [
         {
-          "start": "2026-12-25T16:00:00+02:00",
-          "end": "2026-12-25T17:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
           "start": "2026-12-25T22:00:00+02:00",
           "end": "2026-12-26T00:00:00+02:00",
           "kind": "off",
@@ -55,15 +48,7 @@
       "group": "1",
       "subgroup": "2",
       "name": "Черга 1.2",
-      "intervals": [
-        {
-          "start": "2026-12-25T16:00:00+02:00",
-          "end": "2026-12-25T17:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        }
-      ]
+      "intervals": []
     },
     "2.1": {
       "group": "2",
@@ -124,13 +109,6 @@
       "subgroup": "2",
       "name": "Черга 4.2",
       "intervals": [
-        {
-          "start": "2026-12-25T16:00:00+02:00",
-          "end": "2026-12-25T17:00:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
         {
           "start": "2026-12-25T20:00:00+02:00",
           "end": "2026-12-25T22:00:00+02:00",
@@ -211,7 +189,7 @@
             "14": "yes",
             "15": "yes",
             "16": "yes",
-            "17": "no",
+            "17": "yes",
             "18": "yes",
             "19": "yes",
             "20": "yes",
@@ -237,7 +215,7 @@
             "14": "yes",
             "15": "yes",
             "16": "yes",
-            "17": "no",
+            "17": "yes",
             "18": "yes",
             "19": "yes",
             "20": "yes",
@@ -393,7 +371,7 @@
             "14": "yes",
             "15": "yes",
             "16": "yes",
-            "17": "no",
+            "17": "yes",
             "18": "yes",
             "19": "yes",
             "20": "yes",
@@ -508,7 +486,7 @@
           }
         }
       },
-      "update": "25.12.2026 14:30",
+      "update": "25.12.2026 15:30",
       "today": 1798149600
     }
   }
