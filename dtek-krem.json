@@ -6,11 +6,11 @@
     "region": "Київська область",
     "url": "https://www.dtek-krem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2026-12-29T12:18:06+02:00",
+  "updatedAt": "2026-12-30T15:21:52+02:00",
   "status": {
     "ok": false,
-    "code": "timeout",
-    "message": "DisconSchedule did not populate in time",
+    "code": "waf_blocked",
+    "message": "DTEK blocks this server's country (Incapsula error 15)",
     "contentHash": "sha256:1333f4748667061fc4a736fa7007c85dcc36d54c172713cfbd94d8a17b9b88ac",
     "sourceUpdatedAt": "29.12.2026 10:02"
   },

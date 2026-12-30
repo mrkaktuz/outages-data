@@ -6,11 +6,11 @@
     "region": "Одеська область",
     "url": "https://www.dtek-oem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2026-12-29T17:06:59+02:00",
+  "updatedAt": "2026-12-30T15:21:57+02:00",
   "status": {
-    "ok": true,
-    "code": "ok",
-    "message": null,
+    "ok": false,
+    "code": "waf_blocked",
+    "message": "DTEK blocks this server's country (Incapsula error 15)",
     "contentHash": "sha256:5fd66bc5c563f0909b646072bcb7ced52af436f5c4dacb8e0e9b3663b7f41a3a",
     "sourceUpdatedAt": "29.12.2026 16:44"
   },

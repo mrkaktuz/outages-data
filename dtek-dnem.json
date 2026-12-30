@@ -6,11 +6,11 @@
     "region": "Дніпропетровська область",
     "url": "https://www.dtek-dnem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2026-12-29T16:44:31+02:00",
+  "updatedAt": "2026-12-30T15:21:55+02:00",
   "status": {
-    "ok": true,
-    "code": "ok",
-    "message": null,
+    "ok": false,
+    "code": "waf_blocked",
+    "message": "DTEK blocks this server's country (Incapsula error 15)",
     "contentHash": "sha256:5db03972fff116a1b5a689107369e75aabb84253604cb143fadfede05c549940",
     "sourceUpdatedAt": "29.12.2026 16:31"
   },
