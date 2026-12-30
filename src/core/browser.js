@@ -98,12 +98,13 @@ export async function createSession({ storageState } = {}) {
 
 /**
  * Run `adapter.fetch` against a fresh page, retrying with exponential backoff.
- * Throws the last {@link CollectError} when every attempt fails.
+ * Throws the last {@link CollectError} when every attempt fails. Past `retryUntil`
+ * (epoch ms) no further attempt starts, so slow sources can't eat the whole run.
  *
  * @param {import('playwright').BrowserContext} context
  * @param {import('./schema.js').SourceAdapter} adapter
  */
-export async function fetchWithRetry(context, adapter, { attempts = 3, backoffMs = 4000 } = {}) {
+export async function fetchWithRetry(context, adapter, { attempts = 3, backoffMs = 4000, retryUntil = Infinity } = {}) {
   let lastError;
   for (let attempt = 1; attempt <= attempts; attempt++) {
     const page = await context.newPage();
@@ -122,7 +123,7 @@ export async function fetchWithRetry(context, adapter, { attempts = 3, backoffMs
     } finally {
       await page.close().catch(() => {});
     }
-    if (lastError.retryable === false) break;
+    if (lastError.retryable === false || Date.now() >= retryUntil) break;
     if (attempt < attempts) {
       const delay = backoffMs * attempt + Math.floor(Math.random() * 1000);
       await new Promise((resolve) => setTimeout(resolve, delay));

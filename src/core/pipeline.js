@@ -28,6 +28,13 @@ import { STATUS } from './schema.js';
 import { toKyivIso } from './time.js';
 import { log } from './logger.js';
 
+/**
+ * Retries are allowed only this long into a run; later sources get one attempt.
+ * CI kills the job at 30 min, before anything is published, so three DTEK sources
+ * failing 3×3 min each used to lose the healthy sources' data too (2026-12-29).
+ */
+const RETRY_BUDGET_MS = Number(process.env.COLLECT_RETRY_BUDGET_MS || 8 * 60 * 1000);
+
 async function readStorageState(storageStatePath) {
   if (!storageStatePath) return undefined;
   try {
@@ -135,7 +142,10 @@ export async function runPipeline({ sources, outDir, attempts = 3, storageStateP
       const previous = await loadDocument(outDir, adapter.id);
       let candidate;
       try {
-        const raw = await fetchWithRetry(session.context, adapter, { attempts });
+        const raw = await fetchWithRetry(session.context, adapter, {
+          attempts,
+          retryUntil: startedAt.getTime() + RETRY_BUDGET_MS,
+        });
         const parsed = adapter.parse(raw);
         candidate = buildSuccessDocument(adapter, parsed, raw);
         log.info('source collected', { source: adapter.id, groups: parsed.groups.length });

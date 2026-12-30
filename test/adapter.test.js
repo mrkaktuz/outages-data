@@ -233,3 +233,29 @@ test('fetchSnapshot attaches the banner read from the loaded page', async () => 
   assert.deepEqual(Object.keys(bare.notice), ['text', 'fetchedAt']);
   assert.equal(bare.notice.text, '');
 });
+
+/** Shell served to GitHub's US runners on 2026-12-30 (ids masked), as `page.content()` returns it. */
+const COUNTRY_BLOCK =
+  '<html style="height:100%"><head><script src="/_Incapsula_Resource?SWJIYLWA=abc"></script></head>' +
+  '<body><iframe id="main-iframe" src="/_Incapsula_Resource?CWUDNSAI=23&amp;xinfo=x&amp;incident_id=x' +
+  '&amp;edet=15&amp;cinfo=0b000000&amp;rpinfo=0&amp;mth=GET">Request unsuccessful.</iframe></body></html>';
+
+test('looksLikeCountryBlock spots only the error-15 shell', () => {
+  const { looksLikeCountryBlock } = __test__;
+  assert.equal(looksLikeCountryBlock(COUNTRY_BLOCK), true);
+  for (const html of [WAITING_ROOM_SHELL, INCAPSULA_STUB.html, READY.html, '']) {
+    assert.equal(looksLikeCountryBlock(html), false);
+  }
+});
+
+test('fetchSnapshot gives up at once on the country block, reloadless and not retryable', async () => {
+  let waits = 0;
+  const page = fakePage([{ html: COUNTRY_BLOCK }], { tick: async () => { waits += 1; } });
+  await assert.rejects(__test__.fetchSnapshot(page, 'https://example/ua/shutdowns'), (err) => {
+    assert.equal(err.code, 'waf_blocked');
+    assert.equal(err.retryable, false);
+    return true;
+  });
+  assert.equal(page.calls.reload, 0);
+  assert.equal(waits, 0);
+});

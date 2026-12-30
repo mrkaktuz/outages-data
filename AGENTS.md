@@ -129,9 +129,20 @@ Two things clear it:
    verified by replaying the captured page in real Chromium, not yet against a live
    queue, so watch the CI log for `DTEK overload page, waiting for it to load`, then
    `DTEK page loaded {reloads, sawOverload, waitedMs}`.
-   The Incapsula iframe with `edet=15` is different: a country-block page ("адреси
-   країни, яка заблокована"), seen from a German datacenter IP; it stayed put for
-   2 min without a reload. `fetchWithRetry` still retries the whole thing 3×.
+3. **Country block — cannot be waited out.** The Incapsula iframe with `edet=15`
+   ("Ви намагаєтесь підключитися до сайту з адреси країни, яка заблокована нашою
+   політикою безпеки", Error 15, HTTP 403) is an outright refusal by IP country.
+   Since the evening of 2026-12-29 GitHub's US runners get it. Probed 2026-12-30
+   from two runners on dtek-krem: identical with cached cookies, clean cookies and
+   an unmodified Chrome, so neither cookies nor stealth matter.
+   `looksLikeCountryBlock` → `WAF_BLOCKED`, `retryable=false`, immediately. DTEK
+   data returns only if DTEK lifts the block or the collector runs from Ukraine.
+
+**Run time budget.** The CI job is killed at 30 min and publishing is its last
+step, so an over-long run loses *every* source. From 2026-12-29 20:05 (Kyiv) three
+blocked DTEK sources × 3 attempts × 3 min did just that for 18 h. `runPipeline` now
+passes `retryUntil` (start + `COLLECT_RETRY_BUDGET_MS`, 8 min) to `fetchWithRetry`;
+after it each remaining source gets a single attempt.
 
 ## ztoe source — confirmed facts (Житомиробленерго)
 
@@ -402,7 +413,8 @@ too fragile.) Reminder: workflow_dispatch must exist on the default branch.
 runs), `HEADFUL` (`1`/`true` → launch a real on-screen browser; CI sets it and wraps
 the run in `xvfb-run` to clear Incapsula), `DTEK_DATA_TIMEOUT_MS` (default 180000),
 `DTEK_NAV_TIMEOUT_MS` (45000), `DTEK_OVERLOAD_WAIT_MS` (300000), `NOTICE_REFRESH_MS`
-(900000 — how long an unchanged DTEK banner keeps its `fetchedAt`), `CHROMIUM_EXECUTABLE` (override Chromium path — used
+(900000 — how long an unchanged DTEK banner keeps its `fetchedAt`),
+`COLLECT_RETRY_BUDGET_MS` (480000 — no retries start later than this into a run), `CHROMIUM_EXECUTABLE` (override Chromium path — used
 for local sandboxes).
 Secrets (CI): `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, optional `TELEGRAM_THREAD_ID`.
 External scheduler holds its own PAT (not a repo secret).

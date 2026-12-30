@@ -99,6 +99,16 @@ function looksLikeOverload(html) {
   return OVERLOAD_RE.test(html) || WAITING_ROOM_SHELL_RE.test(html);
 }
 
+/**
+ * Imperva's "Access Denied, Error 15" shell: the site refuses the visitor's
+ * country outright (HTTP 403). Unlike the JS challenge or the waiting room there
+ * is nothing to wait for, so the caller gives up at once.
+ */
+const COUNTRY_BLOCK_RE = /_Incapsula_Resource\?[^"'>]*\bedet=15\b/;
+function looksLikeCountryBlock(html) {
+  return Boolean(html) && !html.includes('DisconSchedule') && COUNTRY_BLOCK_RE.test(html);
+}
+
 /** A frame that is mid-navigation must not stall the wait loop. */
 function readFrame(frame) {
   const timeout = new Promise((resolve) => setTimeout(() => resolve(''), FRAME_READ_TIMEOUT_MS));
@@ -202,6 +212,14 @@ async function fetchSnapshot(page, url) {
     // 2) The cleared page embeds preset/fact inline — parse straight from HTML
     //    the moment the real page is served, without waiting for its JS.
     const html = await page.content().catch(() => '');
+    if (looksLikeCountryBlock(html)) {
+      const err = new CollectError(
+        STATUS.WAF_BLOCKED,
+        "DTEK blocks this server's country (Incapsula error 15)",
+      );
+      err.retryable = false;
+      throw err;
+    }
     const overloaded = await onWaitingRoom(page, html);
     const stub = looksLikeStub(html);
     if (!stub && !overloaded) {
@@ -277,4 +295,4 @@ export function createDtekAdapter(config) {
   };
 }
 
-export const __test__ = { sliceBalanced, extractFromHtml, looksLikeOverload, fetchSnapshot };
+export const __test__ = { sliceBalanced, extractFromHtml, looksLikeOverload, looksLikeCountryBlock, fetchSnapshot };
