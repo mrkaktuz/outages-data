@@ -6,12 +6,12 @@
     "region": "Житомирська область",
     "url": "https://www.ztoe.com.ua/unhooking-search.php"
   },
-  "updatedAt": "2026-12-31T10:13:47+02:00",
+  "updatedAt": "2026-12-31T10:27:12+02:00",
   "status": {
-    "ok": false,
-    "code": "timeout",
-    "message": "page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.ztoe.com.ua/unhooking-search.php Call log: - navigating to \"https://www.ztoe.com.ua/unhooking-search.php\", waiting until \"domcontentloaded\"",
-    "contentHash": "sha256:5f2345f9f021ce3049561647a862be696238efaceb269923608b5348eccb6154",
+    "ok": true,
+    "code": "ok",
+    "message": null,
+    "contentHash": "sha256:ff2d8f49a61ec3c3adcb25caabafc4e397d855299714a8d09e7913d5e6d8b6b1",
     "sourceUpdatedAt": "31.12.2026 10:00"
   },
   "notice": null,
@@ -134,13 +134,6 @@
       "name": "Черга 3.1",
       "intervals": [
         {
-          "start": "2026-12-31T10:30:00+02:00",
-          "end": "2026-12-31T12:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
-        {
           "start": "2026-12-31T14:30:00+02:00",
           "end": "2026-12-31T18:30:00+02:00",
           "kind": "off",
@@ -161,13 +154,6 @@
       "subgroup": "2",
       "name": "Черга 3.2",
       "intervals": [
-        {
-          "start": "2026-12-31T10:30:00+02:00",
-          "end": "2026-12-31T12:30:00+02:00",
-          "kind": "off",
-          "type": "planned",
-          "origin": "fact"
-        },
         {
           "start": "2026-12-31T14:30:00+02:00",
           "end": "2026-12-31T18:30:00+02:00",
@@ -489,9 +475,9 @@
             "8": "yes",
             "9": "yes",
             "10": "yes",
-            "11": "second",
-            "12": "no",
-            "13": "first",
+            "11": "yes",
+            "12": "yes",
+            "13": "yes",
             "14": "yes",
             "15": "second",
             "16": "no",
@@ -515,9 +501,9 @@
             "8": "yes",
             "9": "yes",
             "10": "yes",
-            "11": "second",
-            "12": "no",
-            "13": "first",
+            "11": "yes",
+            "12": "yes",
+            "13": "yes",
             "14": "yes",
             "15": "second",
             "16": "no",
