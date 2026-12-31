@@ -6,13 +6,13 @@
     "region": "Житомирська область",
     "url": "https://www.ztoe.com.ua/unhooking-search.php"
   },
-  "updatedAt": "2026-12-31T15:44:31+02:00",
+  "updatedAt": "2026-12-31T16:07:45+02:00",
   "status": {
-    "ok": false,
-    "code": "timeout",
-    "message": "page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.ztoe.com.ua/unhooking-search.php Call log: - navigating to \"https://www.ztoe.com.ua/unhooking-search.php\", waiting until \"domcontentloaded\"",
-    "contentHash": "sha256:5b1cbf1892bcd3a2b04a825b342ea8a8eef5d994c33c0eb7186f6518d787c65c",
-    "sourceUpdatedAt": "31.12.2026 15:30"
+    "ok": true,
+    "code": "ok",
+    "message": null,
+    "contentHash": "sha256:90e9f4731821e452cabedf8cb82586e504f55fd5721874537c660c1860f245a3",
+    "sourceUpdatedAt": "31.12.2026 16:00"
   },
   "notice": null,
   "groups": [
@@ -183,7 +183,7 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-31T18:30:00+02:00",
+          "start": "2026-12-31T16:30:00+02:00",
           "end": "2026-12-31T20:30:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -211,7 +211,7 @@
           "origin": "fact"
         },
         {
-          "start": "2026-12-31T18:30:00+02:00",
+          "start": "2026-12-31T16:30:00+02:00",
           "end": "2026-12-31T20:30:00+02:00",
           "kind": "off",
           "type": "planned",
@@ -533,9 +533,9 @@
             "14": "no",
             "15": "first",
             "16": "yes",
-            "17": "yes",
-            "18": "yes",
-            "19": "second",
+            "17": "second",
+            "18": "no",
+            "19": "no",
             "20": "no",
             "21": "first",
             "22": "yes",
@@ -559,9 +559,9 @@
             "14": "no",
             "15": "first",
             "16": "yes",
-            "17": "yes",
-            "18": "yes",
-            "19": "second",
+            "17": "second",
+            "18": "no",
+            "19": "no",
             "20": "no",
             "21": "first",
             "22": "yes",
@@ -674,7 +674,7 @@
           }
         }
       },
-      "update": "31.12.2026 15:30",
+      "update": "31.12.2026 16:00",
       "today": 1798668000
     }
   }
