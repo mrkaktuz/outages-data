@@ -1,0 +1,23 @@
+name: Trial (temporary)
+on:
+  push:
+    branches: [claude/project-thread-2980r8]
+    paths: [.github/workflows/trial.yml]
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install chromium
+      - env:
+          HEADFUL: '1'
+          DTEK_PROXY: ${{ secrets.DTEK_PROXY }}
+          DTEK_PROXY_SPARE: ${{ secrets.DTEK_PROXY_SPARE }}
+          DTEK_PROXY_SPARE_PORTS: ${{ secrets.DTEK_PROXY_SPARE_PORTS }}
+        run: xvfb-run -a node scripts/trial.mjs
