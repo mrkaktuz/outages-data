@@ -33,7 +33,11 @@ src/
       normalize.js   DisconSchedule -> normalized schedule (also reused by ztoe)
       notice.js      "Увага" banner (.m-attention__text) HTML -> stable plain text
       dtek-krem.js   config: Kyiv region
-      dtek-kem.js    config: Kyiv city
+    yasno/
+      parse.js       YASNO planned-outages JSON -> schedule
+      adapter.js     shared YASNO fetch (plain JSON API, no browser)
+      kyiv.js        config: dtek-kem, Kyiv city
+      dnipro.js      config: dtek-dnem, ДнЕМ + ЦЕК queues
     ztoe/
       parse.js       ztoe coloured HTML table -> DisconSchedule snapshot
       ztoe.js        adapter: Житомиробленерго (reuses dtek/normalize.js)
@@ -60,6 +64,9 @@ MCP token cannot change repo settings). Local dev: copy the data files into
 github.io the page auto-switches to that relative path.
 
 ## DTEK source — confirmed facts
+
+(Since 2027-01 only `dtek-krem` and `dtek-oem` are read from the DTEK sites;
+`dtek-kem` and `dtek-dnem` come from YASNO, see below.)
 
 All DTEK regions (`dtek-krem` Kyiv region, `dtek-kem` Kyiv city, `dtek-dnem`
 Dnipropetrovsk, `dtek-oem` Odesa) are identical in structure; only the URL/region
@@ -143,6 +150,26 @@ step, so an over-long run loses *every* source. From 2026-12-29 20:05 (Kyiv) thr
 blocked DTEK sources × 3 attempts × 3 min did just that for 18 h. `runPipeline` now
 passes `retryUntil` (start + `COLLECT_RETRY_BUDGET_MS`, 8 min) to `fetchWithRetry`;
 after it each remaining source gets a single attempt.
+
+## yasno source — confirmed facts (`dtek-kem`, `dtek-dnem`)
+
+- Public JSON, no auth, no anti-bot, and it answers GitHub's US runners while the
+  DTEK sites refuse them:
+  `https://app.yasno.ua/api/blackout-service/public/shutdowns/regions/<r>/dsos/<d>/planned-outages`
+  — Kyiv `25/902` (60 queues), Dnipro ДнЕМ `3/301` (18), Dnipro ЦЕК `3/303` (12).
+- `{ "1.1": { today, tomorrow, updatedOn } }`; a day is `{ date, status, slots }`, a
+  slot `{ start, end, type }` in minutes from Kyiv midnight. Types: `NotPlanned`,
+  `Definite` → off/planned, `Possible` → possible. Statuses: `ScheduleApplies`,
+  `WaitingForSchedule` (no slots), `EmergencyShutdowns` (schedule not in force, slots
+  may be empty).
+- **Emergency day** = everything outside the planned slots is `possible`/`emergency`,
+  so an empty day never reads as "power is on". The shape of an emergency response is
+  taken from chaichuk/UA-power-outages-monitor, not seen live yet: on the next
+  emergency check the `yasno fetched {today: [...]}` log line and the data.
+- The ids `dtek-kem`/`dtek-dnem` were kept so consumers' file names don't change. ЦЕК
+  queue `n.m` is published as `100n.m`, the label the DTEK site used ("ЦЕК n.m").
+  Gone compared with the DTEK site: the weekly `preset`, the preset-only groups
+  (`1.2`…`6.2`) and the banner (`notice` is null).
 
 ## ztoe source — confirmed facts (Житомиробленерго)
 
@@ -255,8 +282,8 @@ future, and takes the fresher of its two sources.
   whitespace collapsed, tags stripped, entities decoded (bad codes → U+FFFD),
   empty blocks dropped, duplicates once, `\n\n` between blocks, ≤4000 chars.
   Same page ⇒ byte-identical text.
-- `text: ""` = page read, no banner. `null` = non-DTEK source (ztoe, mykolaiv),
-  page unreadable, or never read yet. All DTEK regions get it (krem, kem, dnem, oem).
+- `text: ""` = page read, no banner. `null` = a source without one (yasno, ztoe,
+  mykolaiv), page unreadable, or never read yet. Only krem and oem have it.
 - **Never a change.** `persistDocument` takes `changed` from `reconcileDocument`
   (which ignores `notice`), then `applyNotice` puts the picked notice on top. So a
   banner change rewrites the file but gives no notification, no log entry, no
@@ -425,7 +452,7 @@ External scheduler holds its own PAT (not a repo secret).
 npm ci && npx playwright install --with-deps chromium
 node src/index.js                 # all sources -> ./data
 node src/index.js --source dtek-krem --out ./out
-npm test                          # 82 unit tests, no browser required
+npm test                          # unit tests, no browser required
 ```
 
 Live verification is via Actions: trigger a run (push to main or workflow_dispatch),

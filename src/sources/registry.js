@@ -4,8 +4,8 @@
  */
 
 import dtekKrem from './dtek/dtek-krem.js';
-import dtekKem from './dtek/dtek-kem.js';
-import dtekDnem from './dtek/dtek-dnem.js';
+import dtekKem from './yasno/kyiv.js';
+import dtekDnem from './yasno/dnipro.js';
 import dtekOem from './dtek/dtek-oem.js';
 import ztoe from './ztoe/ztoe.js';
 import mykolaiv from './mykolaiv/mykolaiv.js';
