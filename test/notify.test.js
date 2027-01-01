@@ -153,7 +153,7 @@ test('summarizeChange: schedule appears with outages -> queue count and hours', 
 test('summarizeChange: schedule disappears entirely', () => {
   const previous = doc();
   const current = doc({ groups: [], schedules: {} });
-  assert.equal(summarizeChange(previous, current), 'графік знято — відключення не заплановані');
+  assert.equal(summarizeChange(previous, current), 'графіка зараз немає');
 });
 
 test('summarizeChange returns empty string when nothing material changed', () => {

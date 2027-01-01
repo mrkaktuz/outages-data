@@ -24,6 +24,8 @@ src/
     proxy.js      proxies: parse secrets, pick exit, local forwarder
     rotation.js   state between runs: whose turn, failures in a row
     secrets.js    registry of secret parts, cut out of logs and published messages
+    http.js       plain HTTPS requests for sources without a browser
+    ranges.js     strict "HH:MM - HH:MM" lists -> 12-queue schedules
     errors.js     CollectError (kept import-light so adapters don't load Playwright)
     pipeline.js   per-source orchestrate -> persist -> index -> run log -> notify
     publish.js    document/index builders, hashing, reconcile (no-churn), run log, badges
@@ -51,6 +53,10 @@ src/
     cherkasy/
       parse.js       news posts (title + text rows) -> schedule, strict
       cherkasy.js    adapter: Черкасиобленерго (site's news API, no browser)
+    lviv/lviv.js     adapter + parser: Львівобленерго (menu API, generated text)
+    ivano-frankivsk/ivano-frankivsk.js
+                     adapter + parser: Прикарпаттяобленерго (JSON per queue)
+    rivne/rivne.js   adapter + parser: Рівнеобленерго (HTML table)
   index.js        CLI entry (parse args -> runPipeline)
 test/             node:test unit tests + fixtures (no browser needed)
 .github/workflows/collect.yml   scheduled run -> publishes to data branch
@@ -293,6 +299,30 @@ after it each remaining source gets a single attempt.
 - Checked by replaying the site's archive, 11.11.2026–01.01.2027: no failures, and the
   hours matched a separate plain reading of the posts.
 
+## lviv, ivano-frankivsk, rivne — confirmed facts
+
+Common to these and cherkasy (`core/ranges.js`): no browser, no proxy, all three answer
+GitHub's US runners. **Nothing published → `groups: []` with status ok**; published → all
+12 queues, an empty `intervals` = no outages announced. Never turn one into the other.
+Anything that does not read completely is `parse_error`.
+
+- **lviv**: `https://api.loe.lviv.ua/api/menu_items/238` ("Today") and `/256`
+  ("Tomorrow"), ~1 KB each; `/api/menus?type=photo-grafic` has the same plus the archive
+  (2.7 MB). `rawHtml` is generated text, `""` = not published. The day is taken from the
+  text, not from the item. Cloudflare caches answers for up to 2 h (`s-maxage=7200`),
+  hence `?_=` changing every 5 min; quick series of requests get 429. Editions keep the
+  passed hours. Replayed the archive: 747 of 748 editions up to 23.12.2026 read, no
+  differences; the odd one is an item for 12.08.2024 with "00:00–00:00" repeated.
+- **ivano-frankivsk**: `https://be-svitlo.oe.if.ua/schedule-by-queue?queue=1.1`, one
+  request per queue; `[]` for 1.1 = nothing published, the other 11 are not asked.
+  A new edition can come out between the requests, so their stamps must match.
+  Replayed 274 raw answers kept in samokisha/outage-data-if (17.10–23.12.2026): no
+  differences.
+- **rivne**: table in `#fetched-data-container` of `https://www.roe.vsei.ua/disconnections`.
+  "Очікується" in all cells = not published. "Оновлено" ticks every 30 min.
+  **Not yet seen with real hours**: on the first published day compare the file with the
+  page. An empty cell in a published row is an error for now (it may mean "no outages").
+
 ## Other regions surveyed (2026-07) — not implemented
 
 Searched for ready sources per region (see also Baskerville42/outage-data-ua, which
@@ -300,8 +330,6 @@ covers only DTEK dnipro/kyiv/kyiv-region/odesa — all already here):
 
 - **Chernihiv** — `interruptions.energy.cn.ua` JSON API behind **Cloudflare Turnstile**
   (`{"error":"No captcha"}`); deferred (details below).
-- **Lviv (LOE)** — `api.loe.lviv.ua ...type=photo-grafic` publishes schedules as
-  **images**; would need OCR. Not feasible cheaply. (adroush/loe_outages)
 - **Vinnytsia (VOE)** — `voe.com.ua` is **Cloudflare-challenged** (HTTP 403 + captcha).
 - **Chernivtsi** — denysdovhan/chernivtsi-outages publishes JSON but is **stale**
   (last data 2023).
