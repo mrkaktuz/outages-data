@@ -4,7 +4,8 @@
  *   - whose turn it is: each run uses one route, the next run the next one;
  *   - which sources the main proxy read on its last turn: the spare one is metered,
  *     so it skips them;
- *   - how many runs in a row each source, or each proxy, has failed.
+ *   - how many runs in a row each source, or each proxy, has failed;
+ *   - which sites open without a schedule, and when their address search was last asked.
  *
  * The turn moves on only when a run finishes, so a skipped or cancelled run does
  * not disturb the order. Without a usable file the clock picks the turn.
@@ -22,15 +23,17 @@ const MAX_AGE_MS = 30 * 60 * 1000;
 export const SOURCE_MISSES = 3;
 /** A proxy gets one turn per circle, so this is ~30 minutes. */
 export const PROXY_MISSES = 2;
+/** While a site hides its schedule, ask its address search no more often than this. */
+const LOOKUP_EVERY_MS = 60 * 60 * 1000;
 
 export async function loadState(file, now = Date.now()) {
-  const empty = { turn: Math.floor(now / TICK_MS), readByMain: [], misses: {} };
+  const empty = { turn: Math.floor(now / TICK_MS), readByMain: [], misses: {}, hidden: {} };
   if (!file) return empty;
   try {
     const saved = JSON.parse(await readFile(file, 'utf8'));
     const fresh = now - Date.parse(saved.at) < MAX_AGE_MS && Number.isInteger(saved.turn);
-    const misses = saved.misses ?? {};
-    return fresh ? { turn: saved.turn + 1, readByMain: saved.readByMain ?? [], misses } : { ...empty, misses };
+    const kept = { misses: saved.misses ?? {}, hidden: saved.hidden ?? {} };
+    return fresh ? { turn: saved.turn + 1, readByMain: saved.readByMain ?? [], ...kept } : { ...empty, ...kept };
   } catch {
     return empty;
   }
@@ -58,4 +61,27 @@ export function track(state, key, ok, limit) {
   if (misses) state.misses[key] = misses;
   else delete state.misses[key];
   return { misses, lost: misses === limit, back: ok && before >= limit };
+}
+
+export function lookupDue(state, id, now = Date.now()) {
+  const last = state.hidden[id];
+  return !last || now - Date.parse(last.at) >= LOOKUP_EVERY_MS;
+}
+
+/**
+ * Note how a read of `id` went. True when this is news: the schedule has just gone
+ * from the page, or the address search has started or stopped returning it.
+ */
+export function trackHidden(state, id, { seen, found }, ok, now = Date.now()) {
+  if (found) {
+    const before = state.hidden[id]?.given;
+    const { dates, reason } = found.lookup;
+    // A failed request tells nothing about the schedule, so it changes nothing known.
+    const given = reason && before !== undefined ? before : dates.length > 0;
+    const news = given !== before;
+    state.hidden[id] = { at: new Date(now).toISOString(), given };
+    return news;
+  }
+  if (ok && !seen) delete state.hidden[id];
+  return false;
 }

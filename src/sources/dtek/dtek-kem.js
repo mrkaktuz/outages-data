@@ -5,4 +5,5 @@ export default createDtekAdapter({
   displayName: 'ДТЕК Київські електромережі',
   region: 'місто Київ',
   url: 'https://www.dtek-kem.com.ua/ua/shutdowns',
+  address: { street: 'вул. Хрещатик' },
 });

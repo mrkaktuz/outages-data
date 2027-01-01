@@ -14,6 +14,8 @@
  *   - spare proxy lost                   -> loud, it may need paying; back -> silent
  *   - YASNO data changed                 -> only while the DTEK source of that city is
  *                                           down, else the same news would come twice
+ *   - DTEK's page has no schedule        -> loud, once: the owner wants to look at it
+ *                                           himself (see trackHidden in rotation.js)
  *   - nothing changed and all ok         -> no message
  *
  * De-duplication: a failure is announced only on the ok -> fail transition
@@ -187,6 +189,19 @@ export function buildNotifications(events, proxy = null, now = Date.now()) {
   }
 
   return messages;
+}
+
+/** DTEK's page opened without a schedule: what its address search says, and where it is saved. */
+export function buildHiddenMessage({ adapter, found }) {
+  const { reason, dates, updatedAt } = found.lookup;
+  const days = dates.map((date) => date.split('-').reverse().slice(0, 2).join('.')).join(', ');
+  const stamp = updatedAt ? `, оновлено ${updatedAt}` : '';
+  const answer = dates.length
+    ? `Пошук за адресою його віддає: на ${days}${stamp}`
+    : `Пошук за адресою його теж не віддає${reason ? ` (${reason})` : ''}`;
+  const repo = process.env.GITHUB_REPOSITORY;
+  const saved = repo ? `\nЗбережено: https://github.com/${repo}/blob/data/hidden/${adapter.id}.json` : '';
+  return { text: `🕵️ ${adapter.displayName}: на сторінці немає графіка\n${answer}\nСторінка: ${adapter.url}${saved}`, silent: false };
 }
 
 /** Send one message via the Telegram Bot API. Never throws. */
