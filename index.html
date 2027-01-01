@@ -92,12 +92,16 @@
   .notice b { display: block; margin: 0 0 4px; }
   .notice .text { white-space: pre-line; }
   .notice .when { display: block; margin-top: 6px; font-size: 12px; color: var(--ink-2); }
+  .hint { margin: 0 0 10px; font-size: 14px; color: var(--ink-2); }
   .tablewrap {
     background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
     overflow-x: auto; max-width: 100%;
   }
-  table { border-collapse: collapse; width: 100%; min-width: 900px; }
-  th, td { border: 1px solid var(--line); }
+  /* не collapse: там закріплена колонка лишає ліворуч щілину в 1px, де видно іконки */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 900px; }
+  th, td { border: 0 solid var(--line); border-width: 0 1px 1px 0; }
+  tr > :last-child { border-right-width: 0; }
+  tbody tr:last-child > * { border-bottom-width: 0; }
   thead th {
     position: sticky; top: 0; z-index: 2; background: var(--head);
     font-size: 12px; font-weight: 600; color: var(--ink-2); padding: 8px 2px;
@@ -112,7 +116,11 @@
   tbody tr:hover td { background: color-mix(in srgb, var(--accent) 5%, transparent); }
   tbody tr.sel td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
   tbody tr.sel th { background: color-mix(in srgb, var(--accent) 18%, var(--head)); }
-  td.slot { padding: 0; height: 38px; min-width: 34px; position: relative; }
+  /* z-index: 0 замикає іконки всередині комірки, інакше під час прокрутки
+     вони малюються поверх закріпленої колонки з назвами черг */
+  td.slot { padding: 0; height: 38px; min-width: 34px; position: relative; z-index: 0; }
+  td.nodata { height: 38px; padding: 0 12px; font-size: 13px; color: var(--ink-2); }
+  td.nodata span { position: sticky; left: 128px; }
   td.slot .halves { position: absolute; inset: 0; display: flex; z-index: 0; }
   td.slot .h { flex: 1; }
   .h.off { background: var(--off-soft); }
@@ -185,6 +193,7 @@
 
 <div class="notice" id="notice" role="note"><b>⚡ Увага — повідомлення оператора</b><span class="text"></span><span class="when"></span></div>
 <div class="banner" id="banner"></div>
+<p class="hint" id="hint" hidden></p>
 <div class="tablewrap" id="tablewrap"></div>
 
 <div class="below">
@@ -225,7 +234,7 @@
 
   const $ = (id) => document.getElementById(id);
   const els = { region: $('region'), date: $('date'), meta: $('meta'), banner: $('banner'),
-                notice: $('notice'),
+                notice: $('notice'), hint: $('hint'),
                 wrap: $('tablewrap'), title: $('title'), hideEmpty: $('hideEmpty'),
                 themeBtn: $('themeBtn') };
   const DOW = ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
@@ -321,10 +330,62 @@
     for (const g of Object.values(doc.schedules || {}))
       for (const iv of g.intervals || []) {
         let d = iv.start.slice(0, 10);
-        const last = minutesOf(iv.end) === 0 ? addDays(iv.end.slice(0, 10), -1) : iv.end.slice(0, 10);
-        for (; d <= last; d = addDays(d, 1)) dates.add(d);
+        for (const last = lastDay(iv); d <= last; d = addDays(d, 1)) dates.add(d);
       }
     return [...dates].sort();
+  }
+
+  // --- чи є графік на дату --------------------------------------------------
+  // Черга без інтервалів — це або «відключень немає», або «графіка ще немає».
+  // Розрізняє їх лише raw: там видно, які дні оператор справді опублікував.
+  const kyivDay = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv' }).format(new Date(t));
+  const isoDay = (text) => {
+    const m = /(\d{2})\.(\d{2})\.(\d{4})/.exec(text || '');
+    return m && `${m[3]}-${m[2]}-${m[1]}`;
+  };
+  const lastDay = (iv) => minutesOf(iv.end) === 0 ? addDays(iv.end.slice(0, 10), -1) : iv.end.slice(0, 10);
+
+  // Функція (черга, дата) → 'fact' (графік на день) | 'preset' (лише тижневий шаблон) | null
+  function coverageOf(doc) {
+    const fact = doc.raw?.fact || {};
+    const days = new Set();    // 'дата' — день опубліковано для всіх черг
+    const byQueue = new Set(); // 'дата черга' — джерела, де черги публікуються окремо
+    let perQueue = false;
+
+    if (fact.data) { // ДТЕК, Житомир
+      perQueue = true;
+      for (const [unix, queues] of Object.entries(fact.data))
+        for (const key of Object.keys(queues || {})) byQueue.add(`${kyivDay(unix * 1000)} ${key.replace(/^\D+/, '')}`);
+    }
+    for (const [dso, prefix] of [['kem', ''], ['dnem', ''], ['cek', '100']]) { // YASNO
+      if (!fact[dso]) continue;
+      perQueue = true;
+      for (const [queue, info] of Object.entries(fact[dso]))
+        for (const day of [info.today, info.tomorrow])
+          if (day?.date && day.status !== 'WaitingForSchedule') byQueue.add(`${day.date.slice(0, 10)} ${prefix}${queue}`);
+    }
+    for (const a of fact.active || []) if (a?.from) days.add(kyivDay(a.from));            // Миколаїв
+    for (const post of fact.posts || []) days.add(post.day);                              // Черкаси
+    for (const lines of fact.items || []) days.add(isoDay(lines[0]));                     // Львів
+    for (const day of fact.queues?.['1.1'] || []) days.add(isoDay(day.eventDate));        // Івано-Франківськ
+    for (const [date, ...cells] of fact.rows || [])                                       // Рівне
+      if (isoDay(date) && cells.some((c) => c !== 'Очікується')) days.add(isoDay(date));
+
+    // Шаблон, у якому в черги за весь тиждень жодного відключення, — незаповнений
+    const templated = new Set();
+    let templateEnd = '';
+    for (const [label, g] of Object.entries(doc.schedules || {}))
+      for (const iv of g.intervals || []) {
+        if (iv.origin === 'preset') {
+          templated.add(label);
+          if (lastDay(iv) > templateEnd) templateEnd = lastDay(iv);
+        } else if (!perQueue) {
+          for (let d = iv.start.slice(0, 10); d <= lastDay(iv); d = addDays(d, 1)) days.add(d);
+        }
+      }
+
+    return (label, ymd) => days.has(ymd) || byQueue.has(`${ymd} ${label}`) ? 'fact'
+      : templated.has(label) && ymd <= templateEnd ? 'preset' : null;
   }
 
   function fillSelect(sel, options, value) {
@@ -374,9 +435,21 @@
         `Показано останні успішно зібрані дані.`;
 
     const groups = doc.groups || [];
+    els.hint.hidden = true;
     if (!groups.length) {
       els.wrap.innerHTML = '<div class="empty">Наразі графіки погодинних відключень для цього регіону не опубліковані — застосовуються, лише коли є відповідна команда Укренерго.</div>';
       return;
+    }
+
+    const coverage = coverageOf(doc);
+    const kinds = new Set(groups.map((label) => coverage(label, ymd)));
+    if (!kinds.has('fact') && !kinds.has('preset')) {
+      els.wrap.innerHTML = '<div class="empty">Графіка на цю дату ще немає. Він з\'явиться тут, щойно його опублікує оператор.</div>';
+      return;
+    }
+    if (!kinds.has('fact')) {
+      els.hint.textContent = 'Графіка на цю дату ще немає. Показано типовий тижневий графік оператора, він може змінитися.';
+      els.hint.hidden = false;
     }
 
     const table = document.createElement('table');
@@ -394,6 +467,14 @@
     for (const label of groups) {
       const g = doc.schedules[label] || { name: `Черга ${label}`, intervals: [] };
       const slots = slotsFor(g.intervals || [], ymd);
+      if (!coverage(label, ymd)) {
+        shown++;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<th scope="row">${g.name || `Черга ${label}`}</th>` +
+          '<td class="nodata" colspan="24"><span>графіка ще немає</span></td>';
+        tbody.appendChild(tr);
+        continue;
+      }
       if (els.hideEmpty.checked && !slots.some(Boolean)) continue;
       shown++;
       const tr = document.createElement('tr');
