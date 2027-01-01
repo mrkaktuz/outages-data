@@ -33,6 +33,7 @@ src/
     registry.js   list of adapters — add new sources here
     dtek/
       adapter.js     shared DTEK fetch (DisconSchedule) + HTML fallback
+      lookup.js      address search, asked only when the page has no schedule
       normalize.js   DisconSchedule -> normalized schedule (also reused by ztoe)
       notice.js      "Увага" banner (.m-attention__text) HTML -> stable plain text
       dtek-krem.js   config: Kyiv region
@@ -50,7 +51,8 @@ src/
   index.js        CLI entry (parse args -> runPipeline)
 test/             node:test unit tests + fixtures (no browser needed)
 .github/workflows/collect.yml   scheduled run -> publishes to data branch
-data/ (orphan branch only)      <source>.json, index.json, log.jsonl, badges/<source>.json
+data/ (orphan branch only)      <source>.json, index.json, log.jsonl, badges/<source>.json,
+                                hidden/<source>.json (see "Hidden schedule")
 ```
 
 Published data lives ONLY on the `data` branch, never on `main`. `main`'s
@@ -95,8 +97,29 @@ DTEK region = one `dtek-<host>.js` config (URL `https://www.dtek-<host>.com.ua/u
   in the schema for the future; `resolveFactType` reads a type field if one ever
   appears. The raw snapshot is preserved so nothing is lost if the shape changes.
 - Counts seen live: dtek-krem ~12 queues (1.1–6.2), dtek-kem ~60–66 queues.
-- An unused AJAX endpoint `/ua/ajax` (CSRF) exists for address lookup — not needed,
-  we read all groups straight from `DisconSchedule`.
+- All groups are read straight from `DisconSchedule`. The address search is a second
+  way to the same data, see "Hidden schedule" below.
+
+### Hidden schedule (lookup.js): a trap, not a source
+
+During the emergency outages of 2026-12-29..31 dtek-krem's page opened without a
+schedule (`DisconSchedule did not populate in time`), while other sites kept showing
+one. Most likely it came from the site's own address search, which went on returning it.
+
+- `POST /ua/ajax`, `method=getHomeNum`, fields `city` (absent in Kyiv), `street`,
+  `updateFact`, headers `X-CSRF-Token` (from `<meta name="csrf-token">`) and
+  `X-Requested-With`. One answer has `fact` for **every** queue, same as on the page
+  (compared 2027-01-01), plus `show*` display flags and per-house outage reasons.
+- Gotcha: without an **outdated** `updateFact` the answer has no `fact` at all.
+- When a page opens with no schedule, the collector asks this once, for a neutral
+  street (`address` in the config), by the same route as the page, at most once an hour
+  per site (`hidden` in the state file). The answer goes to `hidden/<source>.json` on
+  the `data` branch and a Telegram message is sent, again only when the search starts
+  or stops returning the schedule.
+- It must **not** get into `<source>.json` or `index.json`: the operator does not show
+  this schedule, and under emergency outages it is not in force. The owner wants to see
+  such a case first and then decide.
+- Not triggered by block pages, the waiting room or a page without the form.
 
 ### Fetch behavior (adapter.js) — Incapsula bypass
 
