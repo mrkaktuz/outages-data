@@ -21,6 +21,8 @@ src/
     schema.js     SCHEMA_VERSION, STATUS/KIND/OUTAGE_TYPE consts, JSDoc typedefs
     time.js       Europe/Kyiv <-> instant (DST-aware), ISO 8601, mergeIntervals
     browser.js    Playwright session, light stealth, retry/backoff (CollectError)
+    proxy.js      owner's proxies: parse secrets, pick exit, local forwarder
+    secrets.js    registry of secret parts, cut out of logs and published messages
     errors.js     CollectError (kept import-light so adapters don't load Playwright)
     pipeline.js   per-source orchestrate -> persist -> index -> run log -> notify
     publish.js    document/index builders, hashing, reconcile (no-churn), run log, badges
@@ -143,7 +145,33 @@ Two things clear it:
    from two runners on dtek-krem: identical with cached cookies, clean cookies and
    an unmodified Chrome, so neither cookies nor stealth matter.
    `looksLikeCountryBlock` → `WAF_BLOCKED`, `retryable=false`, immediately. DTEK
-   data returns only if DTEK lifts the block or the collector runs from Ukraine.
+   data returns only if DTEK lifts the block or requests come from Ukraine, hence:
+
+**Owner's proxies** (`needsUkrainianIp` sources, i.e. krem and oem; 2027-01). Secrets
+`DTEK_PROXY` (home), `DTEK_PROXY_SPARE` + `DTEK_PROXY_SPARE_PORTS` (paid, metered;
+each port is another exit). `fetchViaProxies` checks an exit with a bare CONNECT and
+goes home → up to 3 random spare ports. It moves on only if the exit is down, drops
+the connection or gets `WAF_BLOCKED`; a page that opened without a schedule is not
+retried elsewhere. No secrets ⇒ direct, as before.
+- **This repo, its logs and data are public.** GitHub masks only a secret's whole
+  value, so `hideSecret` registers every part (host, its resolved IPs, login,
+  password, raw and encoded) with the runner's `::add-mask::` and with `redact`, which
+  the logger and `status.message` go through. Node puts the IP into messages like
+  ECONNREFUSED: log `err.code`, never `err.message`, for anything near the proxy.
+  Never publish page HTML either: Imperva's block page prints the visitor's IP. No
+  traces, HAR or screenshots as artifacts, no `pull_request_target`.
+- Chromium talks to a forwarder on 127.0.0.1 that adds the credentials (the spare
+  hangs up instead of answering 407, and Chromium then reports
+  ERR_CONNECTION_CLOSED) and tunnels only the source's own host.
+- Checked from GitHub on 2027-01-01: krem and oem through home, krem through the
+  spare, ~0.6 MB per read. The spare is sold as SOCKS5 but answers HTTP CONNECT, so
+  there is no SOCKS code and its secret stays `http://`.
+- The home proxy allows only the two DTEK hosts on port 443 (else 403), so it cannot
+  be checked against any other site.
+- **Every ~15 min, not every run** (`DTEK_PROXY_INTERVAL_MIN`): frequent requests could
+  get the owner's home address banned. `isRecentlyRead` judges by `notice.fetchedAt`,
+  so the banner stays within the bot's 30 min. After a failure the next run retries.
+- The home proxy is shared with the owner's other bots and vanishes with the power.
 
 **Run time budget.** The CI job is killed at 30 min and publishing is its last
 step, so an over-long run loses *every* source. From 2026-12-29 20:05 (Kyiv) three
@@ -443,7 +471,10 @@ the run in `xvfb-run` to clear Incapsula), `DTEK_DATA_TIMEOUT_MS` (default 18000
 (900000 — how long an unchanged DTEK banner keeps its `fetchedAt`),
 `COLLECT_RETRY_BUDGET_MS` (480000 — no retries start later than this into a run), `CHROMIUM_EXECUTABLE` (override Chromium path — used
 for local sandboxes).
-Secrets (CI): `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, optional `TELEGRAM_THREAD_ID`.
+`DTEK_PROXY_INTERVAL_MIN` (15 — how often krem/oem are read through a proxy),
+`YASNO_TIMEOUT_MS` (20000).
+Secrets (CI): `DTEK_PROXY`, `DTEK_PROXY_SPARE`, `DTEK_PROXY_SPARE_PORTS` (optional, see
+above), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, optional `TELEGRAM_THREAD_ID`.
 External scheduler holds its own PAT (not a repo secret).
 
 ## Run & verify

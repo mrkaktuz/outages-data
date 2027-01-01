@@ -122,6 +122,13 @@ jobs:
           # Incapsula clears its JS challenge instead of blocking headless.
           HEADFUL: '1'
           STORAGE_STATE_PATH: ${{ github.workspace }}/.cache/state.json
+          # The owner's proxies in Ukraine, for dtek-krem and dtek-oem only. The
+          # code masks their parts too: GitHub masks just the whole value.
+          DTEK_PROXY: ${{ secrets.DTEK_PROXY }}
+          DTEK_PROXY_SPARE: ${{ secrets.DTEK_PROXY_SPARE }}
+          DTEK_PROXY_SPARE_PORTS: ${{ secrets.DTEK_PROXY_SPARE_PORTS }}
+          # How often to read those two sources, in minutes.
+          DTEK_PROXY_INTERVAL_MIN: '15'
           # Optional Telegram notifications (set as repo secrets; never logged).
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

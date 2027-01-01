@@ -11,6 +11,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { SCHEMA_VERSION, STATUS } from './schema.js';
 import { toKyivIso } from './time.js';
+import { redact } from './secrets.js';
 
 // Matches ANSI SGR sequences (ESC [ … m); ESC is built via char code to keep
 // the source free of literal control characters.
@@ -19,7 +20,7 @@ const ANSI_RE = new RegExp(String.fromCharCode(27) + '\\[[0-9;]*m', 'g');
 /** Strip ANSI codes and collapse whitespace so messages stay JSON-clean. */
 function cleanMessage(message) {
   if (!message) return null;
-  return String(message).replace(ANSI_RE, '').replace(/\s+/g, ' ').trim();
+  return redact(message).replace(ANSI_RE, '').replace(/\s+/g, ' ').trim();
 }
 
 function sourceMeta(adapter) {

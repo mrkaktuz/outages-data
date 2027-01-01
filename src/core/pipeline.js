@@ -6,7 +6,8 @@
  */
 
 import { readFile } from 'node:fs/promises';
-import { createSession, fetchWithRetry, CollectError } from './browser.js';
+import { createSession, fetchWithRetry, fetchViaProxies, CollectError } from './browser.js';
+import { takeProxies, hideAddresses } from './proxy.js';
 import {
   loadDocument,
   loadIndex,
@@ -34,6 +35,21 @@ import { log } from './logger.js';
  * failing 3×3 min each used to lose the healthy sources' data too (2026-12-29).
  */
 const RETRY_BUDGET_MS = Number(process.env.COLLECT_RETRY_BUDGET_MS || 8 * 60 * 1000);
+
+/**
+ * Sources behind the owner's proxies are polled less often than the rest: every
+ * request comes from a home address the site could ban, and the spare is metered.
+ */
+const PROXY_INTERVAL_MS = Number(process.env.DTEK_PROXY_INTERVAL_MIN || 15) * 60 * 1000;
+/** The scheduler ticks every ~5 min with some jitter; don't slip a whole tick over it. */
+const PROXY_INTERVAL_SLACK_MS = 2 * 60 * 1000;
+
+/** Was this source read successfully less than the interval ago? */
+export function isRecentlyRead(previous, now = Date.now(), intervalMs = PROXY_INTERVAL_MS) {
+  if (!previous?.status?.ok) return false;
+  const age = now - Date.parse(previous.notice?.fetchedAt);
+  return age >= 0 && age < intervalMs - PROXY_INTERVAL_SLACK_MS;
+}
 
 async function readStorageState(storageStatePath) {
   if (!storageStatePath) return undefined;
@@ -106,6 +122,10 @@ async function notify(events) {
 export async function runPipeline({ sources, outDir, attempts = 3, storageStatePath = null }) {
   const startedAt = new Date();
   const storageState = await readStorageState(storageStatePath);
+  // Before the browser starts, so that it does not inherit the secrets.
+  const exits = takeProxies();
+  await hideAddresses(exits);
+  const deadExits = new Set();
 
   let session;
   try {
@@ -140,12 +160,19 @@ export async function runPipeline({ sources, outDir, attempts = 3, storageStateP
   try {
     for (const adapter of sources) {
       const previous = await loadDocument(outDir, adapter.id);
+      const viaProxy = Boolean(adapter.needsUkrainianIp) && exits.length > 0;
+      if (viaProxy && isRecentlyRead(previous)) {
+        log.info('source skipped, read recently', { source: adapter.id });
+        docs.push(previous);
+        summaries.push(summarize(previous, false));
+        continue;
+      }
       let candidate;
       try {
-        const raw = await fetchWithRetry(session.context, adapter, {
-          attempts,
-          retryUntil: startedAt.getTime() + RETRY_BUDGET_MS,
-        });
+        const retryUntil = startedAt.getTime() + RETRY_BUDGET_MS;
+        const raw = viaProxy
+          ? await fetchViaProxies(session, adapter, exits, { dead: deadExits, retryUntil })
+          : await fetchWithRetry(session.context, adapter, { attempts, retryUntil });
         const parsed = adapter.parse(raw);
         candidate = buildSuccessDocument(adapter, parsed, raw);
         log.info('source collected', { source: adapter.id, groups: parsed.groups.length });
@@ -158,7 +185,8 @@ export async function runPipeline({ sources, outDir, attempts = 3, storageStateP
           hadPrevious: Boolean(previous),
         });
       }
-      const { doc, changed } = await persistDocument(outDir, candidate, previous);
+      // A proxied source is read rarely, so its every read may stamp the banner.
+      const { doc, changed } = await persistDocument(outDir, candidate, previous, viaProxy ? { refreshMs: 0 } : undefined);
       await writeBadge(outDir, doc);
       docs.push(doc);
       summaries.push(summarize(doc, changed));
@@ -182,10 +210,10 @@ export async function runPipeline({ sources, outDir, attempts = 3, storageStateP
  * changed. The DTEK banner (`notice`) may rewrite the file but is never a
  * `changed` — so it triggers no notification and no log entry.
  */
-async function persistDocument(outDir, candidate, previous) {
+async function persistDocument(outDir, candidate, previous, noticeOptions) {
   const reconciled = reconcileDocument(candidate, previous);
   const changed = reconciled !== previous;
-  const doc = applyNotice(reconciled, candidate.notice, previous);
+  const doc = applyNotice(reconciled, candidate.notice, previous, noticeOptions);
   await saveDocument(outDir, doc);
   return { doc, changed };
 }

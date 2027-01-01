@@ -21,8 +21,11 @@ export function toCollectError(err) {
     (err && err.name === 'TimeoutError') ||
     /timeout \d+ms exceeded/i.test(message) ||
     // Site down / unreachable (e.g. net::ERR_CONNECTION_TIMED_OUT): network, not parsing.
-    /net::ERR_(CONNECTION_|TIMED_OUT|NAME_NOT_RESOLVED|ADDRESS_UNREACHABLE|INTERNET_DISCONNECTED|EMPTY_RESPONSE|SSL_)/.test(message);
-  return new CollectError(isTimeout ? STATUS.TIMEOUT : STATUS.PARSE_ERROR, message);
+    /net::ERR_(CONNECTION_|TIMED_OUT|NAME_NOT_RESOLVED|TUNNEL_|PROXY_|ADDRESS_UNREACHABLE|INTERNET_DISCONNECTED|EMPTY_RESPONSE|SSL_)/.test(message);
+  const wrapped = new CollectError(isTimeout ? STATUS.TIMEOUT : STATUS.PARSE_ERROR, message);
+  // The connection itself failed, as opposed to a page that opened but had no data.
+  wrapped.network = isTimeout;
+  return wrapped;
 }
 
 export { STATUS };
