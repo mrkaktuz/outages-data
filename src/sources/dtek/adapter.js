@@ -7,6 +7,7 @@
 import { CollectError, STATUS } from '../../core/errors.js';
 import { log } from '../../core/logger.js';
 import { toKyivIso } from '../../core/time.js';
+import { lookupSchedule } from './lookup.js';
 import { normalize } from './normalize.js';
 import { extractAttentionBlocks, noticeText } from './notice.js';
 
@@ -150,6 +151,8 @@ async function dismissModal(page) {
   await page.locator('[data-micromodal-close]').first().click({ timeout: 1500 }).catch(() => {});
 }
 
+const isEmpty = (part) => Object.keys(part?.data ?? {}).length === 0;
+
 /** Read the live DisconSchedule snapshot, or null if preset.data is still empty. */
 async function readSnapshot(page) {
   const raw = await page
@@ -175,8 +178,12 @@ async function readSnapshot(page) {
  * if we are still on a challenge/stub page we let its script run and reload with
  * the fresh cookies; if the real page is up we wait for its JS to populate
  * `DisconSchedule`. This keeps trying for the whole `DATA_TIMEOUT_MS` budget.
+ *
+ * `trap` records the case when the page opened but has no schedule: `seen` is set,
+ * and if `due`, the address search is asked once and its answer put into `found`.
+ * The outcome of the read itself does not depend on it.
  */
-async function fetchSnapshot(page, url) {
+async function fetchSnapshot(page, url, { address = null, trap = null } = {}) {
   await page.goto(url, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
   await dismissModal(page);
 
@@ -192,8 +199,20 @@ async function fetchSnapshot(page, url) {
   let reachedRealPage = false;
   let reloads = 0;
 
+  const springTrap = async (html, notice) => {
+    if (!trap || !address) return;
+    const found = trap.due ? await lookupSchedule(page, address, html) : null;
+    trap.seen = !trap.due || Boolean(found);
+    if (!found) return;
+    trap.found = { ...found, page: { notice: notice?.text ?? null, ...found.page } };
+    trap.due = false; // one request per run, however many times the page is retried
+  };
+
   const loaded = async (snapshot, html = null) => {
     snapshot.notice = await readNotice(page, html);
+    if (isEmpty(snapshot.preset) && isEmpty(snapshot.fact)) {
+      await springTrap(html ?? (await page.content().catch(() => '')), snapshot.notice);
+    }
     if (sawChallenge || overloadSince !== null) {
       log.info('DTEK page loaded', {
         url,
@@ -278,6 +297,7 @@ async function fetchSnapshot(page, url) {
   if (!reachedRealPage && looksLikeStub(html)) {
     throw new CollectError(STATUS.WAF_BLOCKED, 'Incapsula challenge did not clear');
   }
+  if (!looksLikeStub(html)) await springTrap(html, await readNotice(page, html));
   throw new CollectError(STATUS.TIMEOUT, 'DisconSchedule did not populate in time');
 }
 
@@ -285,7 +305,7 @@ async function fetchSnapshot(page, url) {
  * `rotate`: the sites refuse other countries, so the pipeline alternates between a
  * direct request and the configured proxies.
  *
- * @param {{id: string, displayName: string, region: string, url: string}} config
+ * @param {{id: string, displayName: string, region: string, url: string, address: {city?: string, street: string}}} config
  * @returns {import('../../core/schema.js').SourceAdapter}
  */
 export function createDtekAdapter(config) {
@@ -295,7 +315,8 @@ export function createDtekAdapter(config) {
     region: config.region,
     url: config.url,
     rotate: true,
-    fetch: (page) => fetchSnapshot(page, config.url),
+    address: config.address,
+    fetch: (page, { trap } = {}) => fetchSnapshot(page, config.url, { address: config.address, trap }),
     parse: (raw) => normalize(raw),
   };
 }

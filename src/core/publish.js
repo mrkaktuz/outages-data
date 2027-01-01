@@ -357,6 +357,21 @@ export async function saveDocument(outDir, doc) {
   return file;
 }
 
+/**
+ * Save what a site's address search returned while its page had no schedule. Kept apart
+ * from the sources' documents and the index: for study, not for showing to people.
+ */
+export async function saveHidden(outDir, adapter, found) {
+  const dir = path.join(outDir, 'hidden');
+  await mkdir(dir, { recursive: true });
+  const doc = {
+    about: 'Не для показу: на сторінці оператора цього графіка немає, його віддав лише пошук за адресою.',
+    source: sourceMeta(adapter),
+    ...found,
+  };
+  await writeFile(path.join(dir, `${adapter.id}.json`), JSON.stringify(doc, null, 2) + '\n', 'utf8');
+}
+
 /** Build the cross-source summary index (pure). */
 export function buildIndex(docs, now = new Date()) {
   return {

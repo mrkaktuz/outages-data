@@ -19,14 +19,15 @@ import {
   reconcileIndex,
   buildIndex,
   saveDocument,
+  saveHidden,
   writeIndex,
   writeBadge,
   buildOverallBadge,
   writeOverallBadge,
   appendRunLog,
 } from './publish.js';
-import { loadState, saveState, pickRoute, track, SOURCE_MISSES, PROXY_MISSES } from './rotation.js';
-import { buildNotifications, sendNotifications, summarizeChange } from './notify.js';
+import { loadState, saveState, pickRoute, track, lookupDue, trackHidden, SOURCE_MISSES, PROXY_MISSES } from './rotation.js';
+import { buildNotifications, buildHiddenMessage, sendNotifications, summarizeChange } from './notify.js';
 import { STATUS } from './schema.js';
 import { toKyivIso } from './time.js';
 import { log } from './logger.js';
@@ -83,10 +84,10 @@ function eventOf(adapter, doc, previous, changed) {
   };
 }
 
-async function notify(events, proxyEvent = null) {
+async function notify(events, proxyEvent, hidden) {
   const configured = Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID);
   try {
-    const messages = buildNotifications(events, proxyEvent);
+    const messages = [...buildNotifications(events, proxyEvent), ...hidden.map(buildHiddenMessage)];
     if (!messages.length) {
       log.info('notify: nothing to send', { telegram: configured, events: events.length });
       return;
@@ -135,6 +136,7 @@ export async function runPipeline({ sources, outDir, attempts = 3, storageStateP
   const docs = [];
   const summaries = [];
   const events = [];
+  const hidden = [];
   try {
     for (const adapter of sources) {
       const previous = await loadDocument(outDir, adapter.id);
@@ -146,13 +148,15 @@ export async function runPipeline({ sources, outDir, attempts = 3, storageStateP
         continue;
       }
       let candidate;
+      const trap = { due: lookupDue(state, adapter.id), seen: false, found: null };
+      const source = { ...adapter, fetch: (page) => adapter.fetch(page, { trap }) };
       try {
         if (launchError) throw launchError;
         const retryUntil = startedAt.getTime() + RETRY_BUDGET_MS;
         const raw =
           sourceRoute === 'direct'
-            ? await fetchWithRetry(session.context, adapter, { attempts: adapter.rotate ? 1 : attempts, retryUntil })
-            : await fetchViaProxies(session, adapter, exits.filter((e) => e.name === route), { health, retryUntil });
+            ? await fetchWithRetry(session.context, source, { attempts: adapter.rotate ? 1 : attempts, retryUntil })
+            : await fetchViaProxies(session, source, exits.filter((e) => e.name === route), { health, retryUntil });
         const parsed = adapter.parse(raw);
         candidate = buildSuccessDocument(adapter, parsed, raw);
         log.info('source collected', { source: adapter.id, groups: parsed.groups.length });
@@ -161,6 +165,12 @@ export async function runPipeline({ sources, outDir, attempts = 3, storageStateP
         candidate = buildFailureDocument(adapter, previous, code, err && err.message);
       }
       const ok = candidate.status.ok;
+      if (trackHidden(state, adapter.id, trap, ok)) hidden.push({ adapter, found: trap.found });
+      if (trap.found) {
+        const { reason, dates, updatedAt } = trap.found.lookup;
+        log.warn('page has no schedule, asked the address search', { source: adapter.id, reason, dates, updatedAt });
+        await saveHidden(outDir, adapter, trap.found);
+      }
       const { misses } = track(state, adapter.id, ok, SOURCE_MISSES);
       if (sourceRoute === 'main') {
         state.readByMain = state.readByMain.filter((id) => id !== adapter.id).concat(ok ? adapter.id : []);
@@ -197,7 +207,7 @@ export async function runPipeline({ sources, outDir, attempts = 3, storageStateP
   const allOk = docs.every((doc) => doc.status.ok);
   await writeStatusBadge(outDir, startedAt, summaries);
   await writeRunLog(outDir, startedAt, summaries, allOk);
-  await notify(events, proxyEvent);
+  await notify(events, proxyEvent, hidden);
   return { docs, allOk };
 }
 

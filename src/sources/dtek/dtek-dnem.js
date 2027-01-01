@@ -5,4 +5,5 @@ export default createDtekAdapter({
   displayName: 'ДТЕК Дніпровські електромережі',
   region: 'Дніпропетровська область',
   url: 'https://www.dtek-dnem.com.ua/ua/shutdowns',
+  address: { city: 'м. Дніпро', street: 'просп. Яворницького Дмитра' },
 });
