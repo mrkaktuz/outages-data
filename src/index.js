@@ -6,7 +6,8 @@
  *   node src/index.js --source dtek-krem
  *   node src/index.js --out data --attempts 3
  *
- * Env: STORAGE_STATE_PATH (reuse browser cookies), LOG_LEVEL, DTEK_DATA_TIMEOUT_MS.
+ * Env: STORAGE_STATE_PATH (reuse browser cookies), LOG_LEVEL, DTEK_DATA_TIMEOUT_MS,
+ * DTEK_PROXY / DTEK_PROXY_SPARE / DTEK_PROXY_SPARE_PORTS (secrets, see core/proxy.js).
  */
 
 import path from 'node:path';
@@ -82,6 +83,14 @@ async function main() {
   // Stale data is acceptable, so a partial failure is not a hard error; the
   // status is recorded in each document for consumers to act on.
   if (!allOk) log.warn('one or more sources did not refresh');
+}
+
+// Node would print such an error raw, and network errors carry the proxy's address.
+for (const event of ['uncaughtException', 'unhandledRejection']) {
+  process.on(event, (err) => {
+    log.error(event, { message: String(err && err.message) });
+    process.exit(1);
+  });
 }
 
 main().catch((err) => {

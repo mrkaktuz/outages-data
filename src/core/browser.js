@@ -11,6 +11,7 @@ import { chromium } from 'playwright';
 import { log } from './logger.js';
 import { STATUS } from './schema.js';
 import { CollectError, toCollectError } from './errors.js';
+import { checkExit, startForwarder } from './proxy.js';
 
 export { CollectError };
 
@@ -60,6 +61,9 @@ function applyStealth() {
   }
 }
 
+/** Not needed to read a schedule; skipped to spare the owner's traffic. */
+const PROXY_SKIP_TYPES = new Set(['image', 'media', 'font', 'stylesheet']);
+
 /**
  * Open a browser context. Pass a `storageState` to reuse cleared-challenge
  * cookies between runs and reduce how often the challenge reappears.
@@ -77,19 +81,44 @@ export async function createSession({ storageState } = {}) {
     ],
   });
   log.info('browser launched', { headful: HEADFUL });
-  const context = await browser.newContext({
-    locale: 'uk-UA',
-    timezoneId: 'Europe/Kyiv',
-    userAgent: USER_AGENT,
-    viewport: { width: 1366, height: 768 },
-    storageState: storageState || undefined,
-  });
-  await context.addInitScript(applyStealth);
+  const openContext = async (options) => {
+    const opened = await browser.newContext({
+      locale: 'uk-UA',
+      timezoneId: 'Europe/Kyiv',
+      userAgent: USER_AGENT,
+      viewport: { width: 1366, height: 768 },
+      ...options,
+    });
+    await opened.addInitScript(applyStealth);
+    return opened;
+  };
+  const context = await openContext({ storageState: storageState || undefined });
+  const proxied = [];
 
   return {
     context,
+    /** A context whose traffic goes through `exit`, and only to `host`. */
+    openProxied: async (exit, host) => {
+      const forwarder = await startForwarder(exit, (name) => name === host);
+      const entry = { exit, forwarder, context: null };
+      proxied.push(entry);
+      entry.context = await openContext({ proxy: { server: forwarder.server } });
+      await entry.context.route('**/*', (route) => {
+        const request = route.request();
+        // Imperva's challenge reports back through an "image", so let those pass.
+        const skip = PROXY_SKIP_TYPES.has(request.resourceType()) && !request.url().includes('_Incapsula_');
+        return (skip ? route.abort() : route.continue()).catch(() => {});
+      });
+      return entry.context;
+    },
+    // Only the direct context: cookies obtained through a proxy are not cached.
     saveState: (path) => context.storageState({ path }),
     close: async () => {
+      for (const entry of proxied) {
+        await entry.context?.close().catch(() => {});
+        await entry.forwarder.close();
+        log.info('proxy traffic', { exit: entry.exit.name, ...entry.forwarder.stats });
+      }
       await context.close().catch(() => {});
       await browser.close().catch(() => {});
     },
@@ -104,13 +133,13 @@ export async function createSession({ storageState } = {}) {
  * @param {import('playwright').BrowserContext} context
  * @param {import('./schema.js').SourceAdapter} adapter
  */
-export async function fetchWithRetry(context, adapter, { attempts = 3, backoffMs = 4000, retryUntil = Infinity } = {}) {
+export async function fetchWithRetry(context, adapter, { attempts = 3, backoffMs = 4000, retryUntil = Infinity, viaProxy = false } = {}) {
   let lastError;
   for (let attempt = 1; attempt <= attempts; attempt++) {
     const page = await context.newPage();
     try {
       log.info('fetch attempt', { source: adapter.id, attempt });
-      const raw = await adapter.fetch(page);
+      const raw = await adapter.fetch(page, { viaProxy });
       return raw;
     } catch (err) {
       lastError = toCollectError(err);
@@ -127,6 +156,38 @@ export async function fetchWithRetry(context, adapter, { attempts = 3, backoffMs
     if (attempt < attempts) {
       const delay = backoffMs * attempt + Math.floor(Math.random() * 1000);
       await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+  throw lastError;
+}
+
+/**
+ * Fetch a source through the owner's proxies, in order: the home one, then the
+ * spare ports. The next exit is tried only when this one is unusable (down, drops
+ * the connection, or the site refuses it), not when the page opened without data.
+ * Exits found dead are added to `dead`, so the next source skips them.
+ */
+export async function fetchViaProxies(session, adapter, exits, { dead = new Set(), retryUntil = Infinity, check = checkExit } = {}) {
+  const host = new URL(adapter.url).hostname;
+  let lastError = new CollectError(STATUS.TIMEOUT, 'no proxy is available');
+  let tried = 0;
+  for (const exit of exits) {
+    if (dead.has(exit)) continue;
+    if (tried > 0 && Date.now() >= retryUntil) break;
+    const reason = await check(exit, host);
+    if (reason) {
+      log.warn('proxy unavailable', { source: adapter.id, exit: exit.name, reason });
+      dead.add(exit);
+      continue;
+    }
+    tried += 1;
+    log.info('fetching through proxy', { source: adapter.id, exit: exit.name });
+    const context = await session.openProxied(exit, host);
+    try {
+      return await fetchWithRetry(context, adapter, { attempts: 1, viaProxy: true });
+    } catch (err) {
+      lastError = err;
+      if (!err.network && err.code !== STATUS.WAF_BLOCKED) break;
     }
   }
   throw lastError;

@@ -1,4 +1,6 @@
-/** Minimal structured logger — timestamped lines on stderr, JSON-safe. */
+/** Minimal structured logger — timestamped lines on stderr, JSON-safe, secrets cut out. */
+
+import { redact } from './secrets.js';
 
 const LEVELS = { debug: 10, info: 20, warn: 30, error: 40 };
 const threshold = LEVELS[process.env.LOG_LEVEL] ?? LEVELS.info;
@@ -7,7 +9,7 @@ function emit(level, message, fields) {
   if (LEVELS[level] < threshold) return;
   const stamp = new Date().toISOString();
   const extra = fields && Object.keys(fields).length ? ' ' + JSON.stringify(fields) : '';
-  process.stderr.write(`${stamp} ${level.toUpperCase()} ${message}${extra}\n`);
+  process.stderr.write(redact(`${stamp} ${level.toUpperCase()} ${message}${extra}`) + '\n');
 }
 
 export const log = {
