@@ -14,13 +14,10 @@
  */
 
 import { CollectError, STATUS } from '../../core/errors.js';
-import { KIND, OUTAGE_TYPE } from '../../core/schema.js';
-import { dateKey, kyivDateOffset, kyivWallToInstant, mergeIntervals, toKyivIso } from '../../core/time.js';
+import { DAY_MINUTES, QUEUES, buildSchedules, parseRanges, todayAndTomorrow } from '../../core/ranges.js';
+import { dateKey, kyivDateOffset } from '../../core/time.js';
 import { blockToText } from '../dtek/notice.js';
 
-export const QUEUES = ['1', '2', '3', '4', '5', '6'].flatMap((q) => [`${q}.1`, `${q}.2`]);
-
-const DAY_MINUTES = 24 * 60;
 const MONTHS = [
   'січня', 'лютого', 'березня', 'квітня', 'травня', 'червня',
   'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня',
@@ -35,7 +32,6 @@ const MAIN_LIST_RE = /^години\s+відсутності\s+електроп�
 // A second list, for some branches only (Uman area, 17–24.11.2026).
 const LOCAL_LIST_RE = /^тимчасові\s+індивідуальні\s+графіки/iu;
 const ROW_RE = /^([1-6]\.[12])\s*:?\s+(\d.*)$/u;
-const RANGE_RE = /^(\d{1,2}):(\d{2})\s*[-–—]\s*(\d{1,2}):(\d{2})$/u;
 const HAS_TIME_RE = /\d\s*[:.]\s*\d{2}\b/u;
 const DATE_RE = new RegExp(`(\\d{1,2})\\s+(${MONTHS.join('|')})`, 'giu');
 
@@ -78,7 +74,7 @@ export function titleDay(title, publishedAt) {
  * The latter stop mattering once a readable edition comes out after them.
  */
 export function pickPosts(items, now = new Date()) {
-  const days = [0, 1].map((n) => dateKey(kyivDateOffset(n, now)));
+  const days = todayAndTomorrow(now);
   const yesterday = dateKey(kyivDateOffset(-1, now));
   const known = [];
   const unread = [];
@@ -105,20 +101,12 @@ export function bodyLines(html) {
     .filter(Boolean);
 }
 
-function parseRanges(text, where) {
-  let cursor = 0;
-  return text.replace(/[.;,]$/, '').split(/\s*[,;]\s*/).map((part) => {
-    const m = RANGE_RE.exec(part);
-    if (!m) fail(`unreadable hours "${part.slice(0, 40)}" ${where}`);
-    const [fromH, fromM, toH, toM] = m.slice(1).map(Number);
-    const from = fromH * 60 + fromM;
-    const to = toH * 60 + toM || DAY_MINUTES; // "00:00" closing a range is midnight
-    if (fromM > 59 || toM > 59 || to > DAY_MINUTES || from >= to || from < cursor) {
-      fail(`impossible hours "${part}" ${where}`);
-    }
-    cursor = to;
-    return { from, to };
-  });
+function rowRanges(text, where) {
+  try {
+    return parseRanges(text.replace(/[.;,]$/, '').split(/[,;]/));
+  } catch (err) {
+    return fail(`${err.message} ${where}`);
+  }
 }
 
 /** One post -> Map(queue -> [{from, to}], minutes from midnight) for the whole region. */
@@ -151,7 +139,7 @@ export function parseEdition({ day, title, lines }) {
     const row = localAhead ? null : ROW_RE.exec(line);
     if (row) {
       if (queues.has(row[1])) fail(`queue ${row[1]} listed twice ${where}`);
-      queues.set(row[1], parseRanges(row[2], where));
+      queues.set(row[1], rowRanges(row[2], where));
     } else if (/^\d/.test(line) || HAS_TIME_RE.test(line)) {
       fail(`unreadable line "${line.slice(0, 80)}" ${where}`);
     }
@@ -198,35 +186,11 @@ function minutesPassed(day, publishedAt) {
 export function normalizeCherkasy({ fact }) {
   if (fact.unread.length) fail(`unfamiliar post "${fact.unread[0].title}"`);
 
-  const segments = new Map(QUEUES.map((queue) => [queue, []]));
-  for (const day of fact.days) {
-    const [year, month, date] = day.split('-').map(Number);
+  const days = fact.days.map((day) => {
     const editions = fact.posts
       .filter((post) => post.day === day)
       .map((post) => ({ queues: parseEdition(post), since: minutesPassed(day, post.publishedAt) }));
-    for (const [queue, ranges] of layEditions(editions)) {
-      for (const { from, to } of ranges) {
-        segments.get(queue).push({
-          startMs: kyivWallToInstant(year, month, date, from).getTime(),
-          endMs: kyivWallToInstant(year, month, date, to).getTime(),
-          kind: KIND.OFF,
-          type: OUTAGE_TYPE.PLANNED,
-          origin: 'fact',
-        });
-      }
-    }
-  }
-
-  const groups = fact.posts.length ? QUEUES : [];
-  const schedules = {};
-  for (const label of groups) {
-    const [group, subgroup] = label.split('.');
-    const intervals = mergeIntervals(segments.get(label)).map(({ startMs, endMs, ...rest }) => ({
-      start: toKyivIso(new Date(startMs)),
-      end: toKyivIso(new Date(endMs)),
-      ...rest,
-    }));
-    schedules[label] = { group, subgroup, name: `Черга ${label}`, intervals };
-  }
-  return { groups: [...groups], schedules };
+    return editions.length ? { day, queues: layEditions(editions) } : null;
+  });
+  return buildSchedules(days.filter(Boolean));
 }

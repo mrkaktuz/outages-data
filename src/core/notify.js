@@ -118,7 +118,7 @@ export function summarizeChange(previous, doc) {
       : `опубліковано графік (${queues}), відключень наразі не заплановано`;
   }
   if (prevGroups.size && !groups.length) {
-    return 'графік знято — відключення не заплановані';
+    return 'графіка зараз немає';
   }
 
   let changedCount = 0;

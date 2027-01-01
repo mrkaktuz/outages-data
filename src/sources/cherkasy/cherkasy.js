@@ -4,32 +4,17 @@
  */
 
 import { CollectError, STATUS } from '../../core/errors.js';
+import { getJson } from '../../core/http.js';
 import { log } from '../../core/logger.js';
 import { dateKey, kyivDateOffset } from '../../core/time.js';
 import { bodyLines, normalizeCherkasy, pickPosts, stampLabel } from './parse.js';
 
 const SITE_URL = 'https://www.cherkasyoblenergo.com';
 const API_URL = `${SITE_URL}/api/v1/posts`;
-const REQUEST_TIMEOUT_MS = Number(process.env.CHERKASY_TIMEOUT_MS || 20000);
 /** All news, newest first. 50 posts are about two weeks; the busiest day had 8 editions. */
 const LIST_SIZE = 50;
 
-async function getData(path) {
-  let res;
-  let body;
-  try {
-    res = await fetch(`${API_URL}/${path}`, {
-      headers: { Accept: 'application/json', 'User-Agent': 'Mozilla/5.0 (outages-data collector)' },
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
-    if (res.ok) body = await res.json();
-  } catch (err) {
-    if (err instanceof SyntaxError) throw new CollectError(STATUS.PARSE_ERROR, 'Cherkasy API returned invalid JSON');
-    throw new CollectError(STATUS.TIMEOUT, 'Cherkasy API unreachable');
-  }
-  if (!res.ok) throw new CollectError(STATUS.NO_DATA, `Cherkasy API -> HTTP ${res.status}`);
-  return body?.data;
-}
+const getData = async (path) => (await getJson(`${API_URL}/${path}`, 'Cherkasy API'))?.data;
 
 async function fetchSnapshot(now = new Date()) {
   const items = await getData(`main?lang=uk&limit=${LIST_SIZE}`);
