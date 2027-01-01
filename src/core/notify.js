@@ -9,11 +9,16 @@
  * Policy:
  *   - data changed on a healthy source  -> silent message (with a short diff)
  *   - source went ok -> failed           -> loud message
- *   - source went failed -> ok           -> loud (recovery) message
+ *   - source went failed -> ok           -> loud (recovery) message, with the downtime
+ *   - main proxy lost or back            -> silent: the spare one takes over
+ *   - spare proxy lost                   -> loud, it may need paying; back -> silent
+ *   - YASNO data changed                 -> only while the DTEK source of that city is
+ *                                           down, else the same news would come twice
  *   - nothing changed and all ok         -> no message
  *
  * De-duplication: a failure is announced only on the ok -> fail transition
- * (`prevOk !== false`). While a source stays broken across consecutive runs we
+ * (`prevOk !== false`), and the pipeline publishes a failure only after several failed
+ * runs in a row, so one missed read is never announced. While a source stays broken across consecutive runs we
  * stay silent. The recovery message fires on the first fail -> ok run, so the
  * user always learns the source is back even after a long outage. This relies on
  * `prevOk` reflecting the previously *published* document, which keeps `ok:false`
@@ -29,6 +34,8 @@
  *   (day rollover) and must NOT produce an "оновлено" message.
  * @property {boolean|null} prevOk Previous status.ok (null if no previous doc).
  * @property {boolean} nowOk       Current status.ok.
+ * @property {string} [sameAs]     Id of the source that covers the same city.
+ * @property {string|null} [failedSince] When the failure that has just ended was published.
  * @property {string} code         Current status code.
  * @property {number} groups
  * @property {string|null} sourceUpdatedAt
@@ -55,6 +62,16 @@ function formatList(items, cap = 4) {
 /** Round hours to one decimal and drop a trailing ".0". */
 function formatHours(hours) {
   return String(Math.round(hours * 10) / 10).replace(/\.0$/, '');
+}
+
+/** "45 хв", "3 год", "2 дні". */
+function formatDuration(ms) {
+  const minutes = Math.max(1, Math.round(ms / 60000));
+  if (minutes < 60) return `${minutes} хв`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 48) return `${hours} год`;
+  const days = Math.round(hours / 24);
+  return `${days} ${pluralUa(days, 'день', 'дні', 'днів')}`;
 }
 
 /** Total hours of definite (kind === 'off') outages across all schedules. */
@@ -127,23 +144,37 @@ export function summarizeChange(previous, doc) {
 /**
  * Turn per-source events into Telegram messages (pure, testable).
  * @param {SourceEvent[]} events
+ * @param {{route: 'main'|'spare', ok: boolean, reason?: string}|null} [proxy] lost or back
  * @returns {{text: string, silent: boolean}[]}
  */
-export function buildNotifications(events) {
+export function buildNotifications(events, proxy = null, now = Date.now()) {
   const failures = events.filter((e) => !e.nowOk && e.prevOk !== false);
   const recoveries = events.filter((e) => e.nowOk && e.prevOk === false);
   const recoveredNames = new Set(recoveries.map((e) => e.name));
+  const healthy = new Set(events.filter((e) => e.nowOk).map((e) => e.id));
   const updates = events.filter(
-    (e) => e.changed && e.nowOk && !recoveredNames.has(e.name) && e.sourceUpdatedChanged !== false,
+    (e) => !(e.sameAs && healthy.has(e.sameAs)) && e.changed && e.nowOk && !recoveredNames.has(e.name) && e.sourceUpdatedChanged !== false,
   );
 
   const messages = [];
 
   const loud = [];
-  for (const e of failures) loud.push(`⚠️ ${e.name}: збій (${e.code})`);
-  for (const e of recoveries) loud.push(`✅ ${e.name}: відновлено (${e.groups} черг)`);
+  for (const e of failures) loud.push(`⚠️ ${e.name}: збій (${e.code}), лишається попередній графік`);
+  for (const e of recoveries) {
+    const down = e.failedSince ? `, не оновлювалось ${formatDuration(now - Date.parse(e.failedSince))}` : '';
+    loud.push(`✅ ${e.name}: відновлено (${e.groups} ${queueWord(e.groups)}${down})`);
+  }
   if (loud.length) {
     messages.push({ text: ['Стан збору графіків відключень', ...loud].join('\n'), silent: false });
+  }
+
+  if (proxy) {
+    const name = proxy.route === 'main' ? 'Основний проксі' : 'Запасний проксі';
+    messages.push(
+      proxy.ok
+        ? { text: `🔌 ${name} знову працює`, silent: true }
+        : { text: `🔌 ${name} не відповідає (${proxy.reason})`, silent: proxy.route === 'main' },
+    );
   }
 
   if (updates.length) {

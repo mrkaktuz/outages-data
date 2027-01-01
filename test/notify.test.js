@@ -159,3 +159,27 @@ test('summarizeChange: schedule disappears entirely', () => {
 test('summarizeChange returns empty string when nothing material changed', () => {
   assert.equal(summarizeChange(doc(), doc()), '');
 });
+
+test('recovery says how long the source was down', () => {
+  const failedSince = '2027-01-01T10:00:00+02:00';
+  const text = (to) =>
+    buildNotifications([ev({ prevOk: false, groups: 12, failedSince })], null, Date.parse(to))[0].text;
+  assert.match(text('2027-01-01T10:20:00+02:00'), /відновлено \(12 черг, не оновлювалось 20 хв\)/);
+  assert.match(text('2027-01-01T13:00:00+02:00'), /не оновлювалось 3 год/);
+  assert.match(text('2027-01-04T10:00:00+02:00'), /не оновлювалось 3 дні/);
+});
+
+test('YASNO updates are announced only while the DTEK source of that city is down', () => {
+  const yasno = ev({ id: 'yasno-kyiv', name: 'YASNO Київ', sameAs: 'dtek-kem', changed: true });
+  const dtek = { id: 'dtek-kem', name: 'ДТЕК КЕМ', changed: false };
+  assert.deepEqual(buildNotifications([ev(dtek), yasno]), []);
+  const down = ev({ ...dtek, prevOk: false, nowOk: false, code: 'timeout' });
+  assert.match(buildNotifications([down, yasno])[0].text, /YASNO Київ: оновлено/);
+});
+
+test('a lost main proxy is silent, a lost spare one is loud', () => {
+  const proxy = (over) => buildNotifications([], { route: 'main', ok: false, reason: 'TIMEOUT', ...over });
+  assert.deepEqual(proxy({}), [{ text: '🔌 Основний проксі не відповідає (TIMEOUT)', silent: true }]);
+  assert.equal(proxy({ route: 'spare', reason: 'HTTP 407' })[0].silent, false);
+  assert.deepEqual(proxy({ ok: true }), [{ text: '🔌 Основний проксі знову працює', silent: true }]);
+});

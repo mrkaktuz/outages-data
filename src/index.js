@@ -6,7 +6,7 @@
  *   node src/index.js --source dtek-krem
  *   node src/index.js --out data --attempts 3
  *
- * Env: STORAGE_STATE_PATH (reuse browser cookies), LOG_LEVEL, DTEK_DATA_TIMEOUT_MS,
+ * Env: STORAGE_STATE_PATH (reuse browser cookies), ROTATION_STATE_PATH (see core/rotation.js), LOG_LEVEL, DTEK_DATA_TIMEOUT_MS,
  * DTEK_PROXY / DTEK_PROXY_SPARE / DTEK_PROXY_SPARE_PORTS (secrets, see core/proxy.js).
  */
 
@@ -75,6 +75,7 @@ async function main() {
     outDir: path.resolve(args.outDir),
     attempts: args.attempts,
     storageStatePath: process.env.STORAGE_STATE_PATH || null,
+    statePath: process.env.ROTATION_STATE_PATH || null,
   });
 
   for (const doc of docs) {

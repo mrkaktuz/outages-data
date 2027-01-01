@@ -163,7 +163,7 @@ export function reconcileDocument(candidate, previous) {
 }
 
 /** How long an unchanged banner keeps its `fetchedAt` before it is re-stamped. */
-export const NOTICE_REFRESH_MS = Number(process.env.NOTICE_REFRESH_MS || 15 * 60 * 1000);
+export const NOTICE_REFRESH_MS = Number(process.env.NOTICE_REFRESH_MS || 10 * 60 * 1000);
 
 const sameNotice = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 

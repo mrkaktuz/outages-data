@@ -1,16 +1,16 @@
 /**
- * The owner's HTTP proxies in Ukraine, for DTEK sites that refuse other countries.
+ * The owner's HTTP proxies, for sites that refuse other countries.
  *
- * Secrets: `DTEK_PROXY` (home), `DTEK_PROXY_SPARE` + `DTEK_PROXY_SPARE_PORTS`
- * (a port range, each port is another exit). Order: home, then a few random spare
- * ports. Chromium only ever sees a local forwarder on 127.0.0.1, which
+ * Secrets: `DTEK_PROXY` (main), `DTEK_PROXY_SPARE` + `DTEK_PROXY_SPARE_PORTS`
+ * (a port range, each port is another exit; a few random ones are tried per run).
+ * Chromium only ever sees a local forwarder on 127.0.0.1, which
  *   - adds `Proxy-Authorization` itself: some proxies drop an unauthenticated
  *     CONNECT instead of answering 407, and Chromium then gives up;
- *   - tunnels ONLY the allowed hosts, so nothing else uses the home connection;
+ *   - tunnels ONLY the allowed hosts, so nothing else uses the proxy;
  *   - keeps the real address out of browser errors.
  *
  * Nothing here may log or throw an address, port or credentials: only the exit's
- * name ("home"/"spare"), error codes and HTTP statuses.
+ * name ("main"/"spare"), error codes and HTTP statuses.
  */
 
 import http from 'node:http';
@@ -56,15 +56,15 @@ function pickPorts(range, count) {
 /**
  * Read the proxies and remove them from `env`, so the browser process does not
  * inherit them. Returns exits in the order to try; empty when none is configured.
- * @returns {{name: 'home'|'spare', host: string, port: number, auth: string|null}[]}
+ * @returns {{name: 'main'|'spare', host: string, port: number, auth: string|null}[]}
  */
 export function takeProxies(env = process.env) {
   const { DTEK_PROXY, DTEK_PROXY_SPARE, DTEK_PROXY_SPARE_PORTS } = env;
   for (const key of ['DTEK_PROXY', 'DTEK_PROXY_SPARE', 'DTEK_PROXY_SPARE_PORTS']) delete env[key];
 
   const exits = [];
-  const home = parseProxyUrl(DTEK_PROXY, 'DTEK_PROXY');
-  if (home) exits.push({ name: 'home', ...home, port: home.port ?? 80 });
+  const main = parseProxyUrl(DTEK_PROXY, 'DTEK_PROXY');
+  if (main) exits.push({ name: 'main', ...main, port: main.port ?? 80 });
 
   const spare = parseProxyUrl(DTEK_PROXY_SPARE, 'DTEK_PROXY_SPARE');
   if (spare) {
