@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-01T21:22:32+02:00",
+  "generatedAt": "2027-01-01T21:27:16+02:00",
   "sources": [
     {
       "id": "dtek-krem",
@@ -308,6 +308,28 @@
       "status": "ok",
       "groups": [],
       "file": "mykolaiv.json"
+    },
+    {
+      "id": "cherkasy",
+      "name": "Черкасиобленерго",
+      "region": "Черкаська область",
+      "updatedAt": "2027-01-01T21:27:16+02:00",
+      "status": "ok",
+      "groups": [
+        "1.1",
+        "1.2",
+        "2.1",
+        "2.2",
+        "3.1",
+        "3.2",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2",
+        "6.1",
+        "6.2"
+      ],
+      "file": "cherkasy.json"
     }
   ]
 }
