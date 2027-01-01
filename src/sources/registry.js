@@ -11,9 +11,10 @@ import yasnoKyiv from './yasno/kyiv.js';
 import yasnoDnipro from './yasno/dnipro.js';
 import ztoe from './ztoe/ztoe.js';
 import mykolaiv from './mykolaiv/mykolaiv.js';
+import cherkasy from './cherkasy/cherkasy.js';
 
 /** @type {import('../core/schema.js').SourceAdapter[]} */
-export const sources = [dtekKrem, dtekKem, dtekDnem, dtekOem, yasnoKyiv, yasnoDnipro, ztoe, mykolaiv];
+export const sources = [dtekKrem, dtekKem, dtekDnem, dtekOem, yasnoKyiv, yasnoDnipro, ztoe, mykolaiv, cherkasy];
 
 export function getSource(id) {
   return sources.find((source) => source.id === id);

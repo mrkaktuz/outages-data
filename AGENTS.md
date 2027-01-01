@@ -48,6 +48,9 @@ src/
     mykolaiv/
       parse.js       off.energy.mk.ua JSON (queues+slots+series) -> schedule
       mykolaiv.js    adapter: Миколаївобленерго (plain JSON API, no browser)
+    cherkasy/
+      parse.js       news posts (title + text rows) -> schedule, strict
+      cherkasy.js    adapter: Черкасиобленерго (site's news API, no browser)
   index.js        CLI entry (parse args -> runPipeline)
 test/             node:test unit tests + fixtures (no browser needed)
 .github/workflows/collect.yml   scheduled run -> publishes to data branch
@@ -268,6 +271,28 @@ after it each remaining source gets a single attempt.
   keeps the snapshot. **Verified end-to-end against the live API** (queues + real
   intervals) — this source, unlike the browser ones, is testable from the sandbox.
 
+## cherkasy source — confirmed facts (Черкасиобленерго)
+
+- News API of the operator's site, no anti-bot, answers GitHub's US runners, no proxy:
+  `https://www.cherkasyoblenergo.com/api/v1/posts/main?lang=uk&limit=50` (all news,
+  newest first, `{title, slug, publishedAt}`) and `/posts/<slug>?lang=uk` (`content`
+  HTML). `publishedAt` is Kyiv time without an offset. Titles have no year.
+- One post per edition of a day: "Графік погодинних відключень (ГПВ) на 2 січня", then
+  "Оновлено графік …". Up to 8 editions a day. Posts with "(ГОП)" are limits for
+  industry, not the schedule.
+- A queue missing from the list has no outages. An update during the day also leaves
+  out hours already passed, so `layEditions` keeps them from the earlier editions.
+- **Strict on purpose**: a person types the text. A row, a header or a
+  title that does not read completely is `parse_error`, never "no outages". An
+  unfamiliar schedule title fails the source until a readable edition follows it.
+- Two lists in one post (17–24.11.2026: the region, then the Uman area) → only the
+  regional one is published. Emergency cut-offs (ГАВ) come as separate posts with no
+  hours and no post about their end, so they are not reflected.
+- `sourceUpdatedAt` = newest schedule post for *any* day, so that it does not move back
+  at midnight and set off an "оновлено" message.
+- Checked by replaying the site's archive, 11.11.2026–01.01.2027: no failures, and the
+  hours matched a separate plain reading of the posts.
+
 ## Other regions surveyed (2026-07) — not implemented
 
 Searched for ready sources per region (see also Baskerville42/outage-data-ua, which
@@ -278,8 +303,6 @@ covers only DTEK dnipro/kyiv/kyiv-region/odesa — all already here):
 - **Lviv (LOE)** — `api.loe.lviv.ua ...type=photo-grafic` publishes schedules as
   **images**; would need OCR. Not feasible cheaply. (adroush/loe_outages)
 - **Vinnytsia (VOE)** — `voe.com.ua` is **Cloudflare-challenged** (HTTP 403 + captcha).
-- **Cherkasy** — no clean API; schedules live in `cherkasyoblenergo.com` **news posts**
-  (DankRank/ckgpv scrapes them) or a Telegram channel (mcfedr/cherkasy-outage-ha).
 - **Chernivtsi** — denysdovhan/chernivtsi-outages publishes JSON but is **stale**
   (last data 2023).
 - **DTEK Donetsk** (`dtek-dem`) — tried and **removed**. It clears Incapsula and
@@ -332,8 +355,8 @@ future, and takes the fresher of its two sources.
   whitespace collapsed, tags stripped, entities decoded (bad codes → U+FFFD),
   empty blocks dropped, duplicates once, `\n\n` between blocks, ≤4000 chars.
   Same page ⇒ byte-identical text.
-- `text: ""` = page read, no banner. `null` = a source without one (yasno, ztoe,
-  mykolaiv), page unreadable, or never read yet. Only the DTEK sites have it.
+- `text: ""` = page read, no banner. `null` = a source without one, page unreadable, or never
+  read yet. Only the DTEK sites have it.
 - **Never a change.** `persistDocument` takes `changed` from `reconcileDocument`
   (which ignores `notice`), then `applyNotice` puts the picked notice on top. So a
   banner change rewrites the file but gives no notification, no log entry, no
