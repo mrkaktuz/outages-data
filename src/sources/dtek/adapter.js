@@ -11,9 +11,8 @@ import { normalize } from './normalize.js';
 import { extractAttentionBlocks, noticeText } from './notice.js';
 
 const NAV_TIMEOUT_MS = Number(process.env.DTEK_NAV_TIMEOUT_MS || 45000);
-const DATA_TIMEOUT_MS = Number(process.env.DTEK_DATA_TIMEOUT_MS || 180000);
-/** Through a proxy, give up sooner: polling a stub for 3 min looks like an attack on a home address. */
-const PROXY_DATA_TIMEOUT_MS = 60000;
+/** Not longer: polling a stub for minutes looks like an attack, and the next run uses another route. */
+const DATA_TIMEOUT_MS = Number(process.env.DTEK_DATA_TIMEOUT_MS || 60000);
 /** How long to sit on DTEK's "heavy load" page, counted from when it first shows. */
 const OVERLOAD_WAIT_MS = Number(process.env.DTEK_OVERLOAD_WAIT_MS || 300000);
 /** The waiting room's own reload flashes a tiny document by; leave it this long before reloading. */
@@ -177,7 +176,7 @@ async function readSnapshot(page) {
  * the fresh cookies; if the real page is up we wait for its JS to populate
  * `DisconSchedule`. This keeps trying for the whole `DATA_TIMEOUT_MS` budget.
  */
-async function fetchSnapshot(page, url, { dataTimeoutMs = DATA_TIMEOUT_MS } = {}) {
+async function fetchSnapshot(page, url) {
   await page.goto(url, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
   await dismissModal(page);
 
@@ -186,7 +185,7 @@ async function fetchSnapshot(page, url, { dataTimeoutMs = DATA_TIMEOUT_MS } = {}
   // that marker alone is NOT a reliable "still challenged" signal — only size is.)
   const looksLikeStub = (html) => !html || html.length < 2500;
 
-  let deadline = Date.now() + dataTimeoutMs;
+  let deadline = Date.now() + DATA_TIMEOUT_MS;
   let sawChallenge = false;
   let overloadSince = null;
   let overloadLastSeen = 0;
@@ -283,8 +282,8 @@ async function fetchSnapshot(page, url, { dataTimeoutMs = DATA_TIMEOUT_MS } = {}
 }
 
 /**
- * `needsUkrainianIp`: the sites refuse other countries, so the pipeline reads them
- * through the owner's proxies when those are configured.
+ * `rotate`: the sites refuse other countries, so the pipeline alternates between a
+ * direct request and the configured proxies.
  *
  * @param {{id: string, displayName: string, region: string, url: string}} config
  * @returns {import('../../core/schema.js').SourceAdapter}
@@ -295,9 +294,8 @@ export function createDtekAdapter(config) {
     displayName: config.displayName,
     region: config.region,
     url: config.url,
-    needsUkrainianIp: true,
-    fetch: (page, { viaProxy = false } = {}) =>
-      fetchSnapshot(page, config.url, viaProxy ? { dataTimeoutMs: PROXY_DATA_TIMEOUT_MS } : {}),
+    rotate: true,
+    fetch: (page) => fetchSnapshot(page, config.url),
     parse: (raw) => normalize(raw),
   };
 }

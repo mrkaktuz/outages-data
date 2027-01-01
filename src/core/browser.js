@@ -63,6 +63,8 @@ function applyStealth() {
 
 /** Not needed to read a schedule; skipped to spare the owner's traffic. */
 const PROXY_SKIP_TYPES = new Set(['image', 'media', 'font', 'stylesheet']);
+/** The sites' own scripts: 2/3 of the traffic, while the schedule is in the HTML itself. */
+const PROXY_SKIP_SCRIPTS = /\/(js|assets|dist)\//;
 
 /**
  * Open a browser context. Pass a `storageState` to reuse cleared-challenge
@@ -105,8 +107,12 @@ export async function createSession({ storageState } = {}) {
       entry.context = await openContext({ proxy: { server: forwarder.server } });
       await entry.context.route('**/*', (route) => {
         const request = route.request();
-        // Imperva's challenge reports back through an "image", so let those pass.
-        const skip = PROXY_SKIP_TYPES.has(request.resourceType()) && !request.url().includes('_Incapsula_');
+        const { pathname } = new URL(request.url());
+        // Imperva's challenge needs its script and reports back through an "image".
+        const skip =
+          !pathname.includes('_Incapsula_') &&
+          (PROXY_SKIP_TYPES.has(request.resourceType()) ||
+            (request.resourceType() === 'script' && PROXY_SKIP_SCRIPTS.test(pathname)));
         return (skip ? route.abort() : route.continue()).catch(() => {});
       });
       return entry.context;
@@ -133,13 +139,13 @@ export async function createSession({ storageState } = {}) {
  * @param {import('playwright').BrowserContext} context
  * @param {import('./schema.js').SourceAdapter} adapter
  */
-export async function fetchWithRetry(context, adapter, { attempts = 3, backoffMs = 4000, retryUntil = Infinity, viaProxy = false } = {}) {
+export async function fetchWithRetry(context, adapter, { attempts = 3, backoffMs = 4000, retryUntil = Infinity } = {}) {
   let lastError;
   for (let attempt = 1; attempt <= attempts; attempt++) {
     const page = await context.newPage();
     try {
       log.info('fetch attempt', { source: adapter.id, attempt });
-      const raw = await adapter.fetch(page, { viaProxy });
+      const raw = await adapter.fetch(page);
       return raw;
     } catch (err) {
       lastError = toCollectError(err);
@@ -162,29 +168,34 @@ export async function fetchWithRetry(context, adapter, { attempts = 3, backoffMs
 }
 
 /**
- * Fetch a source through the owner's proxies, in order: the home one, then the
- * spare ports. The next exit is tried only when this one is unusable (down, drops
- * the connection, or the site refuses it), not when the page opened without data.
- * Exits found dead are added to `dead`, so the next source skips them.
+ * Fetch a source through the exits of one proxy, in order. The next exit is tried
+ * only when this one is unusable (down, drops the connection, or the site refuses
+ * it), not when the page opened without data.
+ * Exits found dead are added to `health.dead`, so the next source skips them;
+ * `health.opened` tells whether any tunnel opened, `health.reason` why not.
  */
-export async function fetchViaProxies(session, adapter, exits, { dead = new Set(), retryUntil = Infinity, check = checkExit } = {}) {
+export async function fetchViaProxies(session, adapter, exits, { health = { dead: new Set() }, retryUntil = Infinity, check = checkExit } = {}) {
   const host = new URL(adapter.url).hostname;
   let lastError = new CollectError(STATUS.TIMEOUT, 'no proxy is available');
   let tried = 0;
   for (const exit of exits) {
-    if (dead.has(exit)) continue;
+    if (health.dead.has(exit)) continue;
     if (tried > 0 && Date.now() >= retryUntil) break;
     const reason = await check(exit, host);
     if (reason) {
       log.warn('proxy unavailable', { source: adapter.id, exit: exit.name, reason });
-      dead.add(exit);
+      // 403: the proxy works but does not let this one site through.
+      if (reason === 'HTTP 403') continue;
+      health.dead.add(exit);
+      health.reason = reason;
       continue;
     }
+    health.opened = true;
     tried += 1;
     log.info('fetching through proxy', { source: adapter.id, exit: exit.name });
     const context = await session.openProxied(exit, host);
     try {
-      return await fetchWithRetry(context, adapter, { attempts: 1, viaProxy: true });
+      return await fetchWithRetry(context, adapter, { attempts: 1 });
     } catch (err) {
       lastError = err;
       if (!err.network && err.code !== STATUS.WAF_BLOCKED) break;

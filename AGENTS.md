@@ -21,7 +21,8 @@ src/
     schema.js     SCHEMA_VERSION, STATUS/KIND/OUTAGE_TYPE consts, JSDoc typedefs
     time.js       Europe/Kyiv <-> instant (DST-aware), ISO 8601, mergeIntervals
     browser.js    Playwright session, light stealth, retry/backoff (CollectError)
-    proxy.js      owner's proxies: parse secrets, pick exit, local forwarder
+    proxy.js      proxies: parse secrets, pick exit, local forwarder
+    rotation.js   state between runs: whose turn, failures in a row
     secrets.js    registry of secret parts, cut out of logs and published messages
     errors.js     CollectError (kept import-light so adapters don't load Playwright)
     pipeline.js   per-source orchestrate -> persist -> index -> run log -> notify
@@ -38,8 +39,8 @@ src/
     yasno/
       parse.js       YASNO planned-outages JSON -> schedule
       adapter.js     shared YASNO fetch (plain JSON API, no browser)
-      kyiv.js        config: dtek-kem, Kyiv city
-      dnipro.js      config: dtek-dnem, ДнЕМ + ЦЕК queues
+      kyiv.js        config: yasno-kyiv
+      dnipro.js      config: yasno-dnipro, ДнЕМ + ЦЕК queues
     ztoe/
       parse.js       ztoe coloured HTML table -> DisconSchedule snapshot
       ztoe.js        adapter: Житомиробленерго (reuses dtek/normalize.js)
@@ -66,9 +67,6 @@ MCP token cannot change repo settings). Local dev: copy the data files into
 github.io the page auto-switches to that relative path.
 
 ## DTEK source — confirmed facts
-
-(Since 2027-01 only `dtek-krem` and `dtek-oem` are read from the DTEK sites;
-`dtek-kem` and `dtek-dnem` come from YASNO, see below.)
 
 All DTEK regions (`dtek-krem` Kyiv region, `dtek-kem` Kyiv city, `dtek-dnem`
 Dnipropetrovsk, `dtek-oem` Odesa) are identical in structure; only the URL/region
@@ -113,7 +111,7 @@ Two things clear it:
    `navigator.webdriver`, plugins/mimeTypes, WebGL vendor, permissions.
 2. **Patient poll/reload loop** (replaces the old single `waitForFunction`, which
    died the instant Incapsula reloaded → fast false `WAF_BLOCKED`). Per attempt,
-   until `DTEK_DATA_TIMEOUT_MS` (default 180000): read `DisconSchedule.preset.data`;
+   until `DTEK_DATA_TIMEOUT_MS` (default 60000): read `DisconSchedule.preset.data`;
    if present → return it; if on a stub/challenge page (has `_Incapsula_Resource`
    or `<3000` chars) → wait ~3 s and `reload()` so the fresh cookies fetch the real
    page; else (real page, app JS still loading, e.g. "please wait" under load) →
@@ -147,12 +145,10 @@ Two things clear it:
    `looksLikeCountryBlock` → `WAF_BLOCKED`, `retryable=false`, immediately. DTEK
    data returns only if DTEK lifts the block or requests come from Ukraine, hence:
 
-**Owner's proxies** (`needsUkrainianIp` sources, i.e. krem and oem; 2027-01). Secrets
-`DTEK_PROXY` (home), `DTEK_PROXY_SPARE` + `DTEK_PROXY_SPARE_PORTS` (paid, metered;
-each port is another exit). `fetchViaProxies` checks an exit with a bare CONNECT and
-goes home → up to 3 random spare ports. It moves on only if the exit is down, drops
-the connection or gets `WAF_BLOCKED`; a page that opened without a schedule is not
-retried elsewhere. No secrets ⇒ direct, as before.
+**Routes** (`core/rotation.js`, `core/proxy.js`). Adapters with `rotate: true` (all
+DTEK sites and ztoe) are read by one route per run; the order and the exceptions are
+described in the code. A source becomes `ok: false` only after `SOURCE_MISSES` failed
+runs in a row, because a direct read of DTEK is expected to fail.
 - **This repo, its logs and data are public.** GitHub masks only a secret's whole
   value, so `hideSecret` registers every part (host, its resolved IPs, login,
   password, raw and encoded) with the runner's `::add-mask::` and with `redact`, which
@@ -160,18 +156,18 @@ retried elsewhere. No secrets ⇒ direct, as before.
   ECONNREFUSED: log `err.code`, never `err.message`, for anything near the proxy.
   Never publish page HTML either: Imperva's block page prints the visitor's IP. No
   traces, HAR or screenshots as artifacts, no `pull_request_target`.
-- Chromium talks to a forwarder on 127.0.0.1 that adds the credentials (the spare
-  hangs up instead of answering 407, and Chromium then reports
+- The README only says that proxies are used: the owner wants no scheme, order or
+  kind of proxies described in the docs. Keep it that way here too.
+- Secrets hold `http://login:password@host:port` URLs with special characters
+  percent-encoded; only HTTP proxies with CONNECT.
+- Chromium talks to a forwarder on 127.0.0.1 that adds the credentials (some proxies
+  hang up instead of answering 407, and Chromium then reports
   ERR_CONNECTION_CLOSED) and tunnels only the source's own host.
-- Checked from GitHub on 2027-01-01: krem and oem through home, krem through the
-  spare, ~0.6 MB per read. The spare is sold as SOCKS5 but answers HTTP CONNECT, so
-  there is no SOCKS code and its secret stays `http://`.
-- The home proxy allows only the two DTEK hosts on port 443 (else 403), so it cannot
-  be checked against any other site.
-- **Every ~15 min, not every run** (`DTEK_PROXY_INTERVAL_MIN`): frequent requests could
-  get the owner's home address banned. `isRecentlyRead` judges by `notice.fetchedAt`,
-  so the banner stays within the bot's 30 min. After a failure the next run retries.
-- The home proxy is shared with the owner's other bots and vanishes with the power.
+- Through a proxy the sites' own scripts are blocked (`PROXY_SKIP_SCRIPTS`): the
+  schedule is inline in the HTML, and a read drops from ~0.6 to ~0.2 MB. Imperva's
+  scripts must pass. Checked live on all DTEK sites on 2027-01-01.
+- The state lives in the Actions cache (`.cache/rotation.json`), not on `data`, where
+  it would cost a commit per run.
 
 **Run time budget.** The CI job is killed at 30 min and publishing is its last
 step, so an over-long run loses *every* source. From 2026-12-29 20:05 (Kyiv) three
@@ -179,7 +175,7 @@ blocked DTEK sources × 3 attempts × 3 min did just that for 18 h. `runPipeline
 passes `retryUntil` (start + `COLLECT_RETRY_BUDGET_MS`, 8 min) to `fetchWithRetry`;
 after it each remaining source gets a single attempt.
 
-## yasno source — confirmed facts (`dtek-kem`, `dtek-dnem`)
+## yasno source — confirmed facts (`yasno-kyiv`, `yasno-dnipro`)
 
 - Public JSON, no auth, no anti-bot, and it answers GitHub's US runners while the
   DTEK sites refuse them:
@@ -194,17 +190,20 @@ after it each remaining source gets a single attempt.
   so an empty day never reads as "power is on". The shape of an emergency response is
   taken from chaichuk/UA-power-outages-monitor, not seen live yet: on the next
   emergency check the `yasno fetched {today: [...]}` log line and the data.
-- The ids `dtek-kem`/`dtek-dnem` were kept so consumers' file names don't change. ЦЕК
-  queue `n.m` is published as `100n.m`, the label the DTEK site used ("ЦЕК n.m").
-  Gone compared with the DTEK site: the weekly `preset`, the preset-only groups
-  (`1.2`…`6.2`) and the banner (`notice` is null).
+- Separate files next to `dtek-kem`/`dtek-dnem` (owner's choice): the two differ too
+  much to swap one for the other. YASNO has no weekly `preset`, no preset-only groups
+  (`1.2`…`6.2`) and no banner, and on 2027-01-01 it had no tomorrow for Kyiv while the
+  DTEK site did. Today's outages were the same. But for ЦЕК queues the DTEK site has
+  only the template, YASNO has the real schedule.
+- ЦЕК queue `n.m` is published as `100n.m`, the label the DTEK site uses ("ЦЕК n.m").
+- For a few hours on 2027-01-01 `dtek-kem.json`/`dtek-dnem.json` held YASNO data.
 
 ## ztoe source — confirmed facts (Житомиробленерго)
 
 - The site is sometimes simply **unreachable** from GitHub runners
   (`net::ERR_CONNECTION_TIMED_OUT`, seen for hours on 2026-11-03). `toCollectError`
   maps `net::ERR_*` connection errors to `TIMEOUT` (they used to show up as a
-  misleading `parse_error`). Each such run costs ~2.5 min of retries.
+  misleading `parse_error`).
 
 - URL `https://www.ztoe.com.ua/unhooking-search.php`. **No WAF**, plain
   server-rendered HTML in **windows-1251** (the browser decodes it; a raw
@@ -311,7 +310,7 @@ future, and takes the fresher of its two sources.
   empty blocks dropped, duplicates once, `\n\n` between blocks, ≤4000 chars.
   Same page ⇒ byte-identical text.
 - `text: ""` = page read, no banner. `null` = a source without one (yasno, ztoe,
-  mykolaiv), page unreadable, or never read yet. Only krem and oem have it.
+  mykolaiv), page unreadable, or never read yet. Only the DTEK sites have it.
 - **Never a change.** `persistDocument` takes `changed` from `reconcileDocument`
   (which ignores `notice`), then `applyNotice` puts the picked notice on top. So a
   banner change rewrites the file but gives no notification, no log entry, no
@@ -319,15 +318,16 @@ future, and takes the fresher of its two sources.
 - **Commit volume.** Stamping `fetchedAt` every ~5-min run would make every run a
   commit (~270/day vs ~60 now — log.jsonl does NOT commit every run). `pickNotice`
   keeps the previous notice while the text is the same and its stamp is younger
-  than `NOTICE_REFRESH_MS` (default 15 min) — still honest, the text was read
+  than `NOTICE_REFRESH_MS` (default 10 min; a DTEK site is read about every 15) — still honest, the text was read
   then — so it costs ~4 extra commits/hour and the stamp stays well under the
   bot's 30 min. New text is published at once with its own stamp.
 - Failed run (`buildFailureDocument`): previous `notice` with its old `fetchedAt`.
 
 ## Publishing model
 
-- On failure, keep previous `groups/schedules/raw`; update only `status` +
-  `updatedAt` (`buildFailureDocument`). Never publish emptiness.
+- A failed read leaves the document as it is; after `SOURCE_MISSES` in a row, keep
+  previous `groups/schedules/raw` and update only `status` + `updatedAt`
+  (`buildFailureDocument`). Never publish emptiness.
 - **No-churn**: `reconcileDocument` keeps the previous file when the *meaningful
   view* — `groups`, `schedules` and `status.ok`/`code` — is unchanged, so the
   upstream "оновлено" stamp (`status.sourceUpdatedAt`), `updatedAt` and the raw
@@ -426,6 +426,10 @@ future, and takes the fresher of its two sources.
 Optional Telegram alerts, env-gated and best-effort (never throw). `buildNotifications`
 (pure) maps per-source events to messages: data change on a healthy source → silent;
 ok→fail and fail→ok transitions → loud; otherwise nothing (no spam while broken).
+`ok:false` itself needs `SOURCE_MISSES` failed runs in a row, so single misses (ztoe had
+~40 a day) are not announced. Updates of a `yasno-*` source are announced only while its
+`sameAs` DTEK source is down. A proxy lost for `PROXY_MISSES` of its turns, or back, is
+a message of its own.
 A failure is announced only on the ok→fail edge (`prevOk !== false`); while the
 source stays broken across consecutive runs it is silent, and recovery (first
 fail→ok) is always announced — `prevOk` is the previously *published* doc, which
@@ -466,13 +470,12 @@ too fragile.) Reminder: workflow_dispatch must exist on the default branch.
 
 `LOG_LEVEL` (debug|info|warn|error), `STORAGE_STATE_PATH` (persist cookies between
 runs), `HEADFUL` (`1`/`true` → launch a real on-screen browser; CI sets it and wraps
-the run in `xvfb-run` to clear Incapsula), `DTEK_DATA_TIMEOUT_MS` (default 180000),
+the run in `xvfb-run` to clear Incapsula), `DTEK_DATA_TIMEOUT_MS` (default 60000),
 `DTEK_NAV_TIMEOUT_MS` (45000), `DTEK_OVERLOAD_WAIT_MS` (300000), `NOTICE_REFRESH_MS`
-(900000 — how long an unchanged DTEK banner keeps its `fetchedAt`),
+(600000 — how long an unchanged DTEK banner keeps its `fetchedAt`),
 `COLLECT_RETRY_BUDGET_MS` (480000 — no retries start later than this into a run), `CHROMIUM_EXECUTABLE` (override Chromium path — used
 for local sandboxes).
-`DTEK_PROXY_INTERVAL_MIN` (15 — how often krem/oem are read through a proxy),
-`YASNO_TIMEOUT_MS` (20000).
+`ROTATION_STATE_PATH` (state between runs, see `core/rotation.js`), `YASNO_TIMEOUT_MS` (20000).
 Secrets (CI): `DTEK_PROXY`, `DTEK_PROXY_SPARE`, `DTEK_PROXY_SPARE_PORTS` (optional, see
 above), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, optional `TELEGRAM_THREAD_ID`.
 External scheduler holds its own PAT (not a repo secret).

@@ -74,9 +74,9 @@ test('Dnipro: ЦЕК queues keep the labels the DTEK site used', () => {
   assert.equal(schedules['10.1'].name, 'Черга 10.1');
 });
 
-test('fetch: source ids are unchanged, failures get a status instead of bad data', async (t) => {
-  assert.equal(getSource('dtek-kem'), kyiv);
-  assert.equal(getSource('dtek-dnem'), dnipro);
+test('fetch: failures get a status instead of bad data', async (t) => {
+  assert.equal(getSource('yasno-kyiv'), kyiv);
+  assert.equal(getSource('yasno-dnipro'), dnipro);
   const reply = (body, init) => t.mock.method(globalThis, 'fetch', async () => new Response(body, init));
   reply('{}');
   await assert.rejects(kyiv.fetch(), { code: 'no_data' });

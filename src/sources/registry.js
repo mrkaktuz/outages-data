@@ -4,14 +4,16 @@
  */
 
 import dtekKrem from './dtek/dtek-krem.js';
-import dtekKem from './yasno/kyiv.js';
-import dtekDnem from './yasno/dnipro.js';
+import dtekKem from './dtek/dtek-kem.js';
+import dtekDnem from './dtek/dtek-dnem.js';
 import dtekOem from './dtek/dtek-oem.js';
+import yasnoKyiv from './yasno/kyiv.js';
+import yasnoDnipro from './yasno/dnipro.js';
 import ztoe from './ztoe/ztoe.js';
 import mykolaiv from './mykolaiv/mykolaiv.js';
 
 /** @type {import('../core/schema.js').SourceAdapter[]} */
-export const sources = [dtekKrem, dtekKem, dtekDnem, dtekOem, ztoe, mykolaiv];
+export const sources = [dtekKrem, dtekKem, dtekDnem, dtekOem, yasnoKyiv, yasnoDnipro, ztoe, mykolaiv];
 
 export function getSource(id) {
   return sources.find((source) => source.id === id);

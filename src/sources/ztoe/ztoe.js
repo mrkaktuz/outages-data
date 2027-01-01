@@ -50,6 +50,7 @@ const adapter = {
   displayName: 'Житомиробленерго',
   region: 'Житомирська область',
   url: URL,
+  rotate: true,
   fetch: (page) => fetchSnapshot(page),
   parse: (raw) => normalize(raw),
 };

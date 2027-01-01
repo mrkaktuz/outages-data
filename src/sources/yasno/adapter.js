@@ -1,7 +1,6 @@
 /**
  * YASNO adapter: Kyiv city and Dnipro from YASNO's public JSON API. No browser
- * and no anti-bot, and unlike the DTEK sites it answers GitHub's runners. The
- * source ids stay `dtek-kem` / `dtek-dnem`, so consumers keep their file names.
+ * and no anti-bot, and unlike the DTEK sites it answers any country.
  */
 
 import { CollectError, STATUS } from '../../core/errors.js';
@@ -37,17 +36,19 @@ async function getQueues(operator) {
 }
 
 /**
- * @param {{id: string, displayName: string, region: string, operators: {
+ * @param {{id: string, displayName: string, region: string, sameAs: string, operators: {
  *   key: string, region: number, dso: number,
  *   label?: (queue: string) => string, name?: (queue: string) => string}[]}} config
+ *   `sameAs`: the DTEK source of the same city (its updates are announced instead).
  * @returns {import('../../core/schema.js').SourceAdapter}
  */
-export function createYasnoAdapter({ id, displayName, region, operators }) {
+export function createYasnoAdapter({ id, displayName, region, sameAs, operators }) {
   return {
     id,
     displayName,
     region,
     url: endpoint(operators[0]),
+    sameAs,
     async fetch() {
       const responses = await Promise.all(operators.map(getQueues));
       log.info('yasno fetched', {

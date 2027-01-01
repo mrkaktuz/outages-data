@@ -90,6 +90,8 @@ export const OUTAGE_TYPE = Object.freeze({
  * @property {string} displayName
  * @property {string} region
  * @property {string} url
+ * @property {boolean} [rotate]  Read by a different route each run (see rotation.js).
+ * @property {string} [sameAs]   Source covering the same city, for notifications.
  * @property {(page: import('playwright').Page) => Promise<RawSnapshot>} fetch
  * @property {(raw: RawSnapshot) => {groups: string[], schedules: Object.<string, GroupSchedule>}} parse
  */

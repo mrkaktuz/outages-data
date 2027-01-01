@@ -1,13 +1,14 @@
 import { createYasnoAdapter } from './adapter.js';
 
 export default createYasnoAdapter({
-  id: 'dtek-dnem',
-  displayName: 'ДТЕК Дніпровські електромережі',
+  id: 'yasno-dnipro',
+  displayName: 'YASNO Дніпро',
   region: 'Дніпропетровська область',
+  sameAs: 'dtek-dnem',
   operators: [
     { key: 'dnem', region: 3, dso: 301 },
-    // ЦЕК, the other grid operator in Dnipro. Its queues keep the labels the DTEK
-    // site gave them: ЦЕК 1.1 -> "1001.1".
+    // ЦЕК, the other grid operator in Dnipro. Its queues are labelled as on the
+    // DTEK site: ЦЕК 1.1 -> "1001.1".
     {
       key: 'cek',
       region: 3,
