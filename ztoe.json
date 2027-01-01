@@ -6,13 +6,13 @@
     "region": "Житомирська область",
     "url": "https://www.ztoe.com.ua/unhooking-search.php"
   },
-  "updatedAt": "2027-01-01T10:38:16+02:00",
+  "updatedAt": "2027-01-01T10:56:19+02:00",
   "status": {
-    "ok": false,
-    "code": "timeout",
-    "message": "page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.ztoe.com.ua/unhooking-search.php Call log: - navigating to \"https://www.ztoe.com.ua/unhooking-search.php\", waiting until \"domcontentloaded\"",
-    "contentHash": "sha256:f50a30bb286263dde314c183fcf0ce1278b0d4823d5d2afd9f52aff34b3de439",
-    "sourceUpdatedAt": "01.01.2027 10:00"
+    "ok": true,
+    "code": "ok",
+    "message": null,
+    "contentHash": "sha256:d456af560091708c902af8ee0ef7ba6e76f12f6ce9f65c31839242e06a86bc9b",
+    "sourceUpdatedAt": "01.01.2027 10:30"
   },
   "notice": null,
   "groups": [
@@ -89,6 +89,13 @@
       "subgroup": "1",
       "name": "Черга 3.1",
       "intervals": [
+        {
+          "start": "2027-01-01T11:00:00+02:00",
+          "end": "2027-01-01T11:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
         {
           "start": "2027-01-01T15:00:00+02:00",
           "end": "2027-01-01T18:30:00+02:00",
@@ -362,7 +369,7 @@
             "9": "yes",
             "10": "yes",
             "11": "yes",
-            "12": "yes",
+            "12": "first",
             "13": "yes",
             "14": "yes",
             "15": "yes",
@@ -560,7 +567,7 @@
           }
         }
       },
-      "update": "01.01.2027 10:00",
+      "update": "01.01.2027 10:30",
       "today": 1798754400
     }
   }
