@@ -6,13 +6,13 @@
     "region": "Дніпропетровська область",
     "url": "https://app.yasno.ua/api/blackout-service/public/shutdowns/regions/3/dsos/301/planned-outages"
   },
-  "updatedAt": "2027-01-02T21:47:33+02:00",
+  "updatedAt": "2027-01-02T23:34:06+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:89db03800a797b2ce74b0716f91ffc97f73fd5379192f9f643c4e878875cde06",
-    "sourceUpdatedAt": "02.01.2027 21:37"
+    "contentHash": "sha256:23e278e2b978b9ba5c97dd89e8c173b0ef5597c4c435c764f54251b52e80ec04",
+    "sourceUpdatedAt": "02.01.2027 23:30"
   },
   "notice": null,
   "groups": [
@@ -87,6 +87,20 @@
           "kind": "off",
           "type": "planned",
           "origin": "fact"
+        },
+        {
+          "start": "2027-01-03T00:00:00+02:00",
+          "end": "2027-01-03T04:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2027-01-03T15:00:00+02:00",
+          "end": "2027-01-03T18:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         }
       ]
     },
@@ -98,6 +112,13 @@
         {
           "start": "2027-01-02T03:00:00+02:00",
           "end": "2027-01-02T06:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2027-01-03T10:30:00+02:00",
+          "end": "2027-01-03T15:30:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -115,6 +136,20 @@
           "kind": "off",
           "type": "planned",
           "origin": "fact"
+        },
+        {
+          "start": "2027-01-03T03:30:00+02:00",
+          "end": "2027-01-03T07:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2027-01-03T15:00:00+02:00",
+          "end": "2027-01-03T18:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         }
       ]
     },
@@ -129,6 +164,13 @@
           "kind": "off",
           "type": "planned",
           "origin": "fact"
+        },
+        {
+          "start": "2027-01-03T15:00:00+02:00",
+          "end": "2027-01-03T18:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         }
       ]
     },
@@ -140,6 +182,13 @@
         {
           "start": "2027-01-02T00:00:00+02:00",
           "end": "2027-01-02T03:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2027-01-03T07:00:00+02:00",
+          "end": "2027-01-03T11:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -164,6 +213,13 @@
           "kind": "off",
           "type": "planned",
           "origin": "fact"
+        },
+        {
+          "start": "2027-01-03T17:30:00+02:00",
+          "end": "2027-01-03T21:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         }
       ]
     },
@@ -182,6 +238,13 @@
         {
           "start": "2027-01-02T17:00:00+02:00",
           "end": "2027-01-02T22:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2027-01-03T17:30:00+02:00",
+          "end": "2027-01-03T21:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -206,6 +269,13 @@
           "kind": "off",
           "type": "planned",
           "origin": "fact"
+        },
+        {
+          "start": "2027-01-03T20:30:00+02:00",
+          "end": "2027-01-04T00:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         }
       ]
     },
@@ -217,6 +287,13 @@
         {
           "start": "2027-01-02T20:30:00+02:00",
           "end": "2027-01-03T00:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        },
+        {
+          "start": "2027-01-03T20:30:00+02:00",
+          "end": "2027-01-04T00:00:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -248,6 +325,13 @@
           "kind": "off",
           "type": "planned",
           "origin": "fact"
+        },
+        {
+          "start": "2027-01-03T17:30:00+02:00",
+          "end": "2027-01-03T22:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
         }
       ]
     },
@@ -269,7 +353,15 @@
       "group": "14",
       "subgroup": "1",
       "name": "Черга 14.1",
-      "intervals": []
+      "intervals": [
+        {
+          "start": "2027-01-03T15:00:00+02:00",
+          "end": "2027-01-03T18:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        }
+      ]
     },
     "15.1": {
       "group": "15",
@@ -289,7 +381,15 @@
       "group": "16",
       "subgroup": "1",
       "name": "Черга 16.1",
-      "intervals": []
+      "intervals": [
+        {
+          "start": "2027-01-03T17:30:00+02:00",
+          "end": "2027-01-03T21:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        }
+      ]
     },
     "17.1": {
       "group": "17",
@@ -309,7 +409,15 @@
       "group": "18",
       "subgroup": "1",
       "name": "Черга 18.1",
-      "intervals": []
+      "intervals": [
+        {
+          "start": "2027-01-03T20:30:00+02:00",
+          "end": "2027-01-04T00:00:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        }
+      ]
     },
     "1001.1": {
       "group": "1001",
@@ -615,11 +723,17 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 1440,
+                "type": "NotPlanned"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "2.1": {
           "today": {
@@ -654,11 +768,32 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 240,
+                "type": "Definite"
+              },
+              {
+                "start": 240,
+                "end": 900,
+                "type": "NotPlanned"
+              },
+              {
+                "start": 900,
+                "end": 1080,
+                "type": "Definite"
+              },
+              {
+                "start": 1080,
+                "end": 1440,
+                "type": "NotPlanned"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "3.1": {
           "today": {
@@ -683,11 +818,27 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 630,
+                "type": "NotPlanned"
+              },
+              {
+                "start": 630,
+                "end": 930,
+                "type": "Definite"
+              },
+              {
+                "start": 930,
+                "end": 1440,
+                "type": "NotPlanned"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "4.1": {
           "today": {
@@ -712,11 +863,37 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 210,
+                "type": "NotPlanned"
+              },
+              {
+                "start": 210,
+                "end": 450,
+                "type": "Definite"
+              },
+              {
+                "start": 450,
+                "end": 900,
+                "type": "NotPlanned"
+              },
+              {
+                "start": 900,
+                "end": 1080,
+                "type": "Definite"
+              },
+              {
+                "start": 1080,
+                "end": 1440,
+                "type": "NotPlanned"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "5.1": {
           "today": {
@@ -736,11 +913,27 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 900,
+                "type": "NotPlanned"
+              },
+              {
+                "start": 900,
+                "end": 1080,
+                "type": "Definite"
+              },
+              {
+                "start": 1080,
+                "end": 1440,
+                "type": "NotPlanned"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "6.1": {
           "today": {
@@ -760,11 +953,27 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 420,
+                "type": "NotPlanned"
+              },
+              {
+                "start": 420,
+                "end": 660,
+                "type": "Definite"
+              },
+              {
+                "start": 660,
+                "end": 1440,
+                "type": "NotPlanned"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "7.1": {
           "today": {
@@ -799,11 +1008,27 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 1050,
+                "type": "NotPlanned"
+              },
+              {
+                "start": 1050,
+                "end": 1260,
+                "type": "Definite"
+              },
+              {
+                "start": 1260,
+                "end": 1440,
+                "type": "NotPlanned"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "8.1": {
           "today": {
@@ -838,11 +1063,27 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 1050,
+                "type": "NotPlanned"
+              },
+              {
+                "start": 1050,
+                "end": 1260,
+                "type": "Definite"
+              },
+              {
+                "start": 1260,
+                "end": 1440,
+                "type": "NotPlanned"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "9.1": {
           "today": {
@@ -872,11 +1113,22 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 1230,
+                "type": "NotPlanned"
+              },
+              {
+                "start": 1230,
+                "end": 1440,
+                "type": "Definite"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "10.1": {
           "today": {
@@ -896,11 +1148,22 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 1230,
+                "type": "NotPlanned"
+              },
+              {
+                "start": 1230,
+                "end": 1440,
+                "type": "Definite"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "11.1": {
           "today": {
@@ -925,11 +1188,17 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 1440,
+                "type": "NotPlanned"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "12.1": {
           "today": {
@@ -954,11 +1223,27 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 1050,
+                "type": "NotPlanned"
+              },
+              {
+                "start": 1050,
+                "end": 1320,
+                "type": "Definite"
+              },
+              {
+                "start": 1320,
+                "end": 1440,
+                "type": "NotPlanned"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "13.1": {
           "today": {
@@ -983,11 +1268,17 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 1440,
+                "type": "NotPlanned"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "14.1": {
           "today": {
@@ -1002,11 +1293,27 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 900,
+                "type": "NotPlanned"
+              },
+              {
+                "start": 900,
+                "end": 1080,
+                "type": "Definite"
+              },
+              {
+                "start": 1080,
+                "end": 1440,
+                "type": "NotPlanned"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "15.1": {
           "today": {
@@ -1031,11 +1338,17 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 1440,
+                "type": "NotPlanned"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "16.1": {
           "today": {
@@ -1050,11 +1363,27 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 1050,
+                "type": "NotPlanned"
+              },
+              {
+                "start": 1050,
+                "end": 1260,
+                "type": "Definite"
+              },
+              {
+                "start": 1260,
+                "end": 1440,
+                "type": "NotPlanned"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "17.1": {
           "today": {
@@ -1074,11 +1403,17 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 1440,
+                "type": "NotPlanned"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         },
         "18.1": {
           "today": {
@@ -1093,11 +1428,22 @@
             "status": "ScheduleApplies"
           },
           "tomorrow": {
-            "slots": [],
+            "slots": [
+              {
+                "start": 0,
+                "end": 1230,
+                "type": "NotPlanned"
+              },
+              {
+                "start": 1230,
+                "end": 1440,
+                "type": "Definite"
+              }
+            ],
             "date": "2027-01-03T00:00:00+02:00",
-            "status": "WaitingForSchedule"
+            "status": "ScheduleApplies"
           },
-          "updatedOn": "2027-01-02T16:14:55+00:00"
+          "updatedOn": "2027-01-02T21:30:01+00:00"
         }
       },
       "cek": {
