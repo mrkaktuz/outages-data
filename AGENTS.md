@@ -320,6 +320,9 @@ Anything that does not read completely is `parse_error`.
   differences.
 - **rivne**: table in `#fetched-data-container` of `https://www.roe.vsei.ua/disconnections`.
   "Очікується" in all cells = not published. "Оновлено" ticks every 30 min.
+  After midnight the table can keep only yesterday's "Очікується" row (00:00–02:00 on
+  02.01.2027): also "not published", not an error. Anything older, or yesterday with
+  hours and no newer row, stays `parse_error`.
   **Not yet seen with real hours**: on the first published day compare the file with the
   page. An empty cell in a published row is an error for now (it may mean "no outages").
 
