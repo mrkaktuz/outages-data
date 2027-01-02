@@ -6,17 +6,17 @@
     "region": "Київська область",
     "url": "https://www.dtek-krem.com.ua/ua/shutdowns"
   },
-  "updatedAt": "2027-01-02T01:11:10+02:00",
+  "updatedAt": "2027-01-02T02:57:58+02:00",
   "status": {
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:62b267b1d3e148cff16e3769c9b7258f84f3f9dceeff00be0de144661b4e8804",
-    "sourceUpdatedAt": "02.01.2027 00:58"
+    "contentHash": "sha256:bef7fa357b306fbce00b3f4c0513ad4eb7c2b7b0c6390c09a169325db4b89b6f",
+    "sourceUpdatedAt": "02.01.2027 02:42"
   },
   "notice": {
     "text": "Ми проводимо технічні роботи, деякі сервіси тимчасово недоступні. Повідомляйте про відсутність світла в чат-боті Viber або Telegram",
-    "fetchedAt": "2027-01-02T02:42:41+02:00"
+    "fetchedAt": "2027-01-02T02:57:58+02:00"
   },
   "groups": [
     "1.1",
@@ -663,7 +663,7 @@
       "intervals": [
         {
           "start": "2027-01-02T00:00:00+02:00",
-          "end": "2027-01-02T03:00:00+02:00",
+          "end": "2027-01-02T02:30:00+02:00",
           "kind": "off",
           "type": "planned",
           "origin": "fact"
@@ -3935,7 +3935,7 @@
           }
         }
       },
-      "updateFact": "02.01.2027 00:58"
+      "updateFact": "02.01.2027 02:42"
     },
     "fact": {
       "data": {
@@ -4073,7 +4073,7 @@
           "GPV3.2": {
             "1": "no",
             "2": "no",
-            "3": "no",
+            "3": "first",
             "4": "yes",
             "5": "yes",
             "6": "yes",
@@ -4254,7 +4254,7 @@
           }
         }
       },
-      "update": "02.01.2027 00:58",
+      "update": "02.01.2027 02:42",
       "today": 1798840800
     }
   }
