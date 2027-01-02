@@ -27,6 +27,10 @@ test('"Очікується" means no schedule: neither a failure nor "no outage
   assert.deepEqual(normalizeRivne(raw), { groups: [], schedules: {} });
 });
 
+test('after midnight only yesterday\'s "Очікується" is left: still no schedule', () => {
+  assert.deepEqual(normalize(page(row('31.12.2026', all('Очікується')))), { groups: [], schedules: {} });
+});
+
 test('reads the hours of a published day and skips the one still expected', () => {
   const cells = all('10:00-12:00');
   cells[0] = ['00:00-02:00', '08:30 - 10:00'];
@@ -46,6 +50,9 @@ test('whatever does not read completely is an error', () => {
     'a missing cell': page(row('01.01.2027', all('10:00-12:00').slice(1))),
     'a day twice': page(row('01.01.2027', all('Очікується')), row('01.01.2027', all('10:00-12:00'))),
     'an old table': page(row('30.12.2026', all('Очікується'))),
+    'yesterday with hours, nothing newer': page(row('31.12.2026', all('10:00-12:00'))),
+    'yesterday not fully expected': page(row('31.12.2026', swap(''))),
+    'yesterday and an older day': page(row('30.12.2026', all('Очікується')), row('31.12.2026', all('Очікується'))),
     'other queues': page(row('01.01.2027', all('Очікується'))).replace('<td>6.2</td>', '<td>7.1</td>'),
     'no table': '<html>Технічні роботи</html>',
   };

@@ -14,6 +14,8 @@ import { blockToText } from '../dtek/notice.js';
 const PAGE_URL = 'https://www.roe.vsei.ua/disconnections';
 const PENDING = 'Очікується';
 
+const dayBefore = (day) => new Date(Date.parse(day) - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
 const fail = (message) => {
   throw new CollectError(STATUS.PARSE_ERROR, `Rivne: ${message}`);
 };
@@ -37,18 +39,24 @@ export function normalizeRivne({ fact }) {
   }
   const seen = new Set();
   const published = [];
+  // After midnight the site keeps yesterday's "Очікується" row for a couple of hours.
+  const yesterday = dayBefore(fact.days[0]);
+  let pendingYesterday = false;
   for (const [date, ...cells] of fact.rows) {
     const day = isoDay(date);
     if (!day) continue;
     if (seen.has(day)) fail(`${day} twice in the table`);
     seen.add(day);
+    if (day === yesterday) pendingYesterday = cells.length === header.length && cells.every((cell) => cell === PENDING);
     if (!fact.days.includes(day)) continue;
     if (cells.length !== header.length) fail(`${cells.length} cells for ${day}`);
     if (cells.every((cell) => cell === PENDING)) continue;
     // A cell without hours among published ones has not been seen yet, so it is not guessed.
     published.push({ day, queues: new Map(header.map((queue, i) => [queue, parseRanges(cells[i].split(/[\n,;]+/))])) });
   }
-  if (!fact.days.some((day) => seen.has(day))) fail('the table has neither today nor tomorrow');
+  if (!fact.days.some((day) => seen.has(day)) && !(seen.size === 1 && pendingYesterday)) {
+    fail('the table has neither today nor tomorrow');
+  }
   return buildSchedules(published);
 }
 
