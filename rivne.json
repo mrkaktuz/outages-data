@@ -6,13 +6,13 @@
     "region": "Рівненська область",
     "url": "https://www.roe.vsei.ua/disconnections"
   },
-  "updatedAt": "2027-01-02T00:10:30+02:00",
+  "updatedAt": "2027-01-02T02:02:08+02:00",
   "status": {
-    "ok": false,
-    "code": "parse_error",
-    "message": "Rivne: the table has neither today nor tomorrow",
-    "contentHash": "sha256:2accea25f3a5bc223ddf2f051cb94b7619c1714d55a0786f495d9547c1aca026",
-    "sourceUpdatedAt": "01.01.2027 21:30"
+    "ok": true,
+    "code": "ok",
+    "message": null,
+    "contentHash": "sha256:14ee2ee137ee632bd69c302a30c500c58e01a52437b9802bea3a889bcee99500",
+    "sourceUpdatedAt": "02.01.2027 02:00"
   },
   "notice": null,
   "groups": [],
@@ -21,8 +21,8 @@
     "preset": null,
     "fact": {
       "days": [
-        "2027-01-01",
-        "2027-01-02"
+        "2027-01-02",
+        "2027-01-03"
       ],
       "rows": [
         [
@@ -67,7 +67,7 @@
           "6.2"
         ],
         [
-          "01.01.2027",
+          "02.01.2027",
           "Очікується",
           "Очікується",
           "Очікується",
