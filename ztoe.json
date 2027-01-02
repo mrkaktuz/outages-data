@@ -11,7 +11,7 @@
     "ok": true,
     "code": "ok",
     "message": null,
-    "contentHash": "sha256:4a7bcdd511ec595d05a4a001ccd281ade70be8a9f097e0650c677416c079a7b8",
+    "contentHash": "sha256:3315062753357f8d7b389861959f24ec22a868ba2a652645c13756f26bb7028c",
     "sourceUpdatedAt": "02.01.2027 08:30"
   },
   "notice": null,
@@ -48,7 +48,15 @@
       "group": "1",
       "subgroup": "2",
       "name": "Черга 1.2",
-      "intervals": []
+      "intervals": [
+        {
+          "start": "2027-01-02T08:30:00+02:00",
+          "end": "2027-01-02T11:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        }
+      ]
     },
     "2.1": {
       "group": "2",
@@ -96,7 +104,15 @@
       "group": "3",
       "subgroup": "1",
       "name": "Черга 3.1",
-      "intervals": []
+      "intervals": [
+        {
+          "start": "2027-01-02T08:30:00+02:00",
+          "end": "2027-01-02T11:30:00+02:00",
+          "kind": "off",
+          "type": "planned",
+          "origin": "fact"
+        }
+      ]
     },
     "3.2": {
       "group": "3",
@@ -243,10 +259,10 @@
             "6": "yes",
             "7": "yes",
             "8": "yes",
-            "9": "yes",
-            "10": "yes",
-            "11": "yes",
-            "12": "yes",
+            "9": "second",
+            "10": "no",
+            "11": "no",
+            "12": "first",
             "13": "yes",
             "14": "yes",
             "15": "yes",
@@ -321,10 +337,10 @@
             "6": "yes",
             "7": "yes",
             "8": "yes",
-            "9": "yes",
-            "10": "yes",
-            "11": "yes",
-            "12": "yes",
+            "9": "second",
+            "10": "no",
+            "11": "no",
+            "12": "first",
             "13": "yes",
             "14": "yes",
             "15": "yes",
